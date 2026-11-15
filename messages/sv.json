@@ -1,0 +1,237 @@
+{
+  "common": {
+    "brand": "Saliway",
+    "tagline": "Din väg in i AI",
+    "eyebrow": "AI-automatisering för små och medelstora företag",
+    "ctaPrimary": "Boka ett samtal",
+    "ctaSecondary": "Se hur det fungerar",
+    "founderName": "Salar Amini",
+    "linkedin": "LinkedIn",
+    "linkedinProfile": "Min profil på LinkedIn",
+    "skipToContent": "Hoppa till innehållet"
+  },
+  "nav": {
+    "label": "Huvudmeny",
+    "services": "Tjänster",
+    "about": "Om mig",
+    "contact": "Kontakt",
+    "privacy": "Integritetspolicy",
+    "languageSwitch": "English",
+    "menuOpen": "Öppna menyn",
+    "menuClose": "Stäng menyn"
+  },
+  "meta": {
+    "homeDescription": "Jag förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg.",
+    "servicesDescription": "Tre tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering samt utbildning och överlämning.",
+    "aboutDescription": "Jag heter Salar Amini och är AI-automationsspecialist och grundare av Saliway.",
+    "contactDescription": "Boka ett samtal om var AI kan spara tid i ditt företag.",
+    "privacyDescription": "Så hanterar Saliway dina personuppgifter."
+  },
+  "home": {
+    "hero": {
+      "lead": "Jag förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg."
+    },
+    "how": {
+      "title": "Så fungerar det",
+      "lead": "Du behöver inte ändra allt. Börja med en enda återkommande uppgift."
+    },
+    "services": {
+      "title": "Tjänster",
+      "more": "Se alla tjänster"
+    },
+    "quote": "Om AI inte är lösningen på ditt problem säger jag det ärligt.",
+    "about": {
+      "eyebrow": "Om mig",
+      "role": "AI-automationsspecialist och AI-konsult",
+      "text": "Jag har arbetat som mättekniker sedan 2021. Jag känner vardagen i bygg- och projektföretag inifrån.",
+      "principlesTitle": "Så arbetar jag",
+      "principles": [
+        "Tydliga steg: prata, hitta rätt uppgift, bygg och lämna över.",
+        "En människa godkänner innan AI skickar något.",
+        "Du äger alla konton och all data."
+      ],
+      "more": "Om mig"
+    }
+  },
+  "steps": {
+    "items": [
+      {
+        "title": "Prata",
+        "text": "Ett kort samtal om verksamheten och problemet."
+      },
+      {
+        "title": "Hitta rätt uppgift",
+        "text": "Hitta den återkommande uppgift där AI ger mest värde."
+      },
+      {
+        "title": "Bygg och lämna över",
+        "text": "Bygg, testa, utbilda personalen och lämna över alla konton."
+      }
+    ]
+  },
+  "services": {
+    "title": "Tjänster",
+    "lead": "Om AI inte har fungerat för dig är det inte verktyget som är problemet. Det är metoden.",
+    "forWhomLabel": "För vem",
+    "getsLabel": "Det här får du",
+    "items": [
+      {
+        "title": "AI-kartläggning",
+        "forWhom": "Du vill använda AI i det dagliga arbetet, men vet inte var du ska börja.",
+        "gets": "En kort genomgång av verksamheten. En lista över uppgifter där AI kan spara tid, och uppgifter där den inte kan det. Ett tydligt första steg."
+      },
+      {
+        "title": "AI-automatisering",
+        "forWhom": "Du vill lämna över en återkommande uppgift till AI, till exempel fakturor, e-post eller rapporter.",
+        "gets": "En automatisering byggd med verktyg utan kod (n8n + AI). Testad med riktiga data. Alla konton tillhör dig."
+      },
+      {
+        "title": "Utbildning och överlämning",
+        "forWhom": "Din personal ska använda automatiseringen och behöver kunna kontrollera den.",
+        "gets": "Personalen lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen."
+      }
+    ],
+    "compare": {
+      "title": "Andra sätt att börja med AI",
+      "lead": "Många jämför flera alternativ innan de börjar. Så här skiljer sig mitt sätt.",
+      "items": [
+        {
+          "option": "Stora IT- eller konsultföretag",
+          "answer": "Direkt kontakt med mig. Små steg. Enkelt språk."
+        },
+        {
+          "option": "Köpa AI-verktyg och testa själv",
+          "answer": "Metoden först, verktyget sedan. Börja med en enda återkommande uppgift."
+        },
+        {
+          "option": "Frilansare eller automationsbyrå på nätet",
+          "answer": "Först en kartläggning, sedan bygget, sedan utbildning och överlämning. Du äger alla konton."
+        },
+        {
+          "option": "Testa själv, genom att prova dig fram",
+          "answer": "Ett kort första samtal visar var AI verkligen hjälper – och var den inte gör det."
+        }
+      ]
+    },
+    "quote": "Fler verktyg ger inte bättre resultat. Mät resultatet i sparade timmar och kronor."
+  },
+  "about": {
+    "title": "Om mig",
+    "intro": [
+      "Jag heter Salar Amini och är AI-automationsspecialist och grundare av Saliway.",
+      "Många företag har testat AI utan att få resultat. Jag hjälper dem att hitta de uppgifter som AI faktiskt kan göra. Sedan sätter jag upp det enkelt och rätt, så att de sparar tid och pengar."
+    ],
+    "photoAlt": "Salar Amini",
+    "backgroundTitle": "Bakgrund",
+    "background": [
+      "Kandidatexamen i IT. Examen är erkänd av UHR i Sverige.",
+      "IT-supporttekniker, Shayan System, 2018–2019.",
+      "Mättekniker på Projektstrateg Sverige AB sedan 2021. Jag känner vardagen i bygg- och projektföretag inifrån.",
+      "Jag bygger AI-automatiseringar med n8n och AI-tjänster. n8n är ett verktyg som kopplar ihop appar utan kod. Jag lär mig nya AI-verktyg varje vecka."
+    ],
+    "valuesTitle": "Värderingar",
+    "values": [
+      { "title": "Praktiskt", "text": "Lösningar som du kan använda i dag." },
+      { "title": "Ärligt", "text": "Om AI inte är lösningen säger jag det." },
+      { "title": "Verklig nytta", "text": "Verkliga resultat, inte fler verktyg." },
+      { "title": "Uppdaterat", "text": "Jag lär mig varje vecka, så att du slipper." },
+      { "title": "Inspirerande", "text": "AI är en möjlighet, inte ett hot." }
+    ],
+    "quote": "AI ersätter inte människor. Den frigör tid för det viktiga arbetet."
+  },
+  "cta": {
+    "title": "Vilken uppgift tar mest tid i dag?",
+    "text": "Ett kort första samtal visar var AI verkligen hjälper – och var den inte gör det."
+  },
+  "contact": {
+    "title": "Boka ett samtal",
+    "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Jag hör av mig för att boka ett samtal.",
+    "form": {
+      "name": "Namn",
+      "email": "E-post",
+      "company": "Företag",
+      "companySize": "Antal anställda",
+      "companySizeChoose": "Välj",
+      "message": "Vilken uppgift tar mest tid i dag?",
+      "consent": "Jag godkänner att Saliway sparar mina uppgifter för att kontakta mig.",
+      "privacyLink": "Integritetspolicy",
+      "required": "(obligatoriskt)",
+      "submit": "Skicka förfrågan",
+      "sending": "Skickar …",
+      "errors": {
+        "summary": "Något saknas. Kontrollera fälten nedan.",
+        "nameRequired": "Skriv ditt namn.",
+        "emailRequired": "Skriv din e-postadress.",
+        "emailInvalid": "Kontrollera att e-postadressen är rätt skriven.",
+        "messageRequired": "Skriv vilken uppgift som tar mest tid.",
+        "consentRequired": "Du behöver godkänna för att jag ska kunna kontakta dig.",
+        "tooLong": "Texten är för lång."
+      },
+      "successTitle": "Tack! Din förfrågan är skickad.",
+      "successText": "Jag hör av mig till dig via e-post.",
+      "failedText": "Något gick fel och förfrågan skickades inte. Försök igen om en stund.",
+      "failedLinkedin": "Du kan också kontakta mig på <link>LinkedIn</link>."
+    }
+  },
+  "privacy": {
+    "title": "Integritetspolicy",
+    "sections": [
+      {
+        "title": "Vem ansvarar för dina uppgifter?",
+        "body": [
+          "Saliway ansvarar för de personuppgifter som du lämnar på webbplatsen. Saliway drivs av Salar Amini i Örebro.",
+          "Du når mig via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>."
+        ]
+      },
+      {
+        "title": "Vilka uppgifter sparar jag?",
+        "body": [
+          "När du skickar formuläret sparar jag det du skriver: namn, e-post, företag, antal anställda och ditt meddelande.",
+          "Jag sparar också sidans språk och tidpunkten när du skickade formuläret."
+        ]
+      },
+      {
+        "title": "Varför sparar jag uppgifterna?",
+        "body": [
+          "Jag använder uppgifterna bara för att kontakta dig om din förfrågan.",
+          "Den rättsliga grunden är ditt samtycke. Du ger samtycket när du kryssar i rutan i formuläret."
+        ]
+      },
+      {
+        "title": "Hur länge sparar jag uppgifterna?",
+        "body": [
+          "Jag raderar din förfrågan 12 månader efter att du skickade den.",
+          "Om du blir kund sparar jag de uppgifter som behövs för uppdraget."
+        ]
+      },
+      {
+        "title": "Vem mer behandlar uppgifterna?",
+        "body": [
+          "Uppgifterna sparas i en databas hos Supabase inom EU.",
+          "E-postaviseringen skickas via Resend. Webbplatsen ligger hos Vercel.",
+          "Resend och Vercel är företag i USA, så uppgifterna kan föras över dit. Överföringen skyddas av EU:s standardavtalsklausuler i deras personuppgiftsbiträdesavtal."
+        ]
+      },
+      {
+        "title": "Dina rättigheter",
+        "body": [
+          "Du har rätt att få veta vilka uppgifter jag har om dig. Du kan be mig att rätta eller radera dem.",
+          "Du kan när som helst återkalla ditt samtycke. Kontakta mig då via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>.",
+          "Om du tycker att jag behandlar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY)."
+        ]
+      },
+      {
+        "title": "Cookies",
+        "body": ["Webbplatsen använder inga cookies."]
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Sidan finns inte",
+    "text": "Sidan du letar efter finns inte eller har flyttats.",
+    "home": "Till startsidan"
+  },
+  "footer": {
+    "copyright": "© {year} Saliway"
+  }
+}

@@ -1,0 +1,42 @@
+'use server';
+
+import { validateConsultation, type FormState } from '@/lib/consultation';
+import { saveRequest } from '@/lib/store';
+import { sendNotification } from '@/lib/notify';
+
+/**
+ * Handles the consultation form (client-brief.md, sections 12 and 13).
+ * Order: validate -> save in the database -> send the email.
+ * If one of the two fails, the request is still kept by the other one.
+ * Only when both fail does the visitor see the error message.
+ */
+export async function submitConsultation(_prev: FormState, formData: FormData): Promise<FormState> {
+  // Honeypot: real visitors never fill this hidden field.
+  const honeypot = formData.get('website');
+  if (typeof honeypot === 'string' && honeypot.trim() !== '') {
+    return { status: 'success', errors: {} };
+  }
+
+  const { data, errors } = validateConsultation(formData);
+  if (!data) return { status: 'invalid', errors };
+
+  const stored = await saveRequest(data);
+  const notified = await sendNotification(data);
+
+  if (stored === 'saved' || notified === 'sent') {
+    return { status: 'success', errors: {} };
+  }
+
+  // Local development without Supabase and Resend: show the request in the terminal.
+  if (
+    process.env.NODE_ENV !== 'production' &&
+    stored === 'not-configured' &&
+    notified === 'not-configured'
+  ) {
+    console.info('[consultation] DEV ONLY - not stored, Supabase and Resend are not configured:', data);
+    return { status: 'success', errors: {} };
+  }
+
+  console.error('[consultation] Request lost: database =', stored, ', email =', notified);
+  return { status: 'failed', errors: {} };
+}

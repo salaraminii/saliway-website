@@ -1,0 +1,76 @@
+import { Fragment } from 'react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { Link } from '@/i18n/navigation';
+import type { AppLocale } from '@/i18n/routing';
+import { pageMetadata } from '@/lib/metadata';
+import { LINKEDIN_URL } from '@/lib/site';
+
+type Props = { params: Promise<{ locale: AppLocale }> };
+
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'privacy' });
+  const meta = await getTranslations({ locale, namespace: 'meta' });
+  return pageMetadata({ locale, href: '/privacy', title: t('title'), description: meta('privacyDescription') });
+}
+
+/**
+ * Turns <contact>…</contact> and <linkedin>…</linkedin> into links.
+ * Open facts ([[TBD: …]]) are highlighted, so they cannot be missed before launch.
+ */
+function renderText(text: string) {
+  return text.split(/(<contact>.*?<\/contact>|<linkedin>.*?<\/linkedin>|\[\[TBD:[^\]]*\]\])/).map((part, i) => {
+    const contact = part.match(/^<contact>(.*)<\/contact>$/);
+    if (contact) {
+      return (
+        <Link key={i} href="/contact" className="link">
+          {contact[1]}
+        </Link>
+      );
+    }
+    const linkedin = part.match(/^<linkedin>(.*)<\/linkedin>$/);
+    if (linkedin) {
+      return (
+        <a key={i} href={LINKEDIN_URL} className="link">
+          {linkedin[1]}
+        </a>
+      );
+    }
+    if (part.startsWith('[[TBD')) {
+      return (
+        <mark key={i} className="rounded-sm bg-accent px-1 text-primary">
+          {part}
+        </mark>
+      );
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
+
+export default async function PrivacyPage({ params }: Props) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const t = await getTranslations('privacy');
+  const sections = t.raw('sections') as { title: string; body: string[] }[];
+
+  return (
+    <section className="bg-bg">
+      <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-24 lg:pb-24">
+        <div className="max-w-[68ch]">
+          <h1 className="type-display text-primary">{t('title')}</h1>
+          {sections.map((s) => (
+            <div key={s.title} className="mt-12">
+              <h2 className="type-h3 text-primary">{s.title}</h2>
+              {s.body.map((p) => (
+                <p key={p} className="mt-3">
+                  {renderText(p)}
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,133 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { useLocale } from 'next-intl';
+import { Menu, X } from 'lucide-react';
+import { Link, usePathname } from '@/i18n/navigation';
+import type { AppPathname } from '@/i18n/routing';
+
+type Labels = {
+  nav: string;
+  services: string;
+  about: string;
+  contact: string;
+  languageSwitch: string;
+  menuOpen: string;
+  menuClose: string;
+  cta: string;
+};
+
+const ITEMS: { href: AppPathname; key: 'services' | 'about' | 'contact' }[] = [
+  { href: '/services', key: 'services' },
+  { href: '/about', key: 'about' },
+  { href: '/contact', key: 'contact' },
+];
+
+export default function HeaderNav({ labels }: { labels: Labels }) {
+  const pathname = usePathname();
+  const locale = useLocale();
+  const otherLocale = locale === 'sv' ? 'en' : 'sv';
+  const [open, setOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    document.documentElement.style.overflow = 'hidden';
+    panelRef.current?.querySelector<HTMLElement>('a')?.focus();
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.documentElement.style.overflow = '';
+    };
+  }, [open]);
+
+  const close = () => setOpen(false);
+  const current = (href: AppPathname) => (pathname === href ? 'page' : undefined);
+
+  // Language switch keeps the visitor on the same page (brand guide 11).
+  const languageLink = (className: string) => (
+    <Link href={pathname} locale={otherLocale} hrefLang={otherLocale} lang={otherLocale} className={className} onClick={close}>
+      {labels.languageSwitch}
+    </Link>
+  );
+
+  return (
+    <>
+      {/* Desktop */}
+      <nav aria-label={labels.nav} className="hidden lg:block">
+        <ul className="flex items-center gap-8">
+          {ITEMS.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={current(item.href)}
+                className="font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary"
+              >
+                {labels[item.key]}
+              </Link>
+            </li>
+          ))}
+          <li>{languageLink('font-medium text-ink transition-colors hover:text-secondary')}</li>
+          <li>
+            {/* Secondary style: only the hero CTA is orange (brand guide 4.3). */}
+            <Link href="/contact" className="btn-secondary">
+              {labels.cta}
+            </Link>
+          </li>
+        </ul>
+      </nav>
+
+      {/* Mobile */}
+      <div className="flex items-center gap-2 lg:hidden">
+        {languageLink('inline-flex min-h-11 items-center px-2 font-medium text-ink')}
+        <button
+          ref={buttonRef}
+          type="button"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((v) => !v)}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-control text-primary"
+        >
+          {open ? <X size={26} strokeWidth={2} aria-hidden /> : <Menu size={26} strokeWidth={2} aria-hidden />}
+          <span className="sr-only">{open ? labels.menuClose : labels.menuOpen}</span>
+        </button>
+      </div>
+
+      <div
+        id="mobile-menu"
+        ref={panelRef}
+        hidden={!open}
+        className="fixed inset-x-0 top-[68px] bottom-0 z-30 overflow-y-auto bg-white lg:hidden"
+      >
+        <nav aria-label={labels.nav} className="px-5 pt-4 pb-10">
+          <ul>
+            {ITEMS.map((item) => (
+              <li key={item.href} className="border-b border-line">
+                <Link
+                  href={item.href}
+                  aria-current={current(item.href)}
+                  onClick={close}
+                  className="type-h3 flex min-h-14 items-center text-primary aria-[current=page]:text-secondary"
+                >
+                  {labels[item.key]}
+                </Link>
+              </li>
+            ))}
+            <li className="pt-8">
+              <Link href="/contact" onClick={close} className="btn-primary w-full">
+                {labels.cta}
+              </Link>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </>
+  );
+}
