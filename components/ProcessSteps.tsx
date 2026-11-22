@@ -29,7 +29,7 @@ export default function ProcessSteps({ steps, vertical = false }: { steps: Step[
       {steps.map((step, i) => {
         const last = i === steps.length - 1;
         return (
-          <li key={step.title} className="relative rounded-card border border-line bg-bg p-6 lg:p-8">
+          <li key={step.title} className="reveal relative rounded-card border border-line bg-bg p-6 lg:p-8">
             {!last && (
               <>
                 {/* Mobile: line in the gap, under the dots, down to the next card */}

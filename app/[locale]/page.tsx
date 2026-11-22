@@ -21,6 +21,8 @@ import { LINKEDIN_URL } from '@/lib/site';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
+import FaqList, { type FaqItem } from '@/components/FaqList';
+import HeroIllustration from '@/components/HeroIllustration';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -51,12 +53,15 @@ export default async function HomePage({ params }: Props) {
   const serviceItems = services.raw('items') as { title: string; gets: string }[];
   const principles = t.raw('about.principles') as string[];
   const taskItems = t.raw('tasks.items') as { title: string; text: string }[];
+  const contact = await getTranslations('contact');
+  const faq = contact.raw('faq.items') as FaqItem[];
 
   return (
     <>
       {/* Hero: brand guide 9.2. Answers the four "first 10 seconds" questions (brief 5). */}
       <section className="bg-bg">
-        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-28 lg:pb-32">
+        <div className="mx-auto grid max-w-site items-center gap-12 px-5 pt-12 pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:pt-24 lg:pb-28">
+          <div>
           <p className="type-eyebrow text-secondary">{common('eyebrow')}</p>
           <h1 className="type-display mt-4 text-primary">{common('tagline')}</h1>
           <p className="type-body-lg mt-6 max-w-[60ch]">{t('hero.lead')}</p>
@@ -69,6 +74,8 @@ export default async function HomePage({ params }: Props) {
               <ArrowDown size={18} strokeWidth={2} aria-hidden />
             </a>
           </div>
+          </div>
+          <HeroIllustration className="mx-auto w-full max-w-md lg:max-w-none" />
         </div>
       </section>
 
@@ -95,7 +102,7 @@ export default async function HomePage({ params }: Props) {
             {serviceItems.map((item, i) => {
               const Icon = SERVICE_ICONS[i];
               return (
-                <li key={item.title} className="card">
+                <li key={item.title} className="card reveal">
                   <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
                   <h3 className="type-h3 mt-4 text-primary">{item.title}</h3>
                   <p className="mt-3">{item.gets}</p>
@@ -123,7 +130,7 @@ export default async function HomePage({ params }: Props) {
               const Icon = TASK_ICONS[i];
               const span = i < 2 ? 'lg:col-span-3' : i === 4 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2';
               return (
-                <li key={item.title} className={`card ${span}`}>
+                <li key={item.title} className={`card reveal ${span}`}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-control bg-bg text-secondary">
                     <Icon size={24} strokeWidth={2} aria-hidden />
                   </span>
@@ -177,6 +184,18 @@ export default async function HomePage({ params }: Props) {
                 <ExternalLink size={16} strokeWidth={2} aria-hidden />
               </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Common questions: answers worries right before the decision. Same approved texts as the contact page. */}
+      <section aria-labelledby="faq-title" className="border-t border-line bg-bg">
+        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
+          <div className="max-w-3xl">
+            <h2 id="faq-title" className="type-h2 text-primary">
+              {contact('faq.title')}
+            </h2>
+            <FaqList items={faq} className="mt-8" onWhite={false} />
           </div>
         </div>
       </section>

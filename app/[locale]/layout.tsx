@@ -9,6 +9,7 @@ import { getSiteUrl, isTestSite } from '@/lib/site';
 import { OG_IMAGE } from '@/lib/metadata';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import StickyCta from '@/components/StickyCta';
 import '../globals.css';
 
 // Brand guide 10.2: Inter only, loaded by next/font (no runtime CDN).
@@ -78,6 +79,7 @@ export default async function LocaleLayout({ children, params }: Props) {
             {children}
           </main>
           <SiteFooter />
+          <StickyCta label={common('ctaPrimary')} />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -86,7 +86,7 @@ export default async function AboutPage({ params }: Props) {
           </h2>
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {values.map((v) => (
-              <li key={v.title} className="card card-value">
+              <li key={v.title} className="card card-value reveal">
                 <h3 className="type-h3 text-primary">{v.title}</h3>
                 <p className="mt-2">{v.text}</p>
               </li>

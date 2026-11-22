@@ -11,7 +11,8 @@ export default async function SiteFooter() {
 
   return (
     <footer className="on-dark bg-primary text-on-dark-muted">
-      <div className="mx-auto max-w-site px-5 py-16 lg:px-8">
+      {/* Extra bottom space on mobile, so the fixed "Book a call" bar never covers the footer. */}
+      <div className="mx-auto max-w-site px-5 pt-16 pb-28 lg:px-8 lg:pb-16">
         <div className="flex flex-col gap-12 md:flex-row md:items-start md:justify-between">
           <div>
             {/* 240 px: minimum width with tagline (brand guide 3.3, rule 7) */}

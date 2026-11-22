@@ -89,7 +89,7 @@ export default async function ServicesPage({ params }: Props) {
           <p className="type-body-lg mt-4 max-w-[60ch]">{t('compare.lead')}</p>
           <ul className="mt-10 grid gap-6 md:grid-cols-2">
             {compare.map((c) => (
-              <li key={c.option} className="card card-highlight">
+              <li key={c.option} className="card card-highlight reveal">
                 <h3 className="type-h3 text-primary">{c.option}</h3>
                 <p className="mt-3">{c.answer}</p>
               </li>
