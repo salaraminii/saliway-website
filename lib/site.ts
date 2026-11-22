@@ -9,3 +9,11 @@ export function getSiteUrl(): URL {
   if (vercel) return new URL(`https://${vercel}`);
   return new URL('http://localhost:3000');
 }
+
+/**
+ * True on the free Vercel test address (*.vercel.app).
+ * The test site is hidden from search engines, so Google only indexes the real domain later.
+ */
+export function isTestSite(): boolean {
+  return getSiteUrl().hostname.endsWith('.vercel.app');
+}

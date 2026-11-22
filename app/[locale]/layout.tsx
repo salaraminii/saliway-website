@@ -5,7 +5,7 @@ import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { getSiteUrl } from '@/lib/site';
+import { getSiteUrl, isTestSite } from '@/lib/site';
 import { OG_IMAGE } from '@/lib/metadata';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -50,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: { siteName: common('brand'), type: 'website', images: [OG_IMAGE] },
     twitter: { card: 'summary_large_image' },
+    // Test address (*.vercel.app): keep it out of search results.
+    ...(isTestSite() ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
