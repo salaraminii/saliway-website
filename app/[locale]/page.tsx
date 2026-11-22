@@ -1,6 +1,19 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowDown, ArrowRight, Check, ExternalLink, GraduationCap, Search, Workflow } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowLeftRight,
+  ArrowRight,
+  ChartColumn,
+  Check,
+  ExternalLink,
+  FileText,
+  GraduationCap,
+  Mail,
+  Receipt,
+  Search,
+  Workflow,
+} from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
@@ -24,6 +37,7 @@ export async function generateMetadata({ params }: Props) {
 }
 
 const SERVICE_ICONS = [Search, Workflow, GraduationCap];
+const TASK_ICONS = [Receipt, Mail, ChartColumn, FileText, ArrowLeftRight];
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -36,6 +50,7 @@ export default async function HomePage({ params }: Props) {
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const serviceItems = services.raw('items') as { title: string; gets: string }[];
   const principles = t.raw('about.principles') as string[];
+  const taskItems = t.raw('tasks.items') as { title: string; text: string }[];
 
   return (
     <>
@@ -92,6 +107,32 @@ export default async function HomePage({ params }: Props) {
             {t('services.more')}
             <ArrowRight size={18} strokeWidth={2} aria-hidden />
           </Link>
+        </div>
+      </section>
+
+      {/* Tasks AI can take over (brief 4). Bento grid, layout idea: Jiro "AI Marketing – Kelo".
+          A chatbot card can be added here later (brief 10: chatbot is a later phase). */}
+      <section aria-labelledby="tasks-title" className="border-y border-line bg-white">
+        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
+          <h2 id="tasks-title" className="type-h2 text-primary">
+            {t('tasks.title')}
+          </h2>
+          <p className="type-body-lg mt-4 max-w-[60ch]">{t('tasks.lead')}</p>
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+            {taskItems.map((item, i) => {
+              const Icon = TASK_ICONS[i];
+              const span = i < 2 ? 'lg:col-span-3' : i === 4 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2';
+              return (
+                <li key={item.title} className={`card ${span}`}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-control bg-bg text-secondary">
+                    <Icon size={24} strokeWidth={2} aria-hidden />
+                  </span>
+                  <h3 className="type-h3 mt-5 text-primary">{item.title}</h3>
+                  <p className="mt-2">{item.text}</p>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 

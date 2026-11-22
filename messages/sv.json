@@ -51,6 +51,32 @@
         "Du äger alla konton och all data."
       ],
       "more": "Om mig"
+    },
+    "tasks": {
+      "title": "Uppgifter som AI kan ta över",
+      "lead": "Till exempel de här återkommande uppgifterna.",
+      "items": [
+        {
+          "title": "Fakturor",
+          "text": "AI läser och sorterar fakturor. Du godkänner innan något skickas."
+        },
+        {
+          "title": "E-post",
+          "text": "AI sorterar inkommande e-post och skriver förslag på svar."
+        },
+        {
+          "title": "Rapporter",
+          "text": "AI samlar siffror och skriver en kort rapport."
+        },
+        {
+          "title": "Offerter",
+          "text": "AI gör ett första utkast till offerten utifrån dina uppgifter."
+        },
+        {
+          "title": "Datainmatning",
+          "text": "AI flyttar uppgifter mellan dina system, så att du slipper skriva in dem."
+        }
+      ]
     }
   },
   "steps": {
@@ -131,11 +157,26 @@
     ],
     "valuesTitle": "Värderingar",
     "values": [
-      { "title": "Praktiskt", "text": "Lösningar som du kan använda i dag." },
-      { "title": "Ärligt", "text": "Om AI inte är lösningen säger jag det." },
-      { "title": "Verklig nytta", "text": "Verkliga resultat, inte fler verktyg." },
-      { "title": "Uppdaterat", "text": "Jag lär mig varje vecka, så att du slipper." },
-      { "title": "Inspirerande", "text": "AI är en möjlighet, inte ett hot." }
+      {
+        "title": "Praktiskt",
+        "text": "Lösningar som du kan använda i dag."
+      },
+      {
+        "title": "Ärligt",
+        "text": "Om AI inte är lösningen säger jag det."
+      },
+      {
+        "title": "Verklig nytta",
+        "text": "Verkliga resultat, inte fler verktyg."
+      },
+      {
+        "title": "Uppdaterat",
+        "text": "Jag lär mig varje vecka, så att du slipper."
+      },
+      {
+        "title": "Inspirerande",
+        "text": "AI är en möjlighet, inte ett hot."
+      }
     ],
     "quote": "AI ersätter inte människor. Den frigör tid för det viktiga arbetet."
   },
@@ -155,9 +196,10 @@
       "message": "Vilken uppgift tar mest tid i dag?",
       "consent": "Jag godkänner att Saliway sparar mina uppgifter för att kontakta mig.",
       "privacyLink": "Integritetspolicy",
+      "newTab": "(öppnas i en ny flik)",
       "required": "(obligatoriskt)",
       "submit": "Skicka förfrågan",
-      "sending": "Skickar …",
+      "sending": "Skickar…",
       "errors": {
         "summary": "Något saknas. Kontrollera fälten nedan.",
         "nameRequired": "Skriv ditt namn.",
@@ -171,6 +213,31 @@
       "successText": "Jag hör av mig till dig via e-post.",
       "failedText": "Något gick fel och förfrågan skickades inte. Försök igen om en stund.",
       "failedLinkedin": "Du kan också kontakta mig på <link>LinkedIn</link>."
+    },
+    "faq": {
+      "title": "Vanliga frågor",
+      "items": [
+        {
+          "q": "Vad händer när jag har skickat formuläret?",
+          "a": "Jag hör av mig för att boka ett samtal."
+        },
+        {
+          "q": "Vilka uppgifter kan AI ta över?",
+          "a": "Till exempel fakturor, e-post, rapporter, offerter och datainmatning."
+        },
+        {
+          "q": "Skickar AI något utan att jag godkänner det?",
+          "a": "En människa godkänner innan AI skickar något."
+        },
+        {
+          "q": "Vem äger kontona och datan?",
+          "a": "Du äger alla konton och all data."
+        },
+        {
+          "q": "Vad händer om AI inte passar mitt företag?",
+          "a": "Om AI inte är lösningen på ditt problem säger jag det ärligt."
+        }
+      ]
     }
   },
   "privacy": {
@@ -222,7 +289,9 @@
       },
       {
         "title": "Cookies",
-        "body": ["Webbplatsen använder inga cookies."]
+        "body": [
+          "Webbplatsen använder inga cookies."
+        ]
       }
     ]
   },

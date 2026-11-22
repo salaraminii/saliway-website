@@ -11,6 +11,10 @@
     { "key": "meta.privacyDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": false },
 
     { "key": "home.how.title", "langs": ["sv"], "basis": "Swedish for 'How it works' (brief 6). English is source.", "approved": false },
+    { "key": "home.tasks.title", "langs": ["sv", "en"], "basis": "Heading for the task cards. Brief 4: 'Wants to give repetitive tasks to AI'. No source text.", "approved": false },
+    { "key": "home.tasks.lead", "langs": ["sv", "en"], "basis": "Intro for the task cards. No source text.", "approved": false },
+    { "key": "home.tasks.items.*.title", "langs": ["sv", "en"], "basis": "The five example tasks named in brief 4: invoices, emails, reports, quotes and data entry.", "approved": false },
+    { "key": "home.tasks.items.*.text", "langs": ["sv", "en"], "basis": "One line per task card. No source text. No numbers or promises; the invoice card repeats the 'human approves' method from brief 7.", "approved": false },
     { "key": "home.services.more", "langs": ["sv", "en"], "basis": "Link from the home page to the services page. No source text.", "approved": false },
     { "key": "home.about.role", "langs": ["sv"], "basis": "Swedish for the title 'AI Automation Specialist & AI Consultant' (brief 1). English is source.", "approved": false },
     { "key": "home.about.text", "langs": ["sv", "en"], "basis": "Brief 1 background, rewritten in the 'I' voice (brand guide 8.3). Brief 1 calls this a real trust point.", "approved": false },
@@ -47,7 +51,11 @@
     { "key": "cta.text", "langs": ["sv"], "basis": "Swedish for brief 9 ('A short first call shows...'). English is source.", "approved": false },
 
     { "key": "contact.lead", "langs": ["sv", "en"], "basis": "Intro on the contact page. No source text.", "approved": false },
+    { "key": "contact.faq.title", "langs": ["sv", "en"], "basis": "Heading for the questions on the contact page. No source text.", "approved": false },
+    { "key": "contact.faq.items.*.q", "langs": ["sv", "en"], "basis": "Questions on the contact page. No source text.", "approved": false },
+    { "key": "contact.faq.items.*.a", "langs": ["sv", "en"], "basis": "Answers reuse texts already on the site: contact.lead, brief 4 example tasks, the method in brief 7 (home.about.principles) and key message 5 (the honesty promise).", "approved": false },
     { "key": "contact.form.companySizeChoose", "langs": ["sv", "en"], "basis": "Empty first option in the 'company size' list. No source text.", "approved": false },
+    { "key": "contact.form.newTab", "langs": ["sv", "en"], "basis": "Hidden text for screen readers: the privacy link opens in a new tab (WCAG). Not visible on the page. No source text.", "approved": false },
     { "key": "contact.form.sending", "langs": ["sv", "en"], "basis": "Button text while the form is sending. No source text.", "approved": false },
     { "key": "contact.form.errors.*", "langs": ["sv", "en"], "basis": "Form error messages (brand guide 9.6). No source text.", "approved": false },
     { "key": "contact.form.successTitle", "langs": ["sv", "en"], "basis": "Form success message (brief 13). No source text.", "approved": false },

@@ -21,6 +21,7 @@ export type ContactFormLabels = {
   message: string;
   consent: string;
   privacyLink: string;
+  newTab: string;
   required: string;
   submit: string;
   sending: string;
@@ -148,6 +149,7 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
           type="email"
           inputMode="email"
           autoComplete="email"
+          spellCheck={false}
           maxLength={LIMITS.email}
           value={values.email}
           onChange={set('email')}
@@ -233,6 +235,7 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
             {/* New tab, so the visitor does not lose what they wrote. */}
             <Link href="/privacy" target="_blank" rel="noopener" className="link inline-flex items-center gap-1">
               {labels.privacyLink}
+              <span className="sr-only"> {labels.newTab}</span>
               <ExternalLink size={16} strokeWidth={2} aria-hidden />
             </Link>
           </div>

@@ -6,7 +6,7 @@ import { sendNotification } from '@/lib/notify';
 
 /**
  * Handles the consultation form (client-brief.md, sections 12 and 13).
- * Order: validate -> save in the database -> send the email.
+ * Order: validate -> save in the database and send the email (in parallel).
  * If one of the two fails, the request is still kept by the other one.
  * Only when both fail does the visitor see the error message.
  */
@@ -20,8 +20,8 @@ export async function submitConsultation(_prev: FormState, formData: FormData): 
   const { data, errors } = validateConsultation(formData);
   if (!data) return { status: 'invalid', errors };
 
-  const stored = await saveRequest(data);
-  const notified = await sendNotification(data);
+  // Independent of each other, so both run at the same time.
+  const [stored, notified] = await Promise.all([saveRequest(data), sendNotification(data)]);
 
   if (stored === 'saved' || notified === 'sent') {
     return { status: 'success', errors: {} };

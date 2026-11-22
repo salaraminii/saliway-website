@@ -104,7 +104,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
         id="mobile-menu"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-[68px] bottom-0 z-30 overflow-y-auto bg-white lg:hidden"
+        className="fixed inset-x-0 top-[68px] bottom-0 z-30 overflow-y-auto overscroll-contain bg-white lg:hidden"
       >
         <nav aria-label={labels.nav} className="px-5 pt-4 pb-10">
           <ul>

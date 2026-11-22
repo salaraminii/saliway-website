@@ -28,7 +28,7 @@ Without Supabase and Resend keys, the form still works in development: the reque
 
 ## Form behaviour
 
-Validate → save in Supabase → email with Resend. If one of the two fails, the request is still kept by the other one. Only when both fail does the visitor see an error message (in the page language).
+Validate → save in Supabase and email with Resend (both at the same time). If one of the two fails, the request is still kept by the other one. Only when both fail does the visitor see an error message (in the page language).
 
 ## Decisions taken on 2026-11-15
 

@@ -18,7 +18,7 @@ export default async function SiteHeader() {
             alt={common('brand')}
             width={96}
             height={32}
-            priority
+            loading="eager"
             unoptimized
             className="h-8 w-24"
           />

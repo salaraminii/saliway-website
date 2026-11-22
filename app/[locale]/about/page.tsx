@@ -36,7 +36,8 @@ export default async function AboutPage({ params }: Props) {
               alt={t('photoAlt')}
               width={1024}
               height={1024}
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 768px) 360px, 280px"
               className="w-full max-w-[280px] rounded-card border border-line md:max-w-[360px]"
             />

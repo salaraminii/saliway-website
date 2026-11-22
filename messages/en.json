@@ -51,6 +51,32 @@
         "You own all accounts and data."
       ],
       "more": "About me"
+    },
+    "tasks": {
+      "title": "Tasks AI can take over",
+      "lead": "For example, these repetitive tasks.",
+      "items": [
+        {
+          "title": "Invoices",
+          "text": "AI reads and sorts invoices. You approve before anything is sent."
+        },
+        {
+          "title": "Emails",
+          "text": "AI sorts incoming emails and drafts replies."
+        },
+        {
+          "title": "Reports",
+          "text": "AI collects numbers and writes a short report."
+        },
+        {
+          "title": "Quotes",
+          "text": "AI makes a first draft of the quote from your details."
+        },
+        {
+          "title": "Data entry",
+          "text": "AI moves data between your systems, so you do not have to type it in."
+        }
+      ]
     }
   },
   "steps": {
@@ -131,11 +157,26 @@
     ],
     "valuesTitle": "Values",
     "values": [
-      { "title": "Practical", "text": "Solutions you can use today." },
-      { "title": "Honest", "text": "If AI is not the solution, I say so." },
-      { "title": "Positive impact", "text": "Real results, not more tools." },
-      { "title": "Up to date", "text": "I learn every week, so you do not have to." },
-      { "title": "Inspiring", "text": "AI is an opportunity, not a threat." }
+      {
+        "title": "Practical",
+        "text": "Solutions you can use today."
+      },
+      {
+        "title": "Honest",
+        "text": "If AI is not the solution, I say so."
+      },
+      {
+        "title": "Positive impact",
+        "text": "Real results, not more tools."
+      },
+      {
+        "title": "Up to date",
+        "text": "I learn every week, so you do not have to."
+      },
+      {
+        "title": "Inspiring",
+        "text": "AI is an opportunity, not a threat."
+      }
     ],
     "quote": "AI does not replace people. It frees their time for important work."
   },
@@ -155,9 +196,10 @@
       "message": "Which task takes the most time today?",
       "consent": "I agree that Saliway stores my data to contact me.",
       "privacyLink": "Privacy policy",
+      "newTab": "(opens in a new tab)",
       "required": "(required)",
       "submit": "Send request",
-      "sending": "Sending …",
+      "sending": "Sending…",
       "errors": {
         "summary": "Something is missing. Please check the fields below.",
         "nameRequired": "Please enter your name.",
@@ -171,6 +213,31 @@
       "successText": "I will contact you by email.",
       "failedText": "Something went wrong and the request was not sent. Please try again in a moment.",
       "failedLinkedin": "You can also contact me on <link>LinkedIn</link>."
+    },
+    "faq": {
+      "title": "Common questions",
+      "items": [
+        {
+          "q": "What happens after I send the form?",
+          "a": "I will contact you to book a call."
+        },
+        {
+          "q": "Which tasks can AI take over?",
+          "a": "For example invoices, emails, reports, quotes and data entry."
+        },
+        {
+          "q": "Does AI send anything without my approval?",
+          "a": "A person approves before AI sends anything."
+        },
+        {
+          "q": "Who owns the accounts and the data?",
+          "a": "You own all accounts and data."
+        },
+        {
+          "q": "What if AI is not right for my business?",
+          "a": "If AI is not the solution to your problem, I will tell you honestly."
+        }
+      ]
     }
   },
   "privacy": {
@@ -222,7 +289,9 @@
       },
       {
         "title": "Cookies",
-        "body": ["This website uses no cookies."]
+        "body": [
+          "This website uses no cookies."
+        ]
       }
     ]
   },
