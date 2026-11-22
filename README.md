@@ -35,7 +35,7 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 - Retention: requests are deleted 12 months after they were sent (the proposal in brief section 12). Done by a nightly job in `supabase/migrations/20261115000000_retention.sql`.
 - Privacy policy contact: the contact form and LinkedIn, because no email address is decided yet.
 - Organisation number / F-skatt: not shown until the company is registered (brief section 14, question 4).
-- Server functions run in Stockholm (`vercel.json`, region `arn1`).
+- Server functions run in Dublin (`vercel.json`, region `dub1`), next to the Supabase database (Ireland, `eu-west-1`). Changed from Stockholm on 2026-11-22.
 
 ## Deploy (needs the client's own accounts)
 

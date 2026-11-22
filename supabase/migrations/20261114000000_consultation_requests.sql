@@ -18,5 +18,7 @@ create table if not exists public.consultation_requests (
 -- can neither read nor write. The website server writes with the service role key.
 alter table public.consultation_requests enable row level security;
 revoke all on table public.consultation_requests from anon, authenticated;
+-- Newer Supabase projects may not grant table access automatically. The server only inserts.
+grant insert on table public.consultation_requests to service_role;
 
 -- Retention: see 20261115000000_retention.sql (12 months).
