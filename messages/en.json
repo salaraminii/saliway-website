@@ -261,7 +261,9 @@
         "title": "Why do I store the data?",
         "body": [
           "I use the data only to contact you about your request.",
-          "The legal basis is your consent. You give your consent when you tick the box in the form."
+          "The legal basis is your consent. You give your consent when you tick the box in the form.",
+          "Giving the data is voluntary. Without your name, email and message, I cannot answer your request.",
+          "I make no automated decisions about you and do no profiling."
         ]
       },
       {
@@ -276,13 +278,16 @@
         "body": [
           "The data is stored in a Supabase database in the EU.",
           "The email notification is sent with Resend. The website is hosted by Vercel.",
-          "Resend and Vercel are companies in the USA, so the data can be transferred there. The transfer is protected by the EU Standard Contractual Clauses in their data processing agreements."
+          "Vercel also processes technical data, such as your IP address, to show the website securely. The legal basis is my legitimate interest in a secure website.",
+          "Resend and Vercel are companies in the USA, so the data can be transferred there. The transfer is protected by the EU Standard Contractual Clauses in their data processing agreements. You can ask me for a copy of the clauses."
         ]
       },
       {
         "title": "Your rights",
         "body": [
           "You have the right to know which data I have about you. You can ask me to correct or delete it.",
+          "You can also ask me to restrict the processing, or to get your data in a machine-readable format.",
+          "You can object to Vercel processing your technical data.",
           "You can withdraw your consent at any time. Contact me through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>.",
           "If you think I handle your data wrongly, you can complain to the Swedish Authority for Privacy Protection (IMY)."
         ]

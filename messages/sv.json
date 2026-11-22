@@ -261,7 +261,9 @@
         "title": "Varför sparar jag uppgifterna?",
         "body": [
           "Jag använder uppgifterna bara för att kontakta dig om din förfrågan.",
-          "Den rättsliga grunden är ditt samtycke. Du ger samtycket när du kryssar i rutan i formuläret."
+          "Den rättsliga grunden är ditt samtycke. Du ger samtycket när du kryssar i rutan i formuläret.",
+          "Det är frivilligt att lämna uppgifterna. Utan namn, e-post och meddelande kan jag inte svara på din förfrågan.",
+          "Jag fattar inga automatiska beslut om dig och gör ingen profilering."
         ]
       },
       {
@@ -276,13 +278,16 @@
         "body": [
           "Uppgifterna sparas i en databas hos Supabase inom EU.",
           "E-postaviseringen skickas via Resend. Webbplatsen ligger hos Vercel.",
-          "Resend och Vercel är företag i USA, så uppgifterna kan föras över dit. Överföringen skyddas av EU:s standardavtalsklausuler i deras personuppgiftsbiträdesavtal."
+          "Vercel behandlar också tekniska uppgifter, som din IP-adress, för att visa webbplatsen på ett säkert sätt. Den rättsliga grunden är mitt berättigade intresse av en säker webbplats.",
+          "Resend och Vercel är företag i USA, så uppgifterna kan föras över dit. Överföringen skyddas av EU:s standardavtalsklausuler i deras personuppgiftsbiträdesavtal. Du kan be mig om en kopia av klausulerna."
         ]
       },
       {
         "title": "Dina rättigheter",
         "body": [
           "Du har rätt att få veta vilka uppgifter jag har om dig. Du kan be mig att rätta eller radera dem.",
+          "Du kan också be mig att begränsa behandlingen, eller att få ut dina uppgifter i ett maskinläsbart format.",
+          "Du kan invända mot att Vercel behandlar dina tekniska uppgifter.",
           "Du kan när som helst återkalla ditt samtycke. Kontakta mig då via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>.",
           "Om du tycker att jag behandlar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY)."
         ]

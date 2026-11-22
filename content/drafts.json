@@ -1,14 +1,14 @@
 {
   "about": "Register of every website text that is NOT copied word for word from assets/client-brief.md or assets/saliway-brand-guide.md. Each entry needs the client's approval before launch. '*' matches one key segment. Run `npm run drafts` to rebuild content/drafts-for-approval.md.",  "items": [
-    { "key": "common.skipToContent", "langs": ["sv", "en"], "basis": "Accessibility: skip link (brand guide 12). No source text.", "approved": false },
-    { "key": "common.linkedinProfile", "langs": ["sv", "en"], "basis": "Link text for the LinkedIn URL (brief 1, brand guide 13). No source text.", "approved": false },
-    { "key": "nav.label", "langs": ["sv", "en"], "basis": "Screen-reader name of the main menu. No source text.", "approved": false },
-    { "key": "nav.menuOpen", "langs": ["sv", "en"], "basis": "Mobile menu button (brand guide 9.1). No source text.", "approved": false },
-    { "key": "nav.menuClose", "langs": ["sv", "en"], "basis": "Mobile menu button (brand guide 9.1). No source text.", "approved": false },
+    { "key": "common.skipToContent", "langs": ["sv", "en"], "basis": "Accessibility: skip link (brand guide 12). No source text.", "approved": true },
+    { "key": "common.linkedinProfile", "langs": ["sv", "en"], "basis": "Link text for the LinkedIn URL (brief 1, brand guide 13). No source text.", "approved": true },
+    { "key": "nav.label", "langs": ["sv", "en"], "basis": "Screen-reader name of the main menu. No source text.", "approved": true },
+    { "key": "nav.menuOpen", "langs": ["sv", "en"], "basis": "Mobile menu button (brand guide 9.1). No source text.", "approved": true },
+    { "key": "nav.menuClose", "langs": ["sv", "en"], "basis": "Mobile menu button (brand guide 9.1). No source text.", "approved": true },
 
-    { "key": "meta.servicesDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). Built from the service names in brief 6.", "approved": false },
-    { "key": "meta.contactDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": false },
-    { "key": "meta.privacyDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": false },
+    { "key": "meta.servicesDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). Built from the service names in brief 6.", "approved": true },
+    { "key": "meta.contactDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": true },
+    { "key": "meta.privacyDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": true },
 
     { "key": "home.how.title", "langs": ["sv"], "basis": "Swedish for 'How it works' (brief 6). English is source.", "approved": false },
     { "key": "home.tasks.title", "langs": ["sv", "en"], "basis": "Heading for the task cards. Brief 4: 'Wants to give repetitive tasks to AI'. No source text.", "approved": false },
