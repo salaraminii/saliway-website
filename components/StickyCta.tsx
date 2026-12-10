@@ -32,8 +32,14 @@ export default function StickyCta({ label }: { label: string }) {
     return () => observer.disconnect();
   }, [pathname, onContact]);
 
+  const show = !onContact && !otherVisible;
+
+  // Lets the chat button (components/ChatWidget.tsx) sit above the bar while it is shown.
+  useEffect(() => {
+    document.documentElement.dataset.stickyBar = show ? 'shown' : 'hidden';
+  }, [show]);
+
   if (onContact) return null;
-  const show = !otherVisible;
 
   return (
     <div

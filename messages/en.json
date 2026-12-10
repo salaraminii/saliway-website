@@ -187,6 +187,7 @@
   "contact": {
     "title": "Book a call",
     "lead": "Tell me briefly about your business and which task takes the most time. I will contact you to book a call.",
+    "firstCall": "The first call takes 30 minutes and is free. It does not commit you to anything. After the call, you get a clear proposal.",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -297,6 +298,18 @@
         "body": [
           "This website uses no cookies."
         ]
+      },
+      {
+        "title": "The chat with Sali",
+        "body": [
+          "Sali is an AI assistant, not a person. The answers are written by AI and can be wrong.",
+          "When you write in the chat, your messages are sent to Anthropic, which creates the AI answers. Anthropic does not use the messages to train its AI models.",
+          "I do not store the chat on the website. It exists only in your browser tab and disappears when you close the tab.",
+          "Do not write sensitive personal data in the chat. The legal basis is my legitimate interest in answering your questions.",
+          "To stop misuse, I count messages per IP address. The address is stored only as a hashed code and is deleted after one day.",
+          "Anthropic is a company in the USA. The transfer is protected by the EU Standard Contractual Clauses in Anthropic’s data processing agreement.",
+          "If you send the summary with the form, it is stored like the rest of your request."
+        ]
       }
     ]
   },
@@ -307,5 +320,25 @@
   },
   "footer": {
     "copyright": "© {year} Saliway"
+  },
+  "chat": {
+    "open": "Chat with Sali",
+    "close": "Close the chat",
+    "name": "Sali",
+    "role": "Salar's AI assistant",
+    "welcome": "Hi! I'm Sali, Salar's AI assistant. I answer questions about Saliway and help you find a task that AI can take over.",
+    "privacyHint": "Don't write personal data here. Read more in the <link>privacy policy</link>.",
+    "quick": [
+      "What does Saliway do?",
+      "Do a short AI check",
+      "Book a call"
+    ],
+    "inputLabel": "Write your message",
+    "send": "Send",
+    "typing": "Sali is writing …",
+    "summaryTitle": "Summary for Salar",
+    "summaryNote": "It goes with you to the form. You can change it there before you send it.",
+    "unavailable": "I can't answer right now. Book a call and Salar will get back to you.",
+    "limit": "You have reached the limit for this chat. Book a call to continue with Salar."
   }
 }

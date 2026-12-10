@@ -326,3 +326,19 @@ body {
     overflow: hidden;
   }
 }
+
+/* Chat button (components/ChatWidget.tsx). On mobile it moves up while the sticky
+   "Book a call" bar (components/StickyCta.tsx) is shown, so the two never overlap. */
+.chat-fab {
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  transition: bottom 200ms;
+}
+html[data-sticky-bar="shown"] .chat-fab {
+  bottom: calc(88px + env(safe-area-inset-bottom));
+}
+@media (min-width: 1024px) {
+  .chat-fab,
+  html[data-sticky-bar="shown"] .chat-fab {
+    bottom: 24px;
+  }
+}

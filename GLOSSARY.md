@@ -1,0 +1,49 @@
+# Saliway website
+
+The public website of Saliway, Salar Amini's one-person business for no-code AI automation for small and medium-sized businesses. Its one goal is that the right Visitor sends a Consultation request.
+
+## People
+
+**Visitor**:
+A person on the website, usually an owner, manager or specialist at a small or medium-sized business, mostly in Sweden.
+_Avoid_: User, lead, customer
+
+**Salar**:
+The founder and the only consultant. Visitors book a call with him; Sali works for him.
+_Avoid_: Admin, owner
+
+## Sali, the chat assistant
+
+**Sali**:
+The AI assistant on the website. It speaks for Saliway as Salar's assistant, never as Salar, and always says it is an AI.
+_Avoid_: Chatbot, bot, agent (in visitor-facing text)
+
+**Conversation**:
+One Visitor's exchange with Sali in one browser tab. It survives page changes and ends when the tab closes; nothing of it is kept after that.
+_Avoid_: Session, chat, thread
+
+**AI check**:
+Sali's three short questions (what the business does, which task takes the most time, how often it repeats each week) that end in one suggested Starter task.
+_Avoid_: Assessment, audit, AI-kartläggning (that is the paid service)
+
+**Starter task**:
+The one repetitive task Sali suggests as a first automation after an AI check. A suggestion for the call with Salar, not a promise.
+_Avoid_: Recommendation, solution
+
+**Summary for Salar**:
+Three lines (business, problem, Starter task) that Sali writes into the booking form's message field. The Visitor sees it, may change it, and decides whether to send it.
+_Avoid_: Lead summary, transcript
+
+**Approved site texts**:
+The published, client-approved texts of the website. The only source Sali answers from.
+_Avoid_: Knowledge base, training data
+
+## Booking
+
+**Consultation request**:
+What a Visitor sends through the booking form, with consent. The only thing about a Visitor that is stored.
+_Avoid_: Lead, booking, ticket
+
+**First call**:
+The first conversation with Salar: 30 minutes, free, no commitment. After it Salar sends a clear proposal.
+_Avoid_: Demo, sales call, meeting

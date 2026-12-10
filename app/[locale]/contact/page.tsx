@@ -28,6 +28,7 @@ export default async function ContactPage({ params }: Props) {
         <div>
           <h1 className="type-display text-primary">{t('title')}</h1>
           <p className="type-body-lg mt-6 max-w-[52ch]">{t('lead')}</p>
+          <p className="mt-4 max-w-[52ch]">{t('firstCall')}</p>
         </div>
 
         {/* Form first on mobile, right column on desktop */}

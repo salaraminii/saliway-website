@@ -3,13 +3,14 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { getSiteUrl, isTestSite } from '@/lib/site';
 import { OG_IMAGE } from '@/lib/metadata';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import StickyCta from '@/components/StickyCta';
+import ChatWidget from '@/components/ChatWidget';
 import '../globals.css';
 
 // Brand guide 10.2: Inter only, loaded by next/font (no runtime CDN).
@@ -80,6 +81,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           </main>
           <SiteFooter />
           <StickyCta label={common('ctaPrimary')} />
+          <ChatWidget labels={(await getMessages()).chat} locale={locale} bookLabel={common('ctaPrimary')} />
         </NextIntlClientProvider>
       </body>
     </html>

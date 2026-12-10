@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useRef, useState, type Form
 import { ChevronDown, CircleAlert, CircleCheck, ExternalLink } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { submitConsultation } from '@/app/[locale]/contact/actions';
+import { SUMMARY_KEY } from '@/components/ChatWidget';
 import {
   COMPANY_SIZES,
   LIMITS,
@@ -58,6 +59,16 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
+
+  // Summary for Salar from the chat (components/ChatWidget.tsx): prefilled once, the visitor can change it.
+  useEffect(() => {
+    try {
+      const summary = sessionStorage.getItem(SUMMARY_KEY);
+      if (!summary) return;
+      sessionStorage.removeItem(SUMMARY_KEY);
+      setValues((v) => (v.message ? v : { ...v, message: summary.slice(0, LIMITS.message) }));
+    } catch {}
+  }, []);
 
   // Move focus to the result, so keyboard and screen-reader users notice it.
   useEffect(() => {

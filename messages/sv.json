@@ -187,6 +187,7 @@
   "contact": {
     "title": "Boka ett samtal",
     "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Jag hör av mig för att boka ett samtal.",
+    "firstCall": "Det första samtalet tar 30 minuter och är gratis. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "form": {
       "name": "Namn",
       "email": "E-post",
@@ -297,6 +298,18 @@
         "body": [
           "Webbplatsen använder inga cookies."
         ]
+      },
+      {
+        "title": "Chatten med Sali",
+        "body": [
+          "Sali är en AI-assistent, inte en människa. Svaren skrivs av AI och kan vara fel.",
+          "När du skriver i chatten skickas dina meddelanden till Anthropic, som skapar AI-svaren. Anthropic använder inte meddelandena för att träna sina AI-modeller.",
+          "Jag sparar inte chatten på webbplatsen. Den finns bara i din webbläsarflik och försvinner när du stänger fliken.",
+          "Skriv inga känsliga personuppgifter i chatten. Den rättsliga grunden är mitt berättigade intresse av att svara på dina frågor.",
+          "För att stoppa missbruk räknar jag meddelanden per IP-adress. Adressen sparas bara som en hashad kod och raderas efter en dag.",
+          "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal.",
+          "Om du skickar sammanfattningen med formuläret sparas den som resten av din förfrågan."
+        ]
       }
     ]
   },
@@ -307,5 +320,25 @@
   },
   "footer": {
     "copyright": "© {year} Saliway"
+  },
+  "chat": {
+    "open": "Chatta med Sali",
+    "close": "Stäng chatten",
+    "name": "Sali",
+    "role": "Salars AI-assistent",
+    "welcome": "Hej! Jag är Sali, Salars AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över.",
+    "privacyHint": "Skriv inga personuppgifter här. Läs mer i <link>integritetspolicyn</link>.",
+    "quick": [
+      "Vad gör Saliway?",
+      "Gör en kort AI-check",
+      "Boka ett samtal"
+    ],
+    "inputLabel": "Skriv ditt meddelande",
+    "send": "Skicka",
+    "typing": "Sali skriver …",
+    "summaryTitle": "Sammanfattning till Salar",
+    "summaryNote": "Den följer med till formuläret. Där kan du ändra den innan du skickar.",
+    "unavailable": "Jag kan inte svara just nu. Boka ett samtal, så hör Salar av sig.",
+    "limit": "Du har nått gränsen för den här chatten. Boka ett samtal för att fortsätta med Salar."
   }
 }

@@ -40,12 +40,13 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 ## Deploy (needs the client's own accounts)
 
 1. **Supabase** – create a project in an EU region (for example Stockholm, `eu-north-1`).
-   Database → Extensions: enable `pg_cron`. SQL editor: run both files in `supabase/migrations/` in order.
+   Database → Extensions: enable `pg_cron`. SQL editor: run all files in `supabase/migrations/` in order.
    Copy the project URL and the service role (secret) key.
 2. **Resend** – add and verify the sending domain (choose the EU region if offered). Create an API key.
 3. **GitHub** – push this repository to a private repository.
 4. **Vercel** – import the repository. Set these environment variables **before the first build** (pages are static, so the site URL is read at build time):
-   `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `NOTIFY_EMAIL`.
+   `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `NOTIFY_EMAIL`,
+   `ANTHROPIC_API_KEY` (Sali chat) and `CHAT_IP_SALT` (any long random text, used to hash IP addresses).
    Add the custom domain.
 5. **Test on production** – send one form in Swedish and one in English. Check the row in Supabase and the email.
 
@@ -53,4 +54,13 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 
 - All drafts approved by the client (`content/drafts-for-approval.md`), then `npm run check:content -- --prelaunch` passes.
 - Privacy policy checked by someone who knows GDPR.
-- Still open with the client: free first call (not mentioned on the site), domain, notification email.
+- Still open with the client: domain, notification email.
+
+## Sali, the chat assistant
+
+- Words: see `GLOSSARY.md`. Code: `app/api/chat/route.ts`, `lib/sali/`, `components/ChatWidget.tsx`.
+- Model: Claude Haiku 5.5, effort low. Knowledge = the approved texts in `messages/*.json` (built into the system prompt in `lib/sali/prompt.ts`). New approved texts reach Sali automatically.
+- The conversation lives only in the visitor's browser tab. The server stores numbers only: messages per hashed IP per day and the AI cost per month (`supabase/migrations/20261210000000_sali_guards.sql`).
+- Guards: 20 messages per conversation, 60 per IP per day, 10 USD per month. Also set a 10 USD monthly spend limit in the Anthropic Console.
+- "Book a call" in the chat puts the Summary for Salar into the contact form's message field. The visitor sends it with the normal form.
+- Without `ANTHROPIC_API_KEY` the chat answers "I can't answer right now" with the form link.
