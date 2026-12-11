@@ -1,7 +1,7 @@
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { LINKEDIN_URL } from '@/lib/site';
+import { LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 
@@ -29,6 +29,15 @@ export default async function ContactPage({ params }: Props) {
           <h1 className="type-display text-primary">{t('title')}</h1>
           <p className="type-body-lg mt-6 max-w-[52ch]">{t('lead')}</p>
           <p className="mt-4 max-w-[52ch]">{t('firstCall')}</p>
+          <p className="mt-4 max-w-[52ch]">
+            {t.rich('telegram', {
+              link: (chunks) => (
+                <a href={TELEGRAM_URL} className="link">
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
         </div>
 
         {/* Form first on mobile, right column on desktop */}

@@ -3,6 +3,8 @@
 import { validateConsultation, type FormState } from '@/lib/consultation';
 import { saveRequest } from '@/lib/store';
 import { sendNotification } from '@/lib/notify';
+import { after } from 'next/server';
+import { sendRequestAlert } from '@/lib/report';
 
 /**
  * Handles the consultation form (client-brief.md, sections 12 and 13).
@@ -24,6 +26,8 @@ export async function submitConsultation(_prev: FormState, formData: FormData): 
   const [stored, notified] = await Promise.all([saveRequest(data), sendNotification(data)]);
 
   if (stored === 'saved' || notified === 'sent') {
+    // Telegram alert to Salar without personal data, after the visitor already has the answer.
+    after(() => sendRequestAlert(data));
     return { status: 'success', errors: {} };
   }
 

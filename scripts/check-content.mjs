@@ -76,7 +76,7 @@ for (const lang of LOCALES) {
 
     // 5. Saliway speaks as a team: "vi" / "we", never "jag" / "I".
     //    Allowed exceptions: the Visitor's own voice (consent box, FAQ questions) and Sali about itself (chat.*).
-    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|chat\.)/;
+    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|chat\.|telegram\.)/;
     const iEn = /(^|[^\p{L}])(i|me|my|mine|myself|i'm|i'll|i've)(?=[^\p{L}]|$)/iu;
     const iSv = /(^|[^\p{L}])(jag|mig|min|mitt|mina|mej)(?=[^\p{L}]|$)/iu;
     if (!visitorOrSali.test(key) && ((lang === 'en' && iEn.test(value)) || (lang === 'sv' && iSv.test(value)))) {

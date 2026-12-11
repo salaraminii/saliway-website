@@ -188,6 +188,7 @@
     "title": "Book a call",
     "lead": "Tell us briefly about your business and which task takes the most time. We will contact you to book a call.",
     "firstCall": "The first call takes 30 minutes and is free. It does not commit you to anything. After the call, you get a clear proposal.",
+    "telegram": "You can also chat with Sali, our AI assistant, on <link>Telegram</link>.",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -308,7 +309,10 @@
           "Do not write sensitive personal data in the chat. The legal basis is our legitimate interest in answering your questions.",
           "To stop misuse, we count messages per IP address. The address is stored only as a hashed code and is deleted after one day.",
           "Anthropic is a company in the USA. The transfer is protected by the EU Standard Contractual Clauses in Anthropic’s data processing agreement.",
-          "If you send the summary with the form, it is stored like the rest of your request."
+          "If you send the summary with the form, it is stored like the rest of your request.",
+          "You can also chat with Sali in Telegram. Your messages then go through Telegram, which has its own terms and privacy policy.",
+          "In Telegram, we keep the conversation and your Telegram ID in our EU database, so Sali can remember it. Everything is deleted one day after your last message.",
+          "In Telegram, we count messages per Telegram ID in the same way as per IP address."
         ]
       }
     ]
@@ -340,5 +344,11 @@
     "summaryNote": "It goes with you to the form. You can change it there before you send it.",
     "unavailable": "I can't answer right now. Book a call and we will get back to you.",
     "limit": "You have reached the limit for this chat. Book a call to continue with us."
+  },
+  "telegram": {
+    "onlyText": "I can only read text messages. Feel free to type your question here.",
+    "commandStart": "Start a new conversation",
+    "about": "Saliway's AI assistant. Answers questions about AI in your business.",
+    "description": "I'm Sali, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over. Please don't write personal data here."
   }
 }

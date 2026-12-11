@@ -46,7 +46,8 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 3. **GitHub** – push this repository to a private repository.
 4. **Vercel** – import the repository. Set these environment variables **before the first build** (pages are static, so the site URL is read at build time):
    `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `NOTIFY_EMAIL`,
-   `ANTHROPIC_API_KEY` (Sali chat) and `CHAT_IP_SALT` (any long random text, used to hash IP addresses).
+   `ANTHROPIC_API_KEY` (Sali chat) and `CHAT_IP_SALT` (any long random text, used to hash IP addresses),
+   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ADMIN_CHAT_ID` and `CRON_SECRET` (see below).
    Add the custom domain.
 5. **Test on production** – send one form in Swedish and one in English. Check the row in Supabase and the email.
 
@@ -54,7 +55,7 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 
 - All drafts approved by the client (`content/drafts-for-approval.md`), then `npm run check:content -- --prelaunch` passes.
 - Privacy policy checked by someone who knows GDPR.
-- Still open with the client: domain, notification email.
+- Still open with the client: domain.
 
 ## Sali, the chat assistant
 
@@ -64,3 +65,13 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 - Guards: 20 messages per conversation, 60 per IP per day, 10 USD per month. Also set a 10 USD monthly spend limit in the Anthropic Console.
 - "Book a call" in the chat puts the Summary for Saliway into the contact form's message field. The visitor sends it with the normal form.
 - Without `ANTHROPIC_API_KEY` the chat answers "I can't answer right now" with the form link.
+
+## Telegram and the Morning report
+
+- Words: see `GLOSSARY.md`. Code: `app/api/telegram/route.ts`, `lib/sali/telegram-store.ts`, `lib/telegram.ts`, `lib/report.ts`, `app/api/report/route.ts`.
+- Sali in Telegram is the bot @Saliway_bot. It uses the same model, prompt and guards as the website chat (`lib/sali/engine.ts`). Limits: 20 messages per conversation, 60 per Telegram account per day, the same 10 USD per month.
+- Telegram gives a bot no history, so the conversation is kept in `telegram_conversations` and deleted one day after the last message (`supabase/migrations/20261211000000_telegram_and_report.sql`). `/start` begins a new conversation.
+- "Book a call" in Telegram opens the contact page with the Summary for Saliway in the link (`?s=`); the form prefills it and removes it from the address bar.
+- Request alert: after each Consultation request, Salar gets a Telegram message **without personal data** (language and company size only). Names, emails and messages stay in the email (client decision 2026-12-11, GDPR).
+- Morning report: Vercel Cron calls `/api/report` at 06:00 and 07:00 UTC; only the run at 08:xx Swedish time sends (summer and winter time). It goes to `NOTIFY_EMAIL` and to Salar's Telegram, with numbers only. On the Hobby plan Vercel may start a cron job any time within the hour.
+- Setup after deploy: `setWebhook` with `url=https://<site>/api/telegram`, `secret_token=$TELEGRAM_WEBHOOK_SECRET`, `allowed_updates=["message"]`. Bot texts (`telegram.*` in `messages/*.json`) go to BotFather with `setMyDescription`, `setMyShortDescription` and `setMyCommands`.

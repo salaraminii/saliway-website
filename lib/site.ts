@@ -1,6 +1,9 @@
 // LinkedIn URL: client-brief.md section 1, brand guide decision D4.
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/salar-amini/';
 
+// Sali in Telegram (GLOSSARY.md), the bot @Saliway_bot.
+export const TELEGRAM_URL = 'https://t.me/Saliway_bot';
+
 /** Base URL for canonical links, hreflang, sitemap and Open Graph. */
 export function getSiteUrl(): URL {
   const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;

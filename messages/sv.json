@@ -188,6 +188,7 @@
     "title": "Boka ett samtal",
     "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Vi hör av oss för att boka ett samtal.",
     "firstCall": "Det första samtalet tar 30 minuter och är gratis. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
+    "telegram": "Du kan också chatta med Sali, vår AI-assistent, på <link>Telegram</link>.",
     "form": {
       "name": "Namn",
       "email": "E-post",
@@ -308,7 +309,10 @@
           "Skriv inga känsliga personuppgifter i chatten. Den rättsliga grunden är vårt berättigade intresse av att svara på dina frågor.",
           "För att stoppa missbruk räknar vi meddelanden per IP-adress. Adressen sparas bara som en hashad kod och raderas efter en dag.",
           "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal.",
-          "Om du skickar sammanfattningen med formuläret sparas den som resten av din förfrågan."
+          "Om du skickar sammanfattningen med formuläret sparas den som resten av din förfrågan.",
+          "Du kan också chatta med Sali i Telegram. Då går dina meddelanden via Telegram, som har egna villkor och en egen integritetspolicy.",
+          "I Telegram sparar vi konversationen och ditt Telegram-ID i vår databas i EU, så att Sali kan minnas den. Allt raderas ett dygn efter ditt senaste meddelande.",
+          "I Telegram räknar vi meddelanden per Telegram-ID på samma sätt som per IP-adress."
         ]
       }
     ]
@@ -340,5 +344,11 @@
     "summaryNote": "Den följer med till formuläret. Där kan du ändra den innan du skickar.",
     "unavailable": "Jag kan inte svara just nu. Boka ett samtal, så hör vi av oss.",
     "limit": "Du har nått gränsen för den här chatten. Boka ett samtal för att fortsätta med oss."
+  },
+  "telegram": {
+    "onlyText": "Jag kan bara läsa textmeddelanden. Skriv gärna din fråga här.",
+    "commandStart": "Starta en ny konversation",
+    "about": "Saliways AI-assistent. Svarar på frågor om AI i ditt företag.",
+    "description": "Jag är Sali, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över. Skriv inga personuppgifter här."
   }
 }

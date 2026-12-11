@@ -1,4 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["dub1"]
+  "regions": ["dub1"],
+  "crons": [
+    { "path": "/api/report?slot=summer", "schedule": "0 6 * * *" },
+    { "path": "/api/report?slot=winter", "schedule": "0 7 * * *" }
+  ]
 }

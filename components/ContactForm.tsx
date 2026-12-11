@@ -60,10 +60,17 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
   const alertRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  // Summary for Saliway from the chat (components/ChatWidget.tsx): prefilled once, the visitor can change it.
+  // Summary for Saliway, prefilled once; the visitor can change it. It comes from the website chat
+  // (components/ChatWidget.tsx, sessionStorage) or from Sali in Telegram (?s= in the link, app/api/telegram/route.ts).
   useEffect(() => {
     try {
-      const summary = sessionStorage.getItem(SUMMARY_KEY);
+      const url = new URL(window.location.href);
+      const fromLink = url.searchParams.get('s');
+      if (fromLink !== null) {
+        url.searchParams.delete('s');
+        window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+      }
+      const summary = fromLink?.trim() || sessionStorage.getItem(SUMMARY_KEY);
       if (!summary) return;
       sessionStorage.removeItem(SUMMARY_KEY);
       setValues((v) => (v.message ? v : { ...v, message: summary.slice(0, LIMITS.message) }));

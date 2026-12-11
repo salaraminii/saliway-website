@@ -34,6 +34,10 @@ _Avoid_: Recommendation, solution
 Three lines (business, problem, Starter task) that Sali writes into the booking form's message field. The Visitor sees it, may change it, and decides whether to send it.
 _Avoid_: Lead summary, transcript
 
+**Telegram channel**:
+Sali in Telegram (the bot @Saliway_bot): the same Sali, guards and Summary for Saliway as on the website. "Book a call" opens the website's booking form.
+_Avoid_: Telegram bot (in visitor-facing text), second assistant
+
 **Approved site texts**:
 The published, client-approved texts of the website. The only source Sali answers from.
 _Avoid_: Knowledge base, training data
@@ -41,9 +45,19 @@ _Avoid_: Knowledge base, training data
 ## Booking
 
 **Consultation request**:
-What a Visitor sends through the booking form, with consent. The only thing about a Visitor that is stored.
+What a Visitor sends through the booking form, with consent. The only thing about a Visitor that is kept longer than one day.
 _Avoid_: Lead, booking, ticket
 
 **First call**:
 The first conversation with Saliway: 30 minutes, free, no commitment. After it the Visitor gets a clear proposal.
 _Avoid_: Demo, sales call, meeting
+
+## Reports to Salar
+
+**Morning report**:
+A short message to Salar every day at 08:00 Swedish time, by email and Telegram: yesterday's numbers (conversations, messages, booking buttons, limits reached, Consultation requests, AI cost this month). Never any conversation text or personal data.
+_Avoid_: Daily digest, log
+
+**Request alert**:
+A Telegram message to Salar right after a Consultation request: only that one came in, its language and company size. The details (name, email, message) are only in the email notification.
+_Avoid_: Lead alert, notification (that is the email)

@@ -2,40 +2,15 @@
 //   {"t":"text","v":"..."}        part of the answer
 //   {"t":"booking","summary":"..."} show the booking button, with the Summary for Saliway when not empty
 //   {"t":"stop","reason":"limit" | "unavailable"}  no (further) answer; the widget shows the form link
-// Nothing is stored here except numbers (lib/sali/guards.ts). The conversation itself lives in the visitor's tab.
-import Anthropic from '@anthropic-ai/sdk';
-import { BOOKING_TOOL_NAME, SYSTEM_PROMPT } from '@/lib/sali/prompt';
-import { MAX_USER_MESSAGES, addSpend, budgetLeft, costMicroUsd, hashIp, takeIpSlot } from '@/lib/sali/guards';
+// Nothing is stored here except numbers (lib/sali/guards.ts, lib/sali/stats.ts). The conversation itself lives in the visitor's tab.
+import { askSali, MAX_ASSISTANT_CHARS, MAX_USER_CHARS, type ChatTurn } from '@/lib/sali/engine';
+import { MAX_USER_MESSAGES, budgetLeft, hashIp, takeIpSlot } from '@/lib/sali/guards';
+import { count } from '@/lib/sali/stats';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
 
-const MODEL = 'claude-haiku-5-5';
-const MAX_USER_CHARS = 1000;
-const MAX_ASSISTANT_CHARS = 4000;
-const MAX_SUMMARY_CHARS = 600;
-
-type ChatTurn = { role: 'user' | 'assistant'; content: string };
 type Body = { locale: 'sv' | 'en'; messages: ChatTurn[]; bookingShown: boolean };
-
-const BOOKING_TOOL: Anthropic.Tool = {
-  name: BOOKING_TOOL_NAME,
-  description:
-    'Shows the visitor a button to the booking form ("Book a call"). The summary is prefilled in the form, where the visitor can read and change it before sending.',
-  strict: true,
-  input_schema: {
-    type: 'object',
-    properties: {
-      summary: {
-        type: 'string',
-        description:
-          'Summary for the Saliway team: up to three short lines (Business, Problem, Starter task), labels in the language of the conversation. Empty string when nothing is known yet. No personal data.',
-      },
-    },
-    required: ['summary'],
-    additionalProperties: false,
-  },
-};
 
 function parseBody(raw: unknown): Body | null {
   if (!raw || typeof raw !== 'object') return null;
@@ -95,65 +70,40 @@ export async function POST(request: Request): Promise<Response> {
   if (!body) return new Response('Bad request', { status: 400 });
 
   const userTurns = body.messages.filter((m) => m.role === 'user').length;
-  if (userTurns > MAX_USER_MESSAGES) return stopResponse('limit');
+  if (userTurns > MAX_USER_MESSAGES) {
+    await count('web', { limit_hits: 1 });
+    return stopResponse('limit');
+  }
   if (!process.env.ANTHROPIC_API_KEY) return stopResponse('unavailable');
   if (!(await budgetLeft())) return stopResponse('unavailable');
-  if (!(await takeIpSlot(hashIp(clientIp(request))))) return stopResponse('limit');
+  if (!(await takeIpSlot(hashIp(clientIp(request))))) {
+    await count('web', { limit_hits: 1 });
+    return stopResponse('limit');
+  }
+  await count('web', { messages: 1, conversations: userTurns === 1 ? 1 : 0 });
 
-  // Per-request facts as a mid-conversation system message after the last user turn,
-  // so the cached system prompt stays the same for every request.
   const notes = [
     `The visitor is on the ${body.locale === 'sv' ? 'Swedish' : 'English'} version of the website.`,
     `This is message ${userTurns} of at most ${MAX_USER_MESSAGES} in this conversation.`,
   ];
   if (body.bookingShown) notes.push('The booking button was already shown in this conversation. Do not show it again unless the visitor asks for it.');
 
-  const messages: Anthropic.MessageParam[] = [...body.messages, { role: 'system', content: notes.join('\n') }];
-  const client = new Anthropic({ maxRetries: 1, timeout: 25_000 });
-
+  const conversation = body.messages;
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const encoder = new TextEncoder();
       const send = (obj: object) => controller.enqueue(encoder.encode(line(obj)));
-      let sentText = false;
       try {
-        const answer = client.messages.stream({
-          model: MODEL,
-          max_tokens: 2000,
-          output_config: { effort: 'low' },
-          cache_control: { type: 'ephemeral' },
-          system: SYSTEM_PROMPT,
-          tools: [BOOKING_TOOL],
-          messages,
-        });
-        for await (const event of answer) {
-          if (event.type === 'content_block_delta' && event.delta.type === 'text_delta') {
-            sentText = true;
-            send({ t: 'text', v: event.delta.text });
-          }
-        }
-        const final = await answer.finalMessage();
-        await addSpend(costMicroUsd(final.usage));
-
-        if (final.stop_reason === 'refusal') {
+        const answer = await askSali(conversation, notes, (v) => send({ t: 'text', v }));
+        if (answer.failed) {
           send({ t: 'stop', reason: 'unavailable' });
-        } else {
-          const call = final.content.find(
-            (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use' && b.name === BOOKING_TOOL_NAME,
-          );
-          const summary = (call?.input as { summary?: unknown } | undefined)?.summary;
-          if (call) {
-            // An empty summary still shows the booking button, just without the summary card.
-            send({ t: 'booking', summary: typeof summary === 'string' ? summary.trim().slice(0, MAX_SUMMARY_CHARS) : '' });
-          } else if (!sentText) {
-            send({ t: 'stop', reason: 'unavailable' });
-          }
+        } else if (answer.booking) {
+          // An empty summary still shows the booking button, just without the summary card.
+          send({ t: 'booking', summary: answer.booking.summary });
+          await count('web', { bookings: 1 });
+        } else if (!answer.text) {
+          send({ t: 'stop', reason: 'unavailable' });
         }
-      } catch (err) {
-        if (err instanceof Anthropic.RateLimitError) console.error('[sali] Rate limited by the AI service');
-        else if (err instanceof Anthropic.APIError) console.error(`[sali] AI service error ${err.status}:`, err.message);
-        else console.error('[sali] Chat failed:', err instanceof Error ? err.message : err);
-        send({ t: 'stop', reason: 'unavailable' });
       } finally {
         controller.close();
       }
