@@ -38,7 +38,7 @@
 | Founder | Salar Amini |
 | Title | AI Automation Specialist & AI Consultant |
 | Specialty | No-code AI process automation for small and medium businesses |
-| Business form | One-person business. Saliway is "I", not "we". |
+| Business form | Saliway speaks as a team: "we" / "vi", not "I" (client decision 2026-12-11). |
 
 ### 1.2 Mission
 - EN: I help professionals and small and medium businesses bring AI into their daily work, in a correct and simple way.
@@ -282,7 +282,9 @@ The PDF says: much white space, no gradients, no heavy shadows, no neon. These r
 ### 8.3 Address **[changed]**
 - Swedish: always **"du"**. Never "ni" for one reader. (Swedish business language uses "du"; the PDF rule about "شما" in first emails is for Persian only.)
 - English: **"you"**.
-- Saliway speaks as **"I" / "jag"**. Never "we" / "vi" until there is a real team.
+- Saliway speaks as a team: **"we" / "vi"**. Never "I" / "jag" in Saliway's voice (client decision 2026-12-11).
+- Salar, the founder, is named in the third person ("Salar", "han" / "he"). Never invent team members, names, roles or a team size.
+- Older "I" / "jag" example texts in this guide are kept as history. The website uses the approved "we" / "vi" versions in content/drafts.json.
 
 ### 8.4 Key messages
 Use as section headings, banners and social posts.
@@ -496,7 +498,7 @@ const inter = Inter({
 - [ ] The logo is an SVG from the logo pack. It is not stretched and it has clear space.
 - [ ] All text uses Inter.
 - [ ] No robots, digital brains, matrix code or stock clichés.
-- [ ] Copy: sentences ≤ 20 words, paragraphs ≤ 3 sentences, no hype words, "du"/"you", "jag"/"I".
+- [ ] Copy: sentences ≤ 20 words, paragraphs ≤ 3 sentences, no hype words, "du"/"you", "vi"/"we".
 - [ ] Every section ends with one clear next step.
 - [ ] Swedish and English versions exist and say the same thing.
 - [ ] `lang` and `hreflang` are correct.

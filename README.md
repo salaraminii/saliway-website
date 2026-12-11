@@ -23,7 +23,7 @@ Without Supabase and Resend keys, the form still works in development: the reque
 - All texts live in `messages/sv.json` and `messages/en.json`. No text in components.
 - A text is either copied word for word from the source files, or registered as a draft in `content/drafts.json`.
 - `npm run drafts` builds `content/drafts-for-approval.md` for the client.
-- `npm run check:content` checks: same keys in both languages, source/draft status, max 20 words per sentence, max 3 sentences, no hype words, no "we"/"vi", no color outside the brand tokens.
+- `npm run check:content` checks: same keys in both languages, source/draft status, max 20 words per sentence, max 3 sentences, no hype words, no "I"/"jag" in Saliway's voice (it speaks as "we"/"vi"), no color outside the brand tokens.
 - `npm run check:content -- --prelaunch` also fails on drafts that are not approved and on `[[TBD]]` markers. It must pass before launch.
 
 ## Form behaviour
@@ -62,5 +62,5 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 - Model: Claude Haiku 5.5, effort low. Knowledge = the approved texts in `messages/*.json` (built into the system prompt in `lib/sali/prompt.ts`). New approved texts reach Sali automatically.
 - The conversation lives only in the visitor's browser tab. The server stores numbers only: messages per hashed IP per day and the AI cost per month (`supabase/migrations/20261210000000_sali_guards.sql`).
 - Guards: 20 messages per conversation, 60 per IP per day, 10 USD per month. Also set a 10 USD monthly spend limit in the Anthropic Console.
-- "Book a call" in the chat puts the Summary for Salar into the contact form's message field. The visitor sends it with the normal form.
+- "Book a call" in the chat puts the Summary for Saliway into the contact form's message field. The visitor sends it with the normal form.
 - Without `ANTHROPIC_API_KEY` the chat answers "I can't answer right now" with the form link.

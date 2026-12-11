@@ -9,7 +9,7 @@
 //     or it is registered in content/drafts.json.
 //  3. Max 20 words per sentence, max 3 sentences per text (brief 13, brand guide 8.5).
 //  4. No hype words (brand guide 8.6).
-//  5. No "we" / "vi" (brand guide 8.3).
+//  5. No "I" / "jag" in Saliway's voice: Saliway speaks as "we" / "vi" (brand guide 8.3, decision 2026-12-11).
 //  6. No color outside the brand tokens (brand guide 4.1 + 4.2).
 //  7. Open drafts and [[TBD]] markers.
 import { readdirSync, statSync } from 'node:fs';
@@ -74,11 +74,13 @@ for (const lang of LOCALES) {
     ];
     for (const w of hype) if (lower.includes(w)) errors.push(`Hype word "${w}": ${id}`);
 
-    // 5. Saliway speaks as "I" / "jag"
-    const weEn = /\b(we|our|ours)\b/i;
-    const weSv = /(^|[^\p{L}])(vi|vår|vårt|våra)(?=[^\p{L}]|$)/iu;
-    if ((lang === 'en' && weEn.test(value)) || (lang === 'sv' && weSv.test(value))) {
-      errors.push(`"we"/"vi" found: ${id}`);
+    // 5. Saliway speaks as a team: "vi" / "we", never "jag" / "I".
+    //    Allowed exceptions: the Visitor's own voice (consent box, FAQ questions) and Sali about itself (chat.*).
+    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|chat\.)/;
+    const iEn = /(^|[^\p{L}])(i|me|my|mine|myself|i'm|i'll|i've)(?=[^\p{L}]|$)/iu;
+    const iSv = /(^|[^\p{L}])(jag|mig|min|mitt|mina|mej)(?=[^\p{L}]|$)/iu;
+    if (!visitorOrSali.test(key) && ((lang === 'en' && iEn.test(value)) || (lang === 'sv' && iSv.test(value)))) {
+      errors.push(`"I"/"jag" found (Saliway speaks as "we"/"vi"): ${id}`);
     }
   }
 }

@@ -16,7 +16,7 @@ This document tells what the client wants from this project. Every content and d
 | Item | Value |
 |---|---|
 | Name | Salar Amini |
-| Business | Saliway (one-person business) |
+| Business | Saliway, founded by Salar Amini |
 | Role | Founder · AI Automation Specialist & AI Consultant |
 | Specialty | No-code AI process automation for small and medium businesses (n8n + AI APIs) |
 | Location | Örebro, Sweden |
@@ -113,7 +113,7 @@ Trust is the most important thing. Saliway is new, so the proof must be honest.
 
 **Do not use:**
 - Fake testimonials, fake client logos, invented numbers or "trusted by 100+ companies".
-- Stock photos of a team. Saliway is one person.
+- Stock photos of a team. Only real photos of real people.
 
 ---
 
@@ -124,7 +124,7 @@ Trust is the most important thing. Saliway is new, so the proof must be honest.
 - No guarantee of results anywhere. No unproven numbers ("10× faster").
 - No hype words (list in `saliway-brand-guide.md`, section 8.6).
 - No fear selling ("you will fall behind").
-- Saliway speaks as "I" / "jag". Never "we" / "vi".
+- Saliway speaks as a team: "we" / "vi". Never "I" / "jag" in Saliway's voice (client decision 2026-12-11).
 - No robots, digital brains or matrix code in images.
 - Much white space is more important than putting all information on one page.
 
@@ -207,7 +207,7 @@ The project is complete when all of these are true:
 - [ ] Each request is saved in the database, and an email notification arrives.
 - [ ] If the email fails, the request is not lost, and the user sees a clear message in the page language.
 - [ ] The form cannot be sent without the consent checkbox. The checkbox links to the privacy policy.
-- [ ] All copy follows the voice in the brand guide: simple, honest, practical; "du"/"you"; "jag"/"I".
+- [ ] All copy follows the voice in the brand guide: simple, honest, practical; "du"/"you"; "vi"/"we".
 - [ ] Each sentence has 20 words or fewer. Each paragraph has 3 sentences or fewer.
 - [ ] The Swedish and English versions say the same thing. The language switch keeps the user on the same page.
 - [ ] No color outside the tokens in `08-design-system.md` (based on `saliway-brand-guide.md`) is used.

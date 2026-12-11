@@ -5,6 +5,10 @@ const withNextIntl = createNextIntlPlugin('./i18n/request.ts');
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // The Swedish "about" page moved when Saliway started speaking as a team ("Om oss", decision 2026-12-11).
+  async redirects() {
+    return [{ source: '/sv/om-mig', destination: '/sv/om-oss', permanent: true }];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },

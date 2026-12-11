@@ -7,13 +7,13 @@
     "ctaSecondary": "See how it works",
     "founderName": "Salar Amini",
     "linkedin": "LinkedIn",
-    "linkedinProfile": "My profile on LinkedIn",
+    "linkedinProfile": "Salar's profile on LinkedIn",
     "skipToContent": "Skip to content"
   },
   "nav": {
     "label": "Main menu",
     "services": "Services",
-    "about": "About me",
+    "about": "About us",
     "contact": "Contact",
     "privacy": "Privacy policy",
     "languageSwitch": "Svenska",
@@ -21,15 +21,15 @@
     "menuClose": "Close the menu"
   },
   "meta": {
-    "homeDescription": "I explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools.",
+    "homeDescription": "We explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools.",
     "servicesDescription": "Three services for small and medium businesses: AI opportunity audit, AI automation, and training and handover.",
-    "aboutDescription": "I am Salar Amini, AI automation specialist and founder of Saliway.",
+    "aboutDescription": "Salar Amini is an AI automation specialist and the founder of Saliway.",
     "contactDescription": "Book a call about where AI can save time in your business.",
     "privacyDescription": "How Saliway handles your personal data."
   },
   "home": {
     "hero": {
-      "lead": "I explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools."
+      "lead": "We explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools."
     },
     "how": {
       "title": "How it works",
@@ -39,18 +39,18 @@
       "title": "Services",
       "more": "See all services"
     },
-    "quote": "If AI is not the solution to your problem, I will tell you honestly.",
+    "quote": "If AI is not the solution to your problem, we will tell you honestly.",
     "about": {
-      "eyebrow": "About me",
+      "eyebrow": "About us",
       "role": "AI Automation Specialist & AI Consultant",
-      "text": "I have worked as a surveying technician since 2021. I know the daily work of construction and project companies from the inside.",
-      "principlesTitle": "How I work",
+      "text": "Salar has worked as a surveying technician since 2021. He knows the daily work of construction and project companies from the inside.",
+      "principlesTitle": "How we work",
       "principles": [
         "Clear steps: talk, find the right task, build and hand over.",
         "A person approves before AI sends anything.",
         "You own all accounts and data."
       ],
-      "more": "About me"
+      "more": "About us"
     },
     "tasks": {
       "title": "Tasks AI can take over",
@@ -119,11 +119,11 @@
     ],
     "compare": {
       "title": "Other ways to start with AI",
-      "lead": "Many people compare several options before they start. This is how my way is different.",
+      "lead": "Many people compare several options before they start. This is how our way is different.",
       "items": [
         {
           "option": "Large IT or consulting firms",
-          "answer": "Direct contact with me. Small steps. Plain language."
+          "answer": "Direct contact with us. Small steps. Plain language."
         },
         {
           "option": "Buy AI tools and try alone",
@@ -142,18 +142,18 @@
     "quote": "More tools do not give more results. Measure results in hours and money saved."
   },
   "about": {
-    "title": "About me",
+    "title": "About us",
     "intro": [
-      "I am Salar Amini, AI automation specialist and founder of Saliway.",
-      "Many businesses have tried AI and got no result. I help them find the tasks that AI can really do. Then I set it up in a simple and correct way, so they save time and money."
+      "Salar Amini is an AI automation specialist and the founder of Saliway.",
+      "Many businesses have tried AI and got no result. We help them find the tasks that AI can really do. Then we set it up in a simple and correct way, so they save time and money."
     ],
     "photoAlt": "Salar Amini",
     "backgroundTitle": "Background",
     "background": [
       "Bachelor's degree in IT. The degree is recognised by UHR in Sweden.",
       "IT support technician, Shayan System, 2018–2019.",
-      "Surveying technician (mättekniker) at Projektstrateg Sverige AB since 2021. I know the daily work of construction and project companies from the inside.",
-      "I build AI automations with n8n and AI services. n8n is a tool that connects apps without code. I learn new AI tools every week."
+      "Surveying technician (mättekniker) at Projektstrateg Sverige AB since 2021. He knows the daily work of construction and project companies from the inside.",
+      "He builds AI automations with n8n and AI services. n8n is a tool that connects apps without code. He learns new AI tools every week."
     ],
     "valuesTitle": "Values",
     "values": [
@@ -163,7 +163,7 @@
       },
       {
         "title": "Honest",
-        "text": "If AI is not the solution, I say so."
+        "text": "If AI is not the solution, we say so."
       },
       {
         "title": "Positive impact",
@@ -171,7 +171,7 @@
       },
       {
         "title": "Up to date",
-        "text": "I learn every week, so you do not have to."
+        "text": "We learn every week, so you do not have to."
       },
       {
         "title": "Inspiring",
@@ -186,7 +186,7 @@
   },
   "contact": {
     "title": "Book a call",
-    "lead": "Tell me briefly about your business and which task takes the most time. I will contact you to book a call.",
+    "lead": "Tell us briefly about your business and which task takes the most time. We will contact you to book a call.",
     "firstCall": "The first call takes 30 minutes and is free. It does not commit you to anything. After the call, you get a clear proposal.",
     "form": {
       "name": "Name",
@@ -207,20 +207,20 @@
         "emailRequired": "Please enter your email address.",
         "emailInvalid": "Please check that the email address is correct.",
         "messageRequired": "Please write which task takes the most time.",
-        "consentRequired": "You need to agree so that I can contact you.",
+        "consentRequired": "You need to agree so that we can contact you.",
         "tooLong": "The text is too long."
       },
       "successTitle": "Thank you! Your request has been sent.",
-      "successText": "I will contact you by email.",
+      "successText": "We will contact you by email.",
       "failedText": "Something went wrong and the request was not sent. Please try again in a moment.",
-      "failedLinkedin": "You can also contact me on <link>LinkedIn</link>."
+      "failedLinkedin": "You can also contact us on <link>LinkedIn</link>."
     },
     "faq": {
       "title": "Common questions",
       "items": [
         {
           "q": "What happens after I send the form?",
-          "a": "I will contact you to book a call."
+          "a": "We will contact you to book a call."
         },
         {
           "q": "Which tasks can AI take over?",
@@ -236,7 +236,7 @@
         },
         {
           "q": "What if AI is not right for my business?",
-          "a": "If AI is not the solution to your problem, I will tell you honestly."
+          "a": "If AI is not the solution to your problem, we will tell you honestly."
         }
       ]
     }
@@ -248,30 +248,30 @@
         "title": "Who is responsible for your data?",
         "body": [
           "Saliway is responsible for the personal data that you give on this website. Saliway is run by Salar Amini in Örebro, Sweden.",
-          "You can reach me through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>."
+          "You can reach us through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>."
         ]
       },
       {
-        "title": "What data do I store?",
+        "title": "What data do we store?",
         "body": [
-          "When you send the form, I store what you write: name, email, company, number of employees and your message.",
-          "I also store the page language and the time when you sent the form."
+          "When you send the form, we store what you write: name, email, company, number of employees and your message.",
+          "We also store the page language and the time when you sent the form."
         ]
       },
       {
-        "title": "Why do I store the data?",
+        "title": "Why do we store the data?",
         "body": [
-          "I use the data only to contact you about your request.",
+          "We use the data only to contact you about your request.",
           "The legal basis is your consent. You give your consent when you tick the box in the form.",
-          "Giving the data is voluntary. Without your name, email and message, I cannot answer your request.",
-          "I make no automated decisions about you and do no profiling."
+          "Giving the data is voluntary. Without your name, email and message, we cannot answer your request.",
+          "We make no automated decisions about you and do no profiling."
         ]
       },
       {
-        "title": "How long do I keep the data?",
+        "title": "How long do we keep the data?",
         "body": [
-          "I delete your request 12 months after you sent it.",
-          "If you become a customer, I keep the data that the assignment needs."
+          "We delete your request 12 months after you sent it.",
+          "If you become a customer, we keep the data that the assignment needs."
         ]
       },
       {
@@ -279,18 +279,18 @@
         "body": [
           "The data is stored in a Supabase database in the EU.",
           "The email notification is sent with Resend. The website is hosted by Vercel.",
-          "Vercel also processes technical data, such as your IP address, to show the website securely. The legal basis is my legitimate interest in a secure website.",
-          "Resend and Vercel are companies in the USA, so the data can be transferred there. The transfer is protected by the EU Standard Contractual Clauses in their data processing agreements. You can ask me for a copy of the clauses."
+          "Vercel also processes technical data, such as your IP address, to show the website securely. The legal basis is our legitimate interest in a secure website.",
+          "Resend and Vercel are companies in the USA, so the data can be transferred there. The transfer is protected by the EU Standard Contractual Clauses in their data processing agreements. You can ask us for a copy of the clauses."
         ]
       },
       {
         "title": "Your rights",
         "body": [
-          "You have the right to know which data I have about you. You can ask me to correct or delete it.",
-          "You can also ask me to restrict the processing, or to get your data in a machine-readable format.",
+          "You have the right to know which data we have about you. You can ask us to correct or delete it.",
+          "You can also ask us to restrict the processing, or to get your data in a machine-readable format.",
           "You can object to Vercel processing your technical data.",
-          "You can withdraw your consent at any time. Contact me through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>.",
-          "If you think I handle your data wrongly, you can complain to the Swedish Authority for Privacy Protection (IMY)."
+          "You can withdraw your consent at any time. Contact us through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>.",
+          "If you think we handle your data wrongly, you can complain to the Swedish Authority for Privacy Protection (IMY)."
         ]
       },
       {
@@ -304,9 +304,9 @@
         "body": [
           "Sali is an AI assistant, not a person. The answers are written by AI and can be wrong.",
           "When you write in the chat, your messages are sent to Anthropic, which creates the AI answers. Anthropic does not use the messages to train its AI models.",
-          "I do not store the chat on the website. It exists only in your browser tab and disappears when you close the tab.",
-          "Do not write sensitive personal data in the chat. The legal basis is my legitimate interest in answering your questions.",
-          "To stop misuse, I count messages per IP address. The address is stored only as a hashed code and is deleted after one day.",
+          "We do not store the chat on the website. It exists only in your browser tab and disappears when you close the tab.",
+          "Do not write sensitive personal data in the chat. The legal basis is our legitimate interest in answering your questions.",
+          "To stop misuse, we count messages per IP address. The address is stored only as a hashed code and is deleted after one day.",
           "Anthropic is a company in the USA. The transfer is protected by the EU Standard Contractual Clauses in Anthropic’s data processing agreement.",
           "If you send the summary with the form, it is stored like the rest of your request."
         ]
@@ -325,8 +325,8 @@
     "open": "Chat with Sali",
     "close": "Close the chat",
     "name": "Sali",
-    "role": "Salar's AI assistant",
-    "welcome": "Hi! I'm Sali, Salar's AI assistant. I answer questions about Saliway and help you find a task that AI can take over.",
+    "role": "Saliway's AI assistant",
+    "welcome": "Hi! I'm Sali, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over.",
     "privacyHint": "Don't write personal data here. Read more in the <link>privacy policy</link>.",
     "quick": [
       "What does Saliway do?",
@@ -336,9 +336,9 @@
     "inputLabel": "Write your message",
     "send": "Send",
     "typing": "Sali is writing …",
-    "summaryTitle": "Summary for Salar",
+    "summaryTitle": "Summary for Saliway",
     "summaryNote": "It goes with you to the form. You can change it there before you send it.",
-    "unavailable": "I can't answer right now. Book a call and Salar will get back to you.",
-    "limit": "You have reached the limit for this chat. Book a call to continue with Salar."
+    "unavailable": "I can't answer right now. Book a call and we will get back to you.",
+    "limit": "You have reached the limit for this chat. Book a call to continue with us."
   }
 }

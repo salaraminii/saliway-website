@@ -7,13 +7,13 @@
     "ctaSecondary": "Se hur det fungerar",
     "founderName": "Salar Amini",
     "linkedin": "LinkedIn",
-    "linkedinProfile": "Min profil på LinkedIn",
+    "linkedinProfile": "Salars profil på LinkedIn",
     "skipToContent": "Hoppa till innehållet"
   },
   "nav": {
     "label": "Huvudmeny",
     "services": "Tjänster",
-    "about": "Om mig",
+    "about": "Om oss",
     "contact": "Kontakt",
     "privacy": "Integritetspolicy",
     "languageSwitch": "English",
@@ -21,15 +21,15 @@
     "menuClose": "Stäng menyn"
   },
   "meta": {
-    "homeDescription": "Jag förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg.",
+    "homeDescription": "Vi förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg.",
     "servicesDescription": "Tre tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering samt utbildning och överlämning.",
-    "aboutDescription": "Jag heter Salar Amini och är AI-automationsspecialist och grundare av Saliway.",
+    "aboutDescription": "Salar Amini är AI-automationsspecialist och grundare av Saliway.",
     "contactDescription": "Boka ett samtal om var AI kan spara tid i ditt företag.",
     "privacyDescription": "Så hanterar Saliway dina personuppgifter."
   },
   "home": {
     "hero": {
-      "lead": "Jag förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg."
+      "lead": "Vi förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg."
     },
     "how": {
       "title": "Så fungerar det",
@@ -39,18 +39,18 @@
       "title": "Tjänster",
       "more": "Se alla tjänster"
     },
-    "quote": "Om AI inte är lösningen på ditt problem säger jag det ärligt.",
+    "quote": "Om AI inte är lösningen på ditt problem säger vi det ärligt.",
     "about": {
-      "eyebrow": "Om mig",
+      "eyebrow": "Om oss",
       "role": "AI-automationsspecialist och AI-konsult",
-      "text": "Jag har arbetat som mättekniker sedan 2021. Jag känner vardagen i bygg- och projektföretag inifrån.",
-      "principlesTitle": "Så arbetar jag",
+      "text": "Salar har arbetat som mättekniker sedan 2021. Han känner vardagen i bygg- och projektföretag inifrån.",
+      "principlesTitle": "Så arbetar vi",
       "principles": [
         "Tydliga steg: prata, hitta rätt uppgift, bygg och lämna över.",
         "En människa godkänner innan AI skickar något.",
         "Du äger alla konton och all data."
       ],
-      "more": "Om mig"
+      "more": "Om oss"
     },
     "tasks": {
       "title": "Uppgifter som AI kan ta över",
@@ -119,11 +119,11 @@
     ],
     "compare": {
       "title": "Andra sätt att börja med AI",
-      "lead": "Många jämför flera alternativ innan de börjar. Så här skiljer sig mitt sätt.",
+      "lead": "Många jämför flera alternativ innan de börjar. Så här skiljer sig vårt sätt.",
       "items": [
         {
           "option": "Stora IT- eller konsultföretag",
-          "answer": "Direkt kontakt med mig. Små steg. Enkelt språk."
+          "answer": "Direkt kontakt med oss. Små steg. Enkelt språk."
         },
         {
           "option": "Köpa AI-verktyg och testa själv",
@@ -142,18 +142,18 @@
     "quote": "Fler verktyg ger inte bättre resultat. Mät resultatet i sparade timmar och kronor."
   },
   "about": {
-    "title": "Om mig",
+    "title": "Om oss",
     "intro": [
-      "Jag heter Salar Amini och är AI-automationsspecialist och grundare av Saliway.",
-      "Många företag har testat AI utan att få resultat. Jag hjälper dem att hitta de uppgifter som AI faktiskt kan göra. Sedan sätter jag upp det enkelt och rätt, så att de sparar tid och pengar."
+      "Salar Amini är AI-automationsspecialist och grundare av Saliway.",
+      "Många företag har testat AI utan att få resultat. Vi hjälper dem att hitta de uppgifter som AI faktiskt kan göra. Sedan sätter vi upp det enkelt och rätt, så att de sparar tid och pengar."
     ],
     "photoAlt": "Salar Amini",
     "backgroundTitle": "Bakgrund",
     "background": [
       "Kandidatexamen i IT. Examen är erkänd av UHR i Sverige.",
       "IT-supporttekniker, Shayan System, 2018–2019.",
-      "Mättekniker på Projektstrateg Sverige AB sedan 2021. Jag känner vardagen i bygg- och projektföretag inifrån.",
-      "Jag bygger AI-automatiseringar med n8n och AI-tjänster. n8n är ett verktyg som kopplar ihop appar utan kod. Jag lär mig nya AI-verktyg varje vecka."
+      "Mättekniker på Projektstrateg Sverige AB sedan 2021. Han känner vardagen i bygg- och projektföretag inifrån.",
+      "Han bygger AI-automatiseringar med n8n och AI-tjänster. n8n är ett verktyg som kopplar ihop appar utan kod. Han lär sig nya AI-verktyg varje vecka."
     ],
     "valuesTitle": "Värderingar",
     "values": [
@@ -163,7 +163,7 @@
       },
       {
         "title": "Ärligt",
-        "text": "Om AI inte är lösningen säger jag det."
+        "text": "Om AI inte är lösningen säger vi det."
       },
       {
         "title": "Verklig nytta",
@@ -171,7 +171,7 @@
       },
       {
         "title": "Uppdaterat",
-        "text": "Jag lär mig varje vecka, så att du slipper."
+        "text": "Vi lär oss varje vecka, så att du slipper."
       },
       {
         "title": "Inspirerande",
@@ -186,7 +186,7 @@
   },
   "contact": {
     "title": "Boka ett samtal",
-    "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Jag hör av mig för att boka ett samtal.",
+    "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Vi hör av oss för att boka ett samtal.",
     "firstCall": "Det första samtalet tar 30 minuter och är gratis. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "form": {
       "name": "Namn",
@@ -207,20 +207,20 @@
         "emailRequired": "Skriv din e-postadress.",
         "emailInvalid": "Kontrollera att e-postadressen är rätt skriven.",
         "messageRequired": "Skriv vilken uppgift som tar mest tid.",
-        "consentRequired": "Du behöver godkänna för att jag ska kunna kontakta dig.",
+        "consentRequired": "Du behöver godkänna för att vi ska kunna kontakta dig.",
         "tooLong": "Texten är för lång."
       },
       "successTitle": "Tack! Din förfrågan är skickad.",
-      "successText": "Jag hör av mig till dig via e-post.",
+      "successText": "Vi hör av oss till dig via e-post.",
       "failedText": "Något gick fel och förfrågan skickades inte. Försök igen om en stund.",
-      "failedLinkedin": "Du kan också kontakta mig på <link>LinkedIn</link>."
+      "failedLinkedin": "Du kan också kontakta oss på <link>LinkedIn</link>."
     },
     "faq": {
       "title": "Vanliga frågor",
       "items": [
         {
           "q": "Vad händer när jag har skickat formuläret?",
-          "a": "Jag hör av mig för att boka ett samtal."
+          "a": "Vi hör av oss för att boka ett samtal."
         },
         {
           "q": "Vilka uppgifter kan AI ta över?",
@@ -236,7 +236,7 @@
         },
         {
           "q": "Vad händer om AI inte passar mitt företag?",
-          "a": "Om AI inte är lösningen på ditt problem säger jag det ärligt."
+          "a": "Om AI inte är lösningen på ditt problem säger vi det ärligt."
         }
       ]
     }
@@ -248,30 +248,30 @@
         "title": "Vem ansvarar för dina uppgifter?",
         "body": [
           "Saliway ansvarar för de personuppgifter som du lämnar på webbplatsen. Saliway drivs av Salar Amini i Örebro.",
-          "Du når mig via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>."
+          "Du når oss via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>."
         ]
       },
       {
-        "title": "Vilka uppgifter sparar jag?",
+        "title": "Vilka uppgifter sparar vi?",
         "body": [
-          "När du skickar formuläret sparar jag det du skriver: namn, e-post, företag, antal anställda och ditt meddelande.",
-          "Jag sparar också sidans språk och tidpunkten när du skickade formuläret."
+          "När du skickar formuläret sparar vi det du skriver: namn, e-post, företag, antal anställda och ditt meddelande.",
+          "Vi sparar också sidans språk och tidpunkten när du skickade formuläret."
         ]
       },
       {
-        "title": "Varför sparar jag uppgifterna?",
+        "title": "Varför sparar vi uppgifterna?",
         "body": [
-          "Jag använder uppgifterna bara för att kontakta dig om din förfrågan.",
+          "Vi använder uppgifterna bara för att kontakta dig om din förfrågan.",
           "Den rättsliga grunden är ditt samtycke. Du ger samtycket när du kryssar i rutan i formuläret.",
-          "Det är frivilligt att lämna uppgifterna. Utan namn, e-post och meddelande kan jag inte svara på din förfrågan.",
-          "Jag fattar inga automatiska beslut om dig och gör ingen profilering."
+          "Det är frivilligt att lämna uppgifterna. Utan namn, e-post och meddelande kan vi inte svara på din förfrågan.",
+          "Vi fattar inga automatiska beslut om dig och gör ingen profilering."
         ]
       },
       {
-        "title": "Hur länge sparar jag uppgifterna?",
+        "title": "Hur länge sparar vi uppgifterna?",
         "body": [
-          "Jag raderar din förfrågan 12 månader efter att du skickade den.",
-          "Om du blir kund sparar jag de uppgifter som behövs för uppdraget."
+          "Vi raderar din förfrågan 12 månader efter att du skickade den.",
+          "Om du blir kund sparar vi de uppgifter som behövs för uppdraget."
         ]
       },
       {
@@ -279,18 +279,18 @@
         "body": [
           "Uppgifterna sparas i en databas hos Supabase inom EU.",
           "E-postaviseringen skickas via Resend. Webbplatsen ligger hos Vercel.",
-          "Vercel behandlar också tekniska uppgifter, som din IP-adress, för att visa webbplatsen på ett säkert sätt. Den rättsliga grunden är mitt berättigade intresse av en säker webbplats.",
-          "Resend och Vercel är företag i USA, så uppgifterna kan föras över dit. Överföringen skyddas av EU:s standardavtalsklausuler i deras personuppgiftsbiträdesavtal. Du kan be mig om en kopia av klausulerna."
+          "Vercel behandlar också tekniska uppgifter, som din IP-adress, för att visa webbplatsen på ett säkert sätt. Den rättsliga grunden är vårt berättigade intresse av en säker webbplats.",
+          "Resend och Vercel är företag i USA, så uppgifterna kan föras över dit. Överföringen skyddas av EU:s standardavtalsklausuler i deras personuppgiftsbiträdesavtal. Du kan be oss om en kopia av klausulerna."
         ]
       },
       {
         "title": "Dina rättigheter",
         "body": [
-          "Du har rätt att få veta vilka uppgifter jag har om dig. Du kan be mig att rätta eller radera dem.",
-          "Du kan också be mig att begränsa behandlingen, eller att få ut dina uppgifter i ett maskinläsbart format.",
+          "Du har rätt att få veta vilka uppgifter vi har om dig. Du kan be oss att rätta eller radera dem.",
+          "Du kan också be oss att begränsa behandlingen, eller att få ut dina uppgifter i ett maskinläsbart format.",
           "Du kan invända mot att Vercel behandlar dina tekniska uppgifter.",
-          "Du kan när som helst återkalla ditt samtycke. Kontakta mig då via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>.",
-          "Om du tycker att jag behandlar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY)."
+          "Du kan när som helst återkalla ditt samtycke. Kontakta oss då via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>.",
+          "Om du tycker att vi behandlar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY)."
         ]
       },
       {
@@ -304,9 +304,9 @@
         "body": [
           "Sali är en AI-assistent, inte en människa. Svaren skrivs av AI och kan vara fel.",
           "När du skriver i chatten skickas dina meddelanden till Anthropic, som skapar AI-svaren. Anthropic använder inte meddelandena för att träna sina AI-modeller.",
-          "Jag sparar inte chatten på webbplatsen. Den finns bara i din webbläsarflik och försvinner när du stänger fliken.",
-          "Skriv inga känsliga personuppgifter i chatten. Den rättsliga grunden är mitt berättigade intresse av att svara på dina frågor.",
-          "För att stoppa missbruk räknar jag meddelanden per IP-adress. Adressen sparas bara som en hashad kod och raderas efter en dag.",
+          "Vi sparar inte chatten på webbplatsen. Den finns bara i din webbläsarflik och försvinner när du stänger fliken.",
+          "Skriv inga känsliga personuppgifter i chatten. Den rättsliga grunden är vårt berättigade intresse av att svara på dina frågor.",
+          "För att stoppa missbruk räknar vi meddelanden per IP-adress. Adressen sparas bara som en hashad kod och raderas efter en dag.",
           "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal.",
           "Om du skickar sammanfattningen med formuläret sparas den som resten av din förfrågan."
         ]
@@ -325,8 +325,8 @@
     "open": "Chatta med Sali",
     "close": "Stäng chatten",
     "name": "Sali",
-    "role": "Salars AI-assistent",
-    "welcome": "Hej! Jag är Sali, Salars AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över.",
+    "role": "Saliways AI-assistent",
+    "welcome": "Hej! Jag är Sali, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över.",
     "privacyHint": "Skriv inga personuppgifter här. Läs mer i <link>integritetspolicyn</link>.",
     "quick": [
       "Vad gör Saliway?",
@@ -336,9 +336,9 @@
     "inputLabel": "Skriv ditt meddelande",
     "send": "Skicka",
     "typing": "Sali skriver …",
-    "summaryTitle": "Sammanfattning till Salar",
+    "summaryTitle": "Sammanfattning till Saliway",
     "summaryNote": "Den följer med till formuläret. Där kan du ändra den innan du skickar.",
-    "unavailable": "Jag kan inte svara just nu. Boka ett samtal, så hör Salar av sig.",
-    "limit": "Du har nått gränsen för den här chatten. Boka ett samtal för att fortsätta med Salar."
+    "unavailable": "Jag kan inte svara just nu. Boka ett samtal, så hör vi av oss.",
+    "limit": "Du har nått gränsen för den här chatten. Boka ett samtal för att fortsätta med oss."
   }
 }

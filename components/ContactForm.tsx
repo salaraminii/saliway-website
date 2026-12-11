@@ -60,7 +60,7 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
   const alertRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
 
-  // Summary for Salar from the chat (components/ChatWidget.tsx): prefilled once, the visitor can change it.
+  // Summary for Saliway from the chat (components/ChatWidget.tsx): prefilled once, the visitor can change it.
   useEffect(() => {
     try {
       const summary = sessionStorage.getItem(SUMMARY_KEY);

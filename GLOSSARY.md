@@ -1,6 +1,6 @@
 # Saliway website
 
-The public website of Saliway, Salar Amini's one-person business for no-code AI automation for small and medium-sized businesses. Its one goal is that the right Visitor sends a Consultation request.
+The public website of Saliway, the business founded by Salar Amini for no-code AI automation for small and medium-sized businesses. Its one goal is that the right Visitor sends a Consultation request.
 
 ## People
 
@@ -9,13 +9,13 @@ A person on the website, usually an owner, manager or specialist at a small or m
 _Avoid_: User, lead, customer
 
 **Salar**:
-The founder and the only consultant. Visitors book a call with him; Sali works for him.
+The founder of Saliway. Named in the third person on the website; Saliway itself speaks as "we" / "vi".
 _Avoid_: Admin, owner
 
 ## Sali, the chat assistant
 
 **Sali**:
-The AI assistant on the website. It speaks for Saliway as Salar's assistant, never as Salar, and always says it is an AI.
+The AI assistant on the website. It speaks for Saliway as its AI assistant ("we" about Saliway, "I" only about itself), never as Salar or a human, and always says it is an AI.
 _Avoid_: Chatbot, bot, agent (in visitor-facing text)
 
 **Conversation**:
@@ -27,10 +27,10 @@ Sali's three short questions (what the business does, which task takes the most 
 _Avoid_: Assessment, audit, AI-kartläggning (that is the paid service)
 
 **Starter task**:
-The one repetitive task Sali suggests as a first automation after an AI check. A suggestion for the call with Salar, not a promise.
+The one repetitive task Sali suggests as a first automation after an AI check. A suggestion for the First call, not a promise.
 _Avoid_: Recommendation, solution
 
-**Summary for Salar**:
+**Summary for Saliway**:
 Three lines (business, problem, Starter task) that Sali writes into the booking form's message field. The Visitor sees it, may change it, and decides whether to send it.
 _Avoid_: Lead summary, transcript
 
@@ -45,5 +45,5 @@ What a Visitor sends through the booking form, with consent. The only thing abou
 _Avoid_: Lead, booking, ticket
 
 **First call**:
-The first conversation with Salar: 30 minutes, free, no commitment. After it Salar sends a clear proposal.
+The first conversation with Saliway: 30 minutes, free, no commitment. After it the Visitor gets a clear proposal.
 _Avoid_: Demo, sales call, meeting

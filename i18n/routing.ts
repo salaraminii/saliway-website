@@ -15,7 +15,7 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/services': { sv: '/tjanster', en: '/services' },
-    '/about': { sv: '/om-mig', en: '/about' },
+    '/about': { sv: '/om-oss', en: '/about' },
     '/contact': { sv: '/kontakt', en: '/contact' },
     '/privacy': { sv: '/integritetspolicy', en: '/privacy' },
   },

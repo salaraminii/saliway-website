@@ -1,6 +1,6 @@
 // Sali, the chat assistant (GLOSSARY.md). One request = one answer, streamed as NDJSON lines:
 //   {"t":"text","v":"..."}        part of the answer
-//   {"t":"booking","summary":"..."} show the booking button, with the Summary for Salar when not empty
+//   {"t":"booking","summary":"..."} show the booking button, with the Summary for Saliway when not empty
 //   {"t":"stop","reason":"limit" | "unavailable"}  no (further) answer; the widget shows the form link
 // Nothing is stored here except numbers (lib/sali/guards.ts). The conversation itself lives in the visitor's tab.
 import Anthropic from '@anthropic-ai/sdk';
@@ -29,7 +29,7 @@ const BOOKING_TOOL: Anthropic.Tool = {
       summary: {
         type: 'string',
         description:
-          'Summary for Salar: up to three short lines (Business, Problem, Starter task), labels in the language of the conversation. Empty string when nothing is known yet. No personal data.',
+          'Summary for the Saliway team: up to three short lines (Business, Problem, Starter task), labels in the language of the conversation. Empty string when nothing is known yet. No personal data.',
       },
     },
     required: ['summary'],
