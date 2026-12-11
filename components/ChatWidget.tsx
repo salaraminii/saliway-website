@@ -23,7 +23,7 @@ export type ChatLabels = {
 
 type Msg =
   | { role: 'user'; text: string }
-  | { role: 'assistant'; text: string; summary?: string }
+  | { role: 'assistant'; text: string; booking?: boolean; summary?: string }
   | { role: 'notice'; kind: 'limit' | 'unavailable' };
 
 type Saved = { messages: Msg[]; bookingShown: boolean };
@@ -133,15 +133,16 @@ export default function ChatWidget({ labels, locale, bookLabel }: { labels: Chat
       .map((m) => ({ role: m.role, content: m.text }));
 
     let answer = '';
+    let booking = false;
     let summary: string | undefined;
     let notice: 'limit' | 'unavailable' | undefined;
     const render = () =>
       update((s) => {
         const base = withUser.messages;
         const msgs: Msg[] = [...base];
-        if (answer || summary) msgs.push({ role: 'assistant', text: answer, summary });
+        if (answer || booking) msgs.push({ role: 'assistant', text: answer, booking, summary });
         if (notice) msgs.push({ role: 'notice', kind: notice });
-        return { messages: msgs, bookingShown: s.bookingShown || Boolean(summary) };
+        return { messages: msgs, bookingShown: s.bookingShown || booking };
       });
 
     try {
@@ -164,12 +165,15 @@ export default function ChatWidget({ labels, locale, bookLabel }: { labels: Chat
           if (!l.trim()) continue;
           const ev = JSON.parse(l) as { t: string; v?: string; summary?: string; reason?: 'limit' | 'unavailable' };
           if (ev.t === 'text' && ev.v) answer += ev.v;
-          else if (ev.t === 'booking' && ev.summary) summary = ev.summary;
+          else if (ev.t === 'booking') {
+            booking = true;
+            summary = ev.summary?.trim() || undefined;
+          }
           else if (ev.t === 'stop') notice = ev.reason === 'limit' ? 'limit' : 'unavailable';
         }
         render();
       }
-      if (!answer && !summary && !notice) notice = 'unavailable';
+      if (!answer && !booking && !notice) notice = 'unavailable';
     } catch {
       notice = 'unavailable';
     }
@@ -286,7 +290,7 @@ export default function ChatWidget({ labels, locale, bookLabel }: { labels: Chat
               return (
                 <div key={i} className="space-y-3">
                   {m.text && <Bubble from="assistant">{m.text}</Bubble>}
-                  {m.summary && (
+                  {m.summary ? (
                     <div className="rounded-card border border-line bg-bg p-4">
                       <p className="text-sm font-bold text-primary">{labels.summaryTitle}</p>
                       <p className="mt-1 text-sm whitespace-pre-line">{m.summary}</p>
@@ -295,6 +299,14 @@ export default function ChatWidget({ labels, locale, bookLabel }: { labels: Chat
                         {bookLabel}
                       </button>
                     </div>
+                  ) : (
+                    m.booking && (
+                      <div className="mr-10">
+                        <button type="button" onClick={() => book()} className="btn-secondary w-full">
+                          {bookLabel}
+                        </button>
+                      </div>
+                    )
                   )}
                 </div>
               );

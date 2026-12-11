@@ -1,6 +1,6 @@
 // Sali, the chat assistant (GLOSSARY.md). One request = one answer, streamed as NDJSON lines:
 //   {"t":"text","v":"..."}        part of the answer
-//   {"t":"booking","summary":"..."} show the booking card with the Summary for Salar
+//   {"t":"booking","summary":"..."} show the booking button, with the Summary for Salar when not empty
 //   {"t":"stop","reason":"limit" | "unavailable"}  no (further) answer; the widget shows the form link
 // Nothing is stored here except numbers (lib/sali/guards.ts). The conversation itself lives in the visitor's tab.
 import Anthropic from '@anthropic-ai/sdk';
@@ -28,7 +28,8 @@ const BOOKING_TOOL: Anthropic.Tool = {
     properties: {
       summary: {
         type: 'string',
-        description: 'Exactly three short lines: Business, Problem, Starter task. No personal data.',
+        description:
+          'Summary for Salar: up to three short lines (Business, Problem, Starter task), labels in the language of the conversation. Empty string when nothing is known yet. No personal data.',
       },
     },
     required: ['summary'],
@@ -141,8 +142,9 @@ export async function POST(request: Request): Promise<Response> {
             (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use' && b.name === BOOKING_TOOL_NAME,
           );
           const summary = (call?.input as { summary?: unknown } | undefined)?.summary;
-          if (typeof summary === 'string' && summary.trim()) {
-            send({ t: 'booking', summary: summary.trim().slice(0, MAX_SUMMARY_CHARS) });
+          if (call) {
+            // An empty summary still shows the booking button, just without the summary card.
+            send({ t: 'booking', summary: typeof summary === 'string' ? summary.trim().slice(0, MAX_SUMMARY_CHARS) : '' });
           } else if (!sentText) {
             send({ t: 'stop', reason: 'unavailable' });
           }
