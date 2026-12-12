@@ -10,6 +10,7 @@
 //  3. Max 20 words per sentence, max 3 sentences per text (brief 13, brand guide 8.5).
 //  4. No hype words (brand guide 8.6).
 //  5. No "I" / "jag" in Saliway's voice: Saliway speaks as "we" / "vi" (brand guide 8.3, decision 2026-12-11).
+//     Exceptions: the Visitor's own voice, Sali about itself, and Salar's own words in the founder card (2026-12-12).
 //  6. No color outside the brand tokens (brand guide 4.1 + 4.2).
 //  7. Open drafts and [[TBD]] markers.
 import { readdirSync, statSync } from 'node:fs';
@@ -76,7 +77,7 @@ for (const lang of LOCALES) {
 
     // 5. Saliway speaks as a team: "vi" / "we", never "jag" / "I".
     //    Allowed exceptions: the Visitor's own voice (consent box, FAQ questions) and Sali about itself (chat.*).
-    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|chat\.|telegram\.)/;
+    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|chat\.|telegram\.|about\.founder\.text\.)/;
     const iEn = /(^|[^\p{L}])(i|me|my|mine|myself|i'm|i'll|i've)(?=[^\p{L}]|$)/iu;
     const iSv = /(^|[^\p{L}])(jag|mig|min|mitt|mina|mej)(?=[^\p{L}]|$)/iu;
     if (!visitorOrSali.test(key) && ((lang === 'en' && iEn.test(value)) || (lang === 'sv' && iSv.test(value)))) {

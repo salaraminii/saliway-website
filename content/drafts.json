@@ -12,7 +12,7 @@
     { "key": "about.howTitle", "langs": ["sv", "en"], "basis": "About page: \"How we work\" section with the approved steps and principles.", "approved": true },
     { "key": "about.founder.title", "langs": ["sv", "en"], "basis": "About page: founder card (client decision 2026-12-12: only the IT degree and the construction experience stay, no employer names or years).", "approved": true },
     { "key": "about.founder.role", "langs": ["sv", "en"], "basis": "About page: founder card, role from brief 1 (\"founder of Saliway\").", "approved": true },
-    { "key": "about.founder.text.*", "langs": ["sv", "en"], "basis": "About page founder card, client request 2026-12-12 (second round): no degree, no n8n; Salar is an IT engineer (client's own fact), specialist in AI automation and consulting, how he helps businesses.", "approved": false },
+    { "key": "about.founder.text.*", "langs": ["sv", "en"], "basis": "About page founder card in Salar's own voice (client request 2026-12-12, third round): \"jag/I\" for Salar, \"vi/we\" for Saliway. No degree, no n8n.", "approved": false },
     { "key": "about.quote", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\"). Brand key message, rewritten to \"you\".", "approved": true },
     { "key": "meta.aboutDescription", "langs": ["sv", "en"], "basis": "SEO review 2026-12-12: About page description as a team.", "approved": true },
     { "key": "meta.servicesTitle", "langs": ["sv", "en"], "basis": "SEO review 2026-12-12 (client request): page title with search words.", "approved": true },

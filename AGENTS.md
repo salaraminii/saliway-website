@@ -10,6 +10,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Saliway voice
 
-Saliway speaks as a team: "vi" / "we", never "jag" / "I" (client decision 2026-12-11, brand guide 8.3). Salar, the founder, is named in the third person. Never invent team members, names, roles or a team size. "jag" / "I" is allowed only in the Visitor's own voice (for example the consent box) and for Sali about itself. `npm run check:content` enforces this.
+Saliway speaks as a team: "vi" / "we", never "jag" / "I" (client decision 2026-12-11, brand guide 8.3). Salar, the founder, is named in the third person. Never invent team members, names, roles or a team size. "jag" / "I" is allowed only in the Visitor's own voice (for example the consent box), for Sali about itself, and for Salar's own words in the founder card on the About page (client decision 2026-12-12). `npm run check:content` enforces this.
 
 All new or changed website texts are drafts in `content/drafts.json` until the client approves them. Never mark a draft approved yourself.

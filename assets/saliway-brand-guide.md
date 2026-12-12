@@ -284,6 +284,7 @@ The PDF says: much white space, no gradients, no heavy shadows, no neon. These r
 - English: **"you"**.
 - Saliway speaks as a team: **"we" / "vi"**. Never "I" / "jag" in Saliway's voice (client decision 2026-12-11).
 - Salar, the founder, is named in the third person ("Salar", "han" / "he"). Never invent team members, names, roles or a team size.
+- One exception: in the founder card on the About page, Salar speaks in his own words ("jag" / "I" about himself, "vi" / "we" about Saliway). Client decision 2026-12-12.
 - Older "I" / "jag" example texts in this guide are kept as history. The website uses the approved "we" / "vi" versions in content/drafts.json.
 
 ### 8.4 Key messages

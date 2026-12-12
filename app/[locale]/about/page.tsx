@@ -94,11 +94,14 @@ export default async function AboutPage({ params }: Props) {
               {common('founderName')}
             </h2>
             <p className="mt-2 font-medium text-muted">{t('founder.role')}</p>
-            {founderText.map((line) => (
-              <p key={line} className="mt-4 max-w-[60ch]">
-                {line}
-              </p>
-            ))}
+            {/* Salar's own words (client decision 2026-12-12): "I" for him, "we" for Saliway. */}
+            <blockquote className="mt-6 max-w-[60ch] border-l-4 border-secondary pl-5">
+              {founderText.map((line) => (
+                <p key={line} className="type-body-lg mt-3 first:mt-0">
+                  {line}
+                </p>
+              ))}
+            </blockquote>
             <a href={LINKEDIN_URL} className="link mt-6 inline-flex min-h-11 items-center gap-2">
               {common('linkedinProfile')}
               <ExternalLink size={16} strokeWidth={2} aria-hidden />

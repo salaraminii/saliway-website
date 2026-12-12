@@ -122,17 +122,17 @@ Why: About page: founder card, role from brief 1 ("founder of Saliway").
 
 ### `about.founder.text.*` — waiting for approval
 
-Why: About page founder card, client request 2026-12-12 (second round): no degree, no n8n; Salar is an IT engineer (client's own fact), specialist in AI automation and consulting, how he helps businesses.
+Why: About page founder card in Salar's own voice (client request 2026-12-12, third round): "jag/I" for Salar, "vi/we" for Saliway. No degree, no n8n.
 
 `about.founder.text.0`
 
-- SV (draft): Salar är IT-ingenjör och har AI-automatisering och AI-rådgivning som specialitet.
-- EN (draft): Salar is an IT engineer who specialises in AI automation and AI consulting.
+- SV (draft): Jag är IT-ingenjör, med AI-automatisering och AI-rådgivning som specialitet.
+- EN (draft): I'm an IT engineer, with AI automation and AI consulting as my speciality.
 
 `about.founder.text.1`
 
-- SV (draft): Han hjälper företag att se var AI gör verklig nytta. Sedan automatiserar han återkommande arbete, enkelt och säkert.
-- EN (draft): He helps businesses see where AI brings real value. Then he automates repetitive work in a simple and safe way.
+- SV (draft): I Saliway hjälper vi dig att se var AI gör verklig nytta i ditt företag. Sedan automatiserar vi det återkommande arbetet, enkelt och säkert.
+- EN (draft): At Saliway, we help you see where AI brings real value to your business. Then we automate the repetitive work in a simple and safe way.
 
 ### `about.quote` — approved
 
