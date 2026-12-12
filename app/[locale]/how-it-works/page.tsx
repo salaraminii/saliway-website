@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, Check, PhoneCall } from 'lucide-react';
+import { ArrowRight, Check, CircleCheck, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import FinalCta from '@/components/FinalCta';
+import SectionHeading from '@/components/SectionHeading';
 
 // "How it works" as its own page (client request 2026-12-12: every menu item leads to its own place).
 // Approved texts only: the three steps, how we work, the free first call and the common questions.
@@ -31,12 +32,22 @@ export default async function HowItWorksPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-bg">
+      {/* Laid out as the client's mock-up "How it works" (2026-12-12). */}
+      <section className="section-soft">
         <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
-          <h1 className="type-display text-primary">{home('how.title')}</h1>
-          <p className="type-body-lg mt-6 max-w-[60ch]">{home('how.lead')}</p>
-          <div className="mt-12">
+          <SectionHeading level={1} title={home('how.title')} lead={home('how.lead')} />
+          <div className="mt-16">
             <ProcessSteps steps={steps} />
+          </div>
+          <div className="mt-14 flex flex-col items-center gap-4 text-center">
+            <Link href="/contact" className="btn-blue" data-cta>
+              {home('hero.ctaFree')}
+              <ArrowRight size={18} strokeWidth={2} aria-hidden />
+            </Link>
+            <p className="flex items-center gap-2 text-sm font-medium text-muted">
+              <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
+              {home('hero.note')}
+            </p>
           </div>
         </div>
       </section>
@@ -58,9 +69,11 @@ export default async function HowItWorksPage({ params }: Props) {
           </div>
 
           {/* The free first call: the first step for everyone. */}
-          <div className="card card-highlight flex flex-col justify-between gap-6 self-start">
+          <div className="card-soft flex flex-col justify-between gap-6 self-start p-6 lg:p-8">
             <div className="flex items-start gap-4">
-              <PhoneCall size={28} strokeWidth={2} className="mt-1 shrink-0 text-secondary" aria-hidden />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
+                <PhoneCall size={24} strokeWidth={2} aria-hidden />
+              </span>
               <div>
                 <h2 className="type-h3 text-primary">{services('firstCall.title')}</h2>
                 <p className="mt-1">{services('firstCall.text')}</p>

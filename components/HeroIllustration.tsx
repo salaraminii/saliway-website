@@ -57,36 +57,58 @@ function Question({ x, y }: { x: number; y: number }) {
   );
 }
 
-type CardKind = 'check' | 'progress' | 'calendar';
+type CardKind = 'check' | 'progress' | 'checkbox' | 'calendar';
 
-/** A finished task: green check (or calendar), a title line and a second line or a progress bar. */
-function TaskCard({ cy, kind }: { cy: number; kind: CardKind }) {
+/** A finished task (client mock-up 1, 2026-12-12): green check, a ticked box or a calendar,
+ *  a title line and a second line or a progress bar. A flat offset shape under it gives a little depth. */
+function TaskCard({ cy, kind, fill = 56 }: { cy: number; kind: CardKind; fill?: number }) {
+  const h = 48;
   return (
-    <g transform={`translate(470 ${cy - 28})`}>
-      <rect width="158" height="56" rx="14" fill={C.white} stroke={C.line} strokeWidth="2" />
-      {kind === 'calendar' ? (
-        <g transform="translate(15 15)">
-          <rect width="26" height="26" rx="6" fill={C.blue} />
-          <path d="M0 9 H26" stroke={C.white} strokeWidth="2.5" />
-          <circle cx="8" cy="17" r="2.5" fill={C.white} />
-          <circle cx="18" cy="17" r="2.5" fill={C.white} />
-        </g>
-      ) : (
-        <g>
-          <circle cx="28" cy="28" r="13" fill={C.green} />
-          <path d="M22 28 L26.5 32.5 L34.5 24" fill="none" stroke={C.white} strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+    <g transform={`translate(470 ${cy - h / 2})`}>
+      <rect y="4" width="158" height={h} rx="13" fill={C.line} />
+      <rect width="158" height={h} rx="13" fill={C.white} stroke={C.line} strokeWidth="2" />
+      {kind === 'calendar' && (
+        <g transform="translate(13 12)">
+          <rect width="24" height="24" rx="6" fill={C.blue} />
+          <path d="M0 8 H24" stroke={C.white} strokeWidth="2.5" />
+          <circle cx="7.5" cy="15.5" r="2.3" fill={C.white} />
+          <circle cx="16.5" cy="15.5" r="2.3" fill={C.white} />
         </g>
       )}
-      <rect x="54" y="17" width="86" height="8" rx="4" fill={C.lineDark} />
+      {kind === 'checkbox' && (
+        <g transform="translate(13 12)">
+          <rect width="24" height="24" rx="6" fill={C.white} stroke={C.blue} strokeWidth="2.5" />
+          <path d="M6.5 12 L10.5 16 L18 8" fill="none" stroke={C.blue} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+      {(kind === 'check' || kind === 'progress') && (
+        <g>
+          <circle cx="25" cy="24" r="12" fill={C.green} />
+          <path d="M19.5 24 L23.5 28 L30.5 20.5" fill="none" stroke={C.white} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      )}
+      <rect x="50" y="14" width="90" height="7.5" rx="3.75" fill={C.lineDark} />
       {kind === 'progress' ? (
         <>
-          <rect x="54" y="32" width="86" height="7" rx="3.5" fill={C.line} />
-          <rect x="54" y="32" width="56" height="7" rx="3.5" fill={C.green} />
+          <rect x="50" y="28" width="90" height="7" rx="3.5" fill={C.line} />
+          <rect x="50" y="28" width={fill} height="7" rx="3.5" fill={C.green} />
         </>
       ) : (
-        <rect x="54" y="32" width="56" height="7" rx="3.5" fill={C.line} />
+        <rect x="50" y="28" width="56" height="7" rx="3.5" fill={C.line} />
       )}
     </g>
+  );
+}
+
+/** A small four-point star. */
+function Sparkle({ x, y, s, color }: { x: number; y: number; s: number; color: string }) {
+  const a = s * 0.18;
+  return (
+    <path
+      transform={`translate(${x} ${y})`}
+      d={`M0 ${-s} Q${a} ${-a} ${s} 0 Q${a} ${a} 0 ${s} Q${-a} ${a} ${-s} 0 Q${-a} ${-a} 0 ${-s} Z`}
+      fill={color}
+    />
   );
 }
 
@@ -137,18 +159,23 @@ export default function HeroIllustration({ className = '' }: { className?: strin
     { x: 70, y: 304, el: <Question x={70} y={304} /> },
     { x: 156, y: 362, el: <Doc x={156} y={362} r={-6} /> },
   ];
-  // Finished tasks on the right, evenly around the exit point.
-  const outputs: { cy: number; kind: CardKind; color: string }[] = [
-    { cy: OUT.y - 126, kind: 'check', color: C.blue },
-    { cy: OUT.y - 42, kind: 'progress', color: C.blue },
-    { cy: OUT.y + 42, kind: 'progress', color: C.green },
-    { cy: OUT.y + 126, kind: 'calendar', color: C.blue },
+  // Five finished tasks on the right, evenly around the exit point (as in the client's mock-up 1).
+  const outputs: { cy: number; kind: CardKind; color: string; fill?: number }[] = [
+    { cy: OUT.y - 132, kind: 'check', color: C.blue },
+    { cy: OUT.y - 66, kind: 'progress', color: C.blue, fill: 62 },
+    { cy: OUT.y, kind: 'progress', color: C.green, fill: 76 },
+    { cy: OUT.y + 66, kind: 'checkbox', color: C.blue },
+    { cy: OUT.y + 132, kind: 'calendar', color: C.blue },
   ];
 
   return (
     <svg viewBox="34 52 600 350" className={className} aria-hidden="true" focusable="false">
-      {/* One flat circle behind the cube */}
+      {/* One flat circle behind the cube, two small dots and two sparkles (flat, as round shapes in mock-up 1) */}
       <circle cx="320" cy="204" r="128" fill={C.blueLight} opacity="0.18" />
+      <circle cx="414" cy="92" r="11" fill={C.blueLight} opacity="0.7" />
+      <circle cx="232" cy="330" r="7" fill={C.blueLight} opacity="0.7" />
+      <Sparkle x={262} y={86} s={9} color={C.blue} />
+      <Sparkle x={388} y={318} s={7} color={C.blue} />
 
       {/* Input lines into the entry point */}
       <g stroke={C.lineDark} strokeWidth="2.5" strokeLinecap="round" fill="none">
@@ -219,7 +246,7 @@ export default function HeroIllustration({ className = '' }: { className?: strin
       <circle cx={OUT.x} cy={OUT.y} r="6" fill={C.white} stroke={C.blueLight} strokeWidth="3" />
 
       {outputs.map((o) => (
-        <TaskCard key={`card-${o.cy}`} cy={o.cy} kind={o.kind} />
+        <TaskCard key={`card-${o.cy}`} cy={o.cy} kind={o.kind} fill={o.fill} />
       ))}
     </svg>
   );

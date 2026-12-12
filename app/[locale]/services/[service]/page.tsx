@@ -1,9 +1,11 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowLeft, ArrowRight, GraduationCap, PhoneCall, Search, Workflow } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale, type ServicePage } from '@/i18n/routing';
 import { absoluteUrl, pageMetadata } from '@/lib/metadata';
 import FinalCta from '@/components/FinalCta';
+import ServiceArt from '@/components/illustrations/ServiceArt';
+import ServiceCard, { SERVICE_TINTS } from '@/components/ServiceCard';
 
 // One page per service (client decision 2026-12-12). All texts are the approved service texts;
 // the page only arranges them: summary, who it is for, what you get, the free first call and the other services.
@@ -11,7 +13,10 @@ import FinalCta from '@/components/FinalCta';
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string };
 
-const ICONS = [Search, Workflow, GraduationCap];
+/** "What you get" is written as short sentences; each one becomes a line with a check. The words stay the same. */
+function sentences(text: string) {
+  return text.split(/(?<=\.)\s+/).filter(Boolean);
+}
 
 // Only the three services exist; any other address is a 404.
 export const dynamicParams = false;
@@ -58,7 +63,6 @@ export default async function ServicePageView({ params }: Props) {
   const home = await getTranslations('home');
   const items = t.raw('items') as Service[];
   const item = items[i];
-  const Icon = ICONS[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
 
   return (
@@ -70,30 +74,46 @@ export default async function ServicePageView({ params }: Props) {
             {home('services.more')}
           </Link>
 
-          <div className="mt-6 flex items-center gap-4">
-            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-control bg-white text-secondary shadow-sm">
-              <Icon size={28} strokeWidth={2} aria-hidden />
-            </span>
-            <h1 className="type-display text-primary">{item.title}</h1>
+          {/* Title and summary next to the service picture (client mock-up "Services", 2026-12-12). */}
+          <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
+            <div>
+              <h1 className="type-display text-primary">{item.title}</h1>
+              <p className="type-body-lg mt-6 max-w-[60ch]">{item.summary}</p>
+            </div>
+            <div className={`card-soft rounded-[20px] border-0 p-5 ${SERVICE_TINTS[i]}`}>
+              <ServiceArt index={i} className="mx-auto h-auto w-full max-w-[420px]" />
+            </div>
           </div>
-          <p className="type-body-lg mt-6 max-w-[60ch]">{item.summary}</p>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-            <dl className="card space-y-6">
+            <dl className="card-soft space-y-6 p-6 lg:p-8">
               <div>
                 <dt className="type-h3 text-primary">{t('forWhomLabel')}</dt>
                 <dd className="mt-2">{item.forWhom}</dd>
               </div>
               <div>
                 <dt className="type-h3 text-primary">{t('getsLabel')}</dt>
-                <dd className="mt-2">{item.gets}</dd>
+                <dd className="mt-3">
+                  <ul className="space-y-2.5">
+                    {sentences(item.gets).map((line) => (
+                      <li key={line} className="flex gap-2.5">
+                        <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
+                          <Check size={15} strokeWidth={2.5} aria-hidden />
+                        </span>
+                        <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </dd>
               </div>
             </dl>
 
             {/* The free first call: every service starts here. */}
-            <div className="card card-highlight flex flex-col justify-between gap-6">
+            <div className="card-soft flex flex-col justify-between gap-6 p-6 lg:p-8">
               <div className="flex items-start gap-4">
-                <PhoneCall size={28} strokeWidth={2} className="mt-1 shrink-0 text-secondary" aria-hidden />
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
+                  <PhoneCall size={24} strokeWidth={2} aria-hidden />
+                </span>
                 <div>
                   <h2 className="type-h3 text-primary">{t('firstCall.title')}</h2>
                   <p className="mt-1">{t('firstCall.text')}</p>
@@ -119,24 +139,9 @@ export default async function ServicePageView({ params }: Props) {
             {t('otherTitle')}
           </h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-2">
-            {others.map(({ href, j }) => {
-              const OtherIcon = ICONS[j];
-              return (
-                <li key={href} className="card relative">
-                  <OtherIcon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
-                  <h3 className="type-h3 mt-4 text-primary">
-                    <Link href={href} className="after:absolute after:inset-0 hover:text-secondary">
-                      {items[j].title}
-                    </Link>
-                  </h3>
-                  <p className="mt-2">{items[j].summary}</p>
-                  <span className="link mt-4 inline-flex items-center gap-2" aria-hidden>
-                    {t('readMore')}
-                    <ArrowRight size={18} strokeWidth={2} />
-                  </span>
-                </li>
-              );
-            })}
+            {others.map(({ href, j }) => (
+              <ServiceCard key={href} index={j} href={href} title={items[j].title} summary={items[j].summary} readMore={t('readMore')} />
+            ))}
           </ul>
         </div>
       </section>

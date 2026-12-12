@@ -1,9 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, GraduationCap, PhoneCall, Search, Workflow } from 'lucide-react';
+import { ArrowRight, Check, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import QuoteBlock from '@/components/QuoteBlock';
+import SectionHeading from '@/components/SectionHeading';
+import ServiceArt from '@/components/illustrations/ServiceArt';
+import { SERVICE_TINTS } from '@/components/ServiceCard';
 import FinalCta from '@/components/FinalCta';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
@@ -14,7 +17,10 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({ locale, href: '/services', title: meta('servicesTitle'), description: meta('servicesDescription') });
 }
 
-const ICONS = [Search, Workflow, GraduationCap];
+/** "What you get" is written as short sentences; each one becomes a line with a check. The words stay the same. */
+function sentences(text: string) {
+  return text.split(/(?<=\.)\s+/).filter(Boolean);
+}
 
 type Service = { title: string; summary: string; forWhom: string; gets: string };
 type Compare = { option: string; answer: string };
@@ -31,15 +37,68 @@ export default async function ServicesPage({ params }: Props) {
 
   return (
     <>
+      {/* Laid out as the client's mock-up "Services" (2026-12-12): centred title, then a card per service
+          with a picture on a pale panel. Each card: who it is for, what you get, the next step (brief 6). No prices. */}
       <section className="bg-bg">
-        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-24 lg:pb-24">
-          <h1 className="type-display text-primary">{t('title')}</h1>
-          <p className="type-body-lg mt-6 max-w-[60ch]">{t('lead')}</p>
+        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
+          <SectionHeading level={1} title={t('title')} lead={t('lead')} />
+
+          <ul className="mt-14 grid gap-6 lg:grid-cols-3">
+            {items.map((item, i) => (
+              <li key={item.title} id={`service-${i + 1}`} className="card-soft flex scroll-mt-28 flex-col p-3">
+                <div className={`rounded-[14px] px-4 py-4 ${SERVICE_TINTS[i]}`}>
+                  <ServiceArt index={i} className="mx-auto h-auto w-full max-w-[300px]" />
+                </div>
+                <div className="flex flex-1 flex-col px-3 pt-5 pb-3">
+                  <h2 className="type-h3 text-primary">
+                    <Link href={SERVICE_PAGES[i]} className="hover:text-secondary hover:underline">
+                      {item.title}
+                    </Link>
+                  </h2>
+                  <p className="mt-2 font-medium text-primary">{item.summary}</p>
+                  <dl className="mt-5 flex-1 space-y-5">
+                    <div>
+                      <dt className="font-semibold text-primary">{t('forWhomLabel')}</dt>
+                      <dd className="mt-1">{item.forWhom}</dd>
+                    </div>
+                    <div>
+                      <dt className="font-semibold text-primary">{t('getsLabel')}</dt>
+                      <dd className="mt-2">
+                        <ul className="space-y-2">
+                          {sentences(item.gets).map((line) => (
+                            <li key={line} className="flex gap-2.5">
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
+                                <Check size={15} strokeWidth={2.5} aria-hidden />
+                              </span>
+                              <span>{line}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </dd>
+                    </div>
+                  </dl>
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 border-t border-line pt-3">
+                    <Link href={SERVICE_PAGES[i]} className="link inline-flex min-h-11 items-center gap-2">
+                      {t('readMore')}
+                      <span className="sr-only">: {item.title}</span>
+                      <ArrowRight size={18} strokeWidth={2} aria-hidden />
+                    </Link>
+                    <Link href="/contact" className="link inline-flex min-h-11 items-center gap-2">
+                      {common('ctaPrimary')}
+                      <ArrowRight size={18} strokeWidth={2} aria-hidden />
+                    </Link>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
 
           {/* The free first call: where every service starts (client brief 12, 2026-12-12). */}
-          <div className="card card-highlight mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="card-soft mt-10 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between lg:px-8">
             <div className="flex items-start gap-4">
-              <PhoneCall size={28} strokeWidth={2} className="mt-1 shrink-0 text-secondary" aria-hidden />
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
+                <PhoneCall size={24} strokeWidth={2} aria-hidden />
+              </span>
               <div>
                 <h2 className="type-h3 text-primary">{t('firstCall.title')}</h2>
                 <p className="mt-1">{t('firstCall.text')}</p>
@@ -51,53 +110,17 @@ export default async function ServicesPage({ params }: Props) {
             </Link>
           </div>
 
-          {/* Each card: who it is for, what you get, the next step (brief 6). No prices. */}
-          <ul className="mt-12 grid gap-6 lg:grid-cols-3">
-            {items.map((item, i) => {
-              const Icon = ICONS[i];
-              return (
-                <li key={item.title} id={`service-${i + 1}`} className="card flex scroll-mt-28 flex-col">
-                  <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
-                  <h2 className="type-h3 mt-4 text-primary">
-                    <Link href={SERVICE_PAGES[i]} className="hover:text-secondary hover:underline">
-                      {item.title}
-                    </Link>
-                  </h2>
-                  <p className="mt-2 font-medium text-primary">{item.summary}</p>
-                  <dl className="mt-4 flex-1 space-y-4">
-                    <div>
-                      <dt className="font-semibold text-primary">{t('forWhomLabel')}</dt>
-                      <dd className="mt-1">{item.forWhom}</dd>
-                    </div>
-                    <div>
-                      <dt className="font-semibold text-primary">{t('getsLabel')}</dt>
-                      <dd className="mt-1">{item.gets}</dd>
-                    </div>
-                  </dl>
-                  <div className="mt-6 flex flex-wrap gap-x-6">
-                    <Link href={SERVICE_PAGES[i]} className="link inline-flex min-h-11 items-center gap-2">
-                      {t('readMore')}
-                      <span className="sr-only">: {item.title}</span>
-                      <ArrowRight size={18} strokeWidth={2} aria-hidden />
-                    </Link>
-                    <Link href="/contact" className="link inline-flex min-h-11 items-center gap-2">
-                      {common('ctaPrimary')}
-                    </Link>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-
-          <Link href="/how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
-            {home('how.title')}
-            <ArrowRight size={18} strokeWidth={2} aria-hidden />
-          </Link>
+          <div className="mt-8 text-center">
+            <Link href="/how-it-works" className="link inline-flex min-h-11 items-center gap-2">
+              {home('how.title')}
+              <ArrowRight size={18} strokeWidth={2} aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* The options in the customer's mind (brief 9). No competitor names. */}
-      <section aria-labelledby="compare-title" className="bg-bg">
+      <section aria-labelledby="compare-title" className="border-t border-line bg-white">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="compare-title" className="type-h2 text-primary">
             {t('compare.title')}

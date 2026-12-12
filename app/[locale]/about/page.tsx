@@ -43,12 +43,12 @@ export default async function AboutPage({ params }: Props) {
       </section>
 
       {/* How we work: the three steps (brand guide 9.8) and our promises */}
-      <section aria-labelledby="how-title" className="border-y border-line bg-white">
+      <section aria-labelledby="how-title" className="section-soft border-y border-line">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="how-title" className="type-h2 text-primary">
             {t('howTitle')}
           </h2>
-          <div className="mt-12">
+          <div className="mt-16">
             <ProcessSteps steps={steps} />
           </div>
           <ul className="mt-12 grid gap-4 md:grid-cols-3">

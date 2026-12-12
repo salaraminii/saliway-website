@@ -78,6 +78,9 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
   useEffect(() => setServicesOpen(false), [pathname]);
 
   const close = () => setOpen(false);
+  // Desktop: a short blue bar under the current menu item, on the bottom edge of the header (client mock-up, 2026-12-12).
+  const bar =
+    "relative after:absolute after:inset-x-0 after:-bottom-4 after:h-[3px] after:rounded-full after:bg-secondary after:opacity-0 after:content-['']";
   const current = (href: AppPathname) => (pathname === href ? 'page' : undefined);
 
   // Language switch keeps the visitor on the same page (brand guide 11).
@@ -116,8 +119,8 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               aria-expanded={servicesOpen}
               aria-controls="services-menu"
               onClick={() => setServicesOpen((v) => !v)}
-              className={`inline-flex min-h-11 items-center gap-1 font-medium transition-colors hover:text-secondary ${
-                pathname.startsWith('/services') ? 'text-secondary' : 'text-ink'
+              className={`${bar} inline-flex min-h-11 items-center gap-1 font-medium transition-colors hover:text-secondary ${
+                pathname.startsWith('/services') ? 'text-secondary after:opacity-100' : 'text-ink'
               }`}
             >
               {labels.services}
@@ -158,7 +161,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             <Link
               href="/how-it-works"
               aria-current={current('/how-it-works')}
-              className="font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary"
+              className={`${bar} inline-flex min-h-11 items-center font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary aria-[current=page]:after:opacity-100`}
             >
               {labels.how}
             </Link>
@@ -168,7 +171,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               <Link
                 href={item.href}
                 aria-current={current(item.href)}
-                className="font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary"
+                className={`${bar} inline-flex min-h-11 items-center font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary aria-[current=page]:after:opacity-100`}
               >
                 {labels[item.key]}
               </Link>

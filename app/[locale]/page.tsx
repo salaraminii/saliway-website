@@ -8,12 +8,9 @@ import {
   CircleCheck,
   ExternalLink,
   FileText,
-  GraduationCap,
   Mail,
   Receipt,
-  Search,
   Sparkles,
-  Workflow,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
@@ -24,6 +21,8 @@ import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import HeroIllustration from '@/components/HeroIllustration';
+import SectionHeading from '@/components/SectionHeading';
+import ServiceCard from '@/components/ServiceCard';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -102,7 +101,6 @@ function OrganizationJsonLd({ locale, description, services }: { locale: AppLoca
   );
 }
 
-const SERVICE_ICONS = [Search, Workflow, GraduationCap];
 const TASK_ICONS = [Receipt, Mail, ChartColumn, FileText, ArrowLeftRight];
 
 export default async function HomePage({ params }: Props) {
@@ -151,61 +149,62 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* How it works: brand guide 9.8 */}
-      <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-16 border-y border-line bg-white lg:scroll-mt-24">
+      {/* How it works: brand guide 9.8, laid out as the client's mock-up "How it works" (2026-12-12):
+          centred title, three step cards with pictures, then the free call. */}
+      <section id="how-it-works" aria-labelledby="how-title" className="section-soft scroll-mt-16 border-y border-line lg:scroll-mt-24">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
-          <h2 id="how-title" className="type-h2 text-primary">
-            {t('how.title')}
-          </h2>
-          <p className="type-body-lg mt-4 max-w-[60ch]">{t('how.lead')}</p>
-          <div className="mt-12">
+          <SectionHeading id="how-title" title={t('how.title')} lead={t('how.lead')} />
+          <div className="mt-16">
             <ProcessSteps steps={steps} />
           </div>
-          <Link href="/how-it-works" className="link mt-10 inline-flex min-h-11 items-center gap-2">
-            {services('readMore')}
-            <span className="sr-only">: {t('how.title')}</span>
-            <ArrowRight size={18} strokeWidth={2} aria-hidden />
-          </Link>
+          <div className="mt-14 flex flex-col items-center gap-4 text-center">
+            <div className="flex flex-col items-center gap-x-8 gap-y-3 sm:flex-row">
+              <Link href="/contact" className="btn-blue" data-cta>
+                {t('hero.ctaFree')}
+                <ArrowRight size={18} strokeWidth={2} aria-hidden />
+              </Link>
+              <Link href="/how-it-works" className="link inline-flex min-h-11 items-center gap-2">
+                {services('readMore')}
+                <span className="sr-only">: {t('how.title')}</span>
+                <ArrowRight size={18} strokeWidth={2} aria-hidden />
+              </Link>
+            </div>
+            <p className="flex items-center gap-2 text-sm font-medium text-muted">
+              <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
+              {t('hero.note')}
+            </p>
+          </div>
         </div>
       </section>
 
-      {/* Services summary */}
-      <section aria-labelledby="services-title" className="bg-bg">
+      {/* Services summary, laid out as the client's mock-up "Services" (2026-12-12): a picture on a pale panel per card. */}
+      <section aria-labelledby="services-title" className="bg-white">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
-          <h2 id="services-title" className="type-h2 text-primary">
-            {t('services.title')}
-          </h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-3">
-            {serviceItems.map((item, i) => {
-              const Icon = SERVICE_ICONS[i];
-              return (
-                <li key={item.title} className="card reveal relative transition-colors hover:border-secondary">
-                  <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
-                  <h3 className="type-h3 mt-4 text-primary">
-                    {/* The whole card is clickable; the link text is the service name. */}
-                    <Link href={SERVICE_PAGES[i]} className="after:absolute after:inset-0">
-                      {item.title}
-                    </Link>
-                  </h3>
-                  <p className="mt-3">{item.summary}</p>
-                  <span className="link mt-4 inline-flex items-center gap-2" aria-hidden>
-                    {services('readMore')}
-                    <ArrowRight size={18} strokeWidth={2} />
-                  </span>
-                </li>
-              );
-            })}
+          <SectionHeading id="services-title" title={t('services.title')} />
+          <ul className="mt-12 grid gap-6 md:grid-cols-3">
+            {serviceItems.map((item, i) => (
+              <ServiceCard
+                key={item.title}
+                index={i}
+                href={SERVICE_PAGES[i]}
+                title={item.title}
+                summary={item.summary}
+                readMore={services('readMore')}
+              />
+            ))}
           </ul>
-          <Link href="/services" className="link mt-8 inline-flex min-h-11 items-center gap-2">
-            {t('services.more')}
-            <ArrowRight size={18} strokeWidth={2} aria-hidden />
-          </Link>
+          <div className="mt-10 text-center">
+            <Link href="/services" className="link inline-flex min-h-11 items-center gap-2">
+              {t('services.more')}
+              <ArrowRight size={18} strokeWidth={2} aria-hidden />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Tasks AI can take over (brief 4). Bento grid, layout idea: Jiro "AI Marketing – Kelo".
           A chatbot card can be added here later (brief 10: chatbot is a later phase). */}
-      <section aria-labelledby="tasks-title" className="border-y border-line bg-white">
+      <section aria-labelledby="tasks-title" className="border-y border-line bg-bg">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="tasks-title" className="type-h2 text-primary">
             {t('tasks.title')}
