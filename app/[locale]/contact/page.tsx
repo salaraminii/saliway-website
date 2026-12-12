@@ -9,9 +9,8 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'nav' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
-  return pageMetadata({ locale, href: '/contact', title: t('contact'), description: meta('contactDescription') });
+  return pageMetadata({ locale, href: '/contact', title: meta('contactTitle'), description: meta('contactDescription') });
 }
 
 export default async function ContactPage({ params }: Props) {

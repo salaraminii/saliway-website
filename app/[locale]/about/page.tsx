@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { LINKEDIN_URL } from '@/lib/site';
+import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
 
@@ -11,69 +12,50 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'about' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
-  return pageMetadata({ locale, href: '/about', title: t('title'), description: meta('aboutDescription') });
+  return pageMetadata({ locale, href: '/about', title: meta('aboutTitle'), description: meta('aboutDescription') });
 }
 
+// "Om oss" speaks as the team (decision 2026-12-11): who we are, how we work, values, then the founder.
+// Never invent team members, names, roles or a team size (AGENTS.md, Saliway voice).
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
   const t = await getTranslations('about');
+  const home = await getTranslations('home');
   const common = await getTranslations('common');
   const intro = t.raw('intro') as string[];
-  const background = t.raw('background') as string[];
   const values = t.raw('values') as { title: string; text: string }[];
+  const founderText = t.raw('founder.text') as string[];
+  const steps = (await getTranslations('steps')).raw('items') as Step[];
+  const principles = home.raw('about.principles') as string[];
 
   return (
     <>
       <section className="bg-bg">
-        <div className="mx-auto grid max-w-site items-start gap-10 px-5 pt-12 pb-16 md:grid-cols-[1fr_minmax(0,360px)] md:gap-16 lg:px-8 lg:pt-24 lg:pb-24">
-          <div className="md:order-2">
-            <Image
-              src="/images/salar-amini.jpg"
-              alt={t('photoAlt')}
-              width={1024}
-              height={1024}
-              loading="eager"
-              fetchPriority="high"
-              sizes="(min-width: 768px) 360px, 280px"
-              className="w-full max-w-[280px] rounded-card border border-line md:max-w-[360px]"
-            />
-          </div>
-          <div className="md:order-1">
-            <h1 className="type-display text-primary">{t('title')}</h1>
-            <p className="type-body-lg mt-6 max-w-[60ch]">{intro[0]}</p>
-            <p className="mt-4 max-w-[60ch]">{intro[1]}</p>
-            <a href={LINKEDIN_URL} className="link mt-6 inline-flex min-h-11 items-center gap-2">
-              {common('linkedinProfile')}
-              <ExternalLink size={16} strokeWidth={2} aria-hidden />
-            </a>
-          </div>
+        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-24 lg:pb-24">
+          <h1 className="type-display text-primary">{t('title')}</h1>
+          <p className="type-body-lg mt-6 max-w-[60ch]">{intro[0]}</p>
+          <p className="mt-4 max-w-[60ch]">{intro[1]}</p>
         </div>
       </section>
 
-      {/* Real background (brief 1). Dots joined by a line, ending in one orange dot (brand guide 7.4). */}
-      <section aria-labelledby="background-title" className="border-y border-line bg-white">
+      {/* How we work: the three steps (brand guide 9.8) and our promises */}
+      <section aria-labelledby="how-title" className="border-y border-line bg-white">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
-          <h2 id="background-title" className="type-h2 text-primary">
-            {t('backgroundTitle')}
+          <h2 id="how-title" className="type-h2 text-primary">
+            {t('howTitle')}
           </h2>
-          <ul className="mt-10 max-w-[68ch]">
-            {background.map((item, i) => {
-              const last = i === background.length - 1;
-              return (
-                <li key={item} className="relative flex gap-5 pb-8 last:pb-0">
-                  {!last && <span aria-hidden className="absolute top-5 bottom-0 left-[7px] w-0.5 bg-secondary" />}
-                  <span
-                    aria-hidden
-                    className={`relative mt-1.5 h-4 w-4 shrink-0 rounded-full ${last ? 'bg-accent' : 'bg-secondary'}`}
-                  />
-                  <p>{item}</p>
-                </li>
-              );
-            })}
+          <div className="mt-12">
+            <ProcessSteps steps={steps} />
+          </div>
+          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+            {principles.map((p) => (
+              <li key={p} className="card">
+                {p}
+              </li>
+            ))}
           </ul>
         </div>
       </section>
@@ -92,6 +74,36 @@ export default async function AboutPage({ params }: Props) {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* The founder: real photo and real facts only (brief 1) */}
+      <section aria-labelledby="founder-title" className="border-t border-line bg-white">
+        <div className="mx-auto grid max-w-site items-center gap-10 px-5 py-16 md:grid-cols-[minmax(0,280px)_1fr] md:gap-16 lg:px-8 lg:py-24">
+          <Image
+            src="/images/salar-amini.jpg"
+            alt={common('founderName')}
+            width={1024}
+            height={1024}
+            sizes="(min-width: 768px) 280px, 240px"
+            className="w-full max-w-[240px] rounded-card border border-line md:max-w-[280px]"
+          />
+          <div>
+            <p className="type-eyebrow text-secondary">{t('founder.title')}</p>
+            <h2 id="founder-title" className="type-h2 mt-3 text-primary">
+              {common('founderName')}
+            </h2>
+            <p className="mt-2 font-medium text-muted">{t('founder.role')}</p>
+            {founderText.map((line) => (
+              <p key={line} className="mt-4 max-w-[60ch]">
+                {line}
+              </p>
+            ))}
+            <a href={LINKEDIN_URL} className="link mt-6 inline-flex min-h-11 items-center gap-2">
+              {common('linkedinProfile')}
+              <ExternalLink size={16} strokeWidth={2} aria-hidden />
+            </a>
+          </div>
         </div>
       </section>
 

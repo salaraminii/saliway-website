@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { AppPathname } from '@/i18n/routing';
 
@@ -60,9 +60,10 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
 
   return (
     <>
-      {/* Desktop */}
-      <nav aria-label={labels.nav} className="hidden lg:block">
-        <ul className="flex items-center gap-8">
+      {/* Desktop: links in the middle, the orange CTA on the right (client decision 2026-12-12).
+          The hero has no orange button, so this stays the one orange CTA on screen (brand guide 4.3). */}
+      <nav aria-label={labels.nav} className="hidden flex-1 items-center lg:flex">
+        <ul className="mx-auto flex items-center gap-10">
           {ITEMS.map((item) => (
             <li key={item.href}>
               <Link
@@ -75,13 +76,11 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             </li>
           ))}
           <li>{languageLink('font-medium text-ink transition-colors hover:text-secondary')}</li>
-          <li>
-            {/* Secondary style: only the hero CTA is orange (brand guide 4.3). */}
-            <Link href="/contact" className="btn-secondary">
-              {labels.cta}
-            </Link>
-          </li>
         </ul>
+        <Link href="/contact" className="btn-primary">
+          {labels.cta}
+          <ArrowRight size={18} strokeWidth={2} aria-hidden />
+        </Link>
       </nav>
 
       {/* Mobile */}

@@ -11,9 +11,8 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'services' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
-  return pageMetadata({ locale, href: '/services', title: t('title'), description: meta('servicesDescription') });
+  return pageMetadata({ locale, href: '/services', title: meta('servicesTitle'), description: meta('servicesDescription') });
 }
 
 const ICONS = [Search, Workflow, GraduationCap];

@@ -16,8 +16,8 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
-import { pageMetadata } from '@/lib/metadata';
-import { LINKEDIN_URL } from '@/lib/site';
+import { absoluteUrl, pageMetadata } from '@/lib/metadata';
+import { LINKEDIN_URL, getSiteUrl } from '@/lib/site';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
@@ -33,9 +33,74 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({
     locale,
     href: '/',
-    absoluteTitle: `${common('brand')} – ${common('tagline')}`,
+    // Keyword first for search (client decision 2026-12-12); the tagline stays the H1.
+    absoluteTitle: `${common('eyebrow')} | ${common('brand')}`,
     description: meta('homeDescription'),
   });
+}
+
+/** "Din väg in i AI" / "Your way into AI": the word AI in blue with a short orange line under it (the logo's line). */
+function highlightAi(tagline: string) {
+  const match = tagline.match(/^(.*)\bAI$/);
+  if (!match) return tagline;
+  return (
+    <>
+      {match[1]}
+      <span className="relative inline-block text-secondary">
+        AI
+        <svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" className="absolute -bottom-2 left-[-12%] h-3 w-[140%]">
+          <path d="M3 10 C 35 3, 85 3, 117 8" stroke="var(--color-accent)" strokeWidth="5" strokeLinecap="round" fill="none" />
+        </svg>
+      </span>
+    </>
+  );
+}
+
+/** Soft round shapes behind the hero, flat brand blue at low strength, and one orange curve (2% orange). */
+function HeroBackdrop() {
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 1440 760"
+      preserveAspectRatio="xMidYMid slice"
+      className="pointer-events-none absolute inset-0 h-full w-full"
+    >
+      <circle cx="1180" cy="330" r="360" fill="var(--color-secondary-light)" opacity="0.18" />
+      <circle cx="1290" cy="120" r="250" fill="var(--color-secondary-light)" opacity="0.22" />
+      <ellipse cx="980" cy="640" rx="330" ry="170" fill="var(--color-secondary-light)" opacity="0.14" />
+      <path d="M1290 560 C 1340 470, 1400 420, 1470 400" stroke="var(--color-accent)" strokeWidth="26" strokeLinecap="round" fill="none" />
+      <path d="M-40 720 C 300 640, 700 700, 1480 640 L1480 800 L-40 800 Z" fill="var(--color-white)" opacity="0.7" />
+    </svg>
+  );
+}
+
+/**
+ * Structured data for search engines (schema.org), real facts only: name, address of the site, logo,
+ * the founder and his LinkedIn, the town from the privacy text, the country served and the languages.
+ */
+function OrganizationJsonLd({ locale, description, services }: { locale: AppLocale; description: string; services: string[] }) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Saliway',
+    url: absoluteUrl(locale, '/'),
+    logo: new URL('/brand/saliway-icon-180.png', getSiteUrl()).toString(),
+    image: new URL('/brand/saliway-logo-white-on-navy.png', getSiteUrl()).toString(),
+    description,
+    founder: { '@type': 'Person', name: 'Salar Amini', sameAs: [LINKEDIN_URL] },
+    address: { '@type': 'PostalAddress', addressLocality: 'Örebro', addressCountry: 'SE' },
+    areaServed: { '@type': 'Country', name: 'Sweden' },
+    knowsLanguage: ['sv', 'en'],
+    makesOffer: services.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
+  };
+  // JSON in a script tag: escape "<" so no text can close the tag.
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
+    />
+  );
 }
 
 const SERVICE_ICONS = [Search, Workflow, GraduationCap];
@@ -48,7 +113,6 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations('home');
   const common = await getTranslations('common');
   const services = await getTranslations('services');
-  const about = await getTranslations('about');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const serviceItems = services.raw('items') as { title: string; gets: string }[];
   const principles = t.raw('about.principles') as string[];
@@ -58,24 +122,26 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      {/* Hero: brand guide 9.2. Answers the four "first 10 seconds" questions (brief 5). */}
-      <section className="bg-bg">
-        <div className="mx-auto grid max-w-site items-center gap-12 px-5 pt-12 pb-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8 lg:pt-24 lg:pb-28">
+      <OrganizationJsonLd
+        locale={locale}
+        description={t('hero.lead')}
+        services={serviceItems.map((s) => s.title)}
+      />
+      {/* Hero: brand guide 9.2, look from the client's mock-up (2026-12-12). Answers the four "first 10 seconds"
+          questions (brief 5). The orange CTA is in the header, so the hero keeps only the text link (brand guide 4.3). */}
+      <section className="relative overflow-hidden bg-bg">
+        <HeroBackdrop />
+        <div className="relative mx-auto grid max-w-site items-center gap-10 px-5 pt-12 pb-16 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:px-8 lg:pt-20 lg:pb-24">
           <div>
-          <p className="type-eyebrow text-secondary">{common('eyebrow')}</p>
-          <h1 className="type-display mt-4 text-primary">{common('tagline')}</h1>
-          <p className="type-body-lg mt-6 max-w-[60ch]">{t('hero.lead')}</p>
-          <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
-            <Link href="/contact" className="btn-primary">
-              {common('ctaPrimary')}
-            </Link>
-            <a href="#how-it-works" className="link inline-flex min-h-11 items-center gap-2">
+            <p className="type-eyebrow text-secondary">{common('eyebrow')}</p>
+            <h1 className="type-hero mt-5 text-primary">{highlightAi(common('tagline'))}</h1>
+            <p className="type-body-lg mt-8 max-w-[52ch]">{t('hero.lead')}</p>
+            <a href="#how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
               {common('ctaSecondary')}
               <ArrowDown size={18} strokeWidth={2} aria-hidden />
             </a>
           </div>
-          </div>
-          <HeroIllustration className="mx-auto w-full max-w-md lg:max-w-none" />
+          <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none" />
         </div>
       </section>
 
@@ -145,24 +211,15 @@ export default async function HomePage({ params }: Props) {
 
       <QuoteBlock text={t('quote')} />
 
-      {/* Trust: real photo, real background, the method (brief 7) */}
+      {/* Trust: Saliway as a team ("vi"), the method, and the founder's real photo (brief 7, team voice 2026-12-11). */}
       <section aria-labelledby="about-title" className="bg-white">
-        <div className="mx-auto grid max-w-site items-start gap-10 px-5 py-16 md:grid-cols-[minmax(0,320px)_1fr] md:gap-16 lg:px-8 lg:py-24">
-          <Image
-            src="/images/salar-amini.jpg"
-            alt={about('photoAlt')}
-            width={1024}
-            height={1024}
-            sizes="(min-width: 768px) 320px, 280px"
-            className="w-full max-w-[280px] rounded-card border border-line md:max-w-[320px]"
-          />
+        <div className="mx-auto grid max-w-site items-start gap-10 px-5 py-16 md:grid-cols-[1fr_minmax(0,320px)] md:gap-16 lg:px-8 lg:py-24">
           <div>
             <p className="type-eyebrow text-secondary">{t('about.eyebrow')}</p>
             <h2 id="about-title" className="type-h2 mt-3 text-primary">
-              {common('founderName')}
+              {t('about.title')}
             </h2>
-            <p className="mt-2 font-medium text-muted">{t('about.role')}</p>
-            <p className="mt-6 max-w-[60ch]">{t('about.text')}</p>
+            <p className="type-body-lg mt-6 max-w-[60ch]">{t('about.text')}</p>
 
             <h3 className="type-h3 mt-10 text-primary">{t('about.principlesTitle')}</h3>
             <ul className="mt-4 space-y-3">
@@ -174,17 +231,28 @@ export default async function HomePage({ params }: Props) {
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2">
-              <Link href="/about" className="link inline-flex min-h-11 items-center gap-2">
-                {t('about.more')}
-                <ArrowRight size={18} strokeWidth={2} aria-hidden />
-              </Link>
-              <a href={LINKEDIN_URL} className="link inline-flex min-h-11 items-center gap-2">
-                {common('linkedinProfile')}
-                <ExternalLink size={16} strokeWidth={2} aria-hidden />
-              </a>
-            </div>
+            <Link href="/about" className="link mt-8 inline-flex min-h-11 items-center gap-2">
+              {t('about.more')}
+              <ArrowRight size={18} strokeWidth={2} aria-hidden />
+            </Link>
           </div>
+          <figure className="md:pt-2">
+            <Image
+              src="/images/salar-amini.jpg"
+              alt={common('founderName')}
+              width={1024}
+              height={1024}
+              sizes="(min-width: 768px) 320px, 280px"
+              className="w-full max-w-[280px] rounded-card border border-line md:max-w-[320px]"
+            />
+            <figcaption className="mt-3 flex flex-col items-start text-muted">
+              {t('about.founderCaption')}
+              <a href={LINKEDIN_URL} className="link inline-flex min-h-11 items-center gap-1">
+                {common('linkedin')}
+                <ExternalLink size={14} strokeWidth={2} aria-hidden />
+              </a>
+            </figcaption>
+          </figure>
         </div>
       </section>
 

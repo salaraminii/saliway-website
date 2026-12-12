@@ -140,6 +140,13 @@ body {
     font-weight: 700;
     letter-spacing: -0.02em;
   }
+  /* Hero title only: larger and heavier than type-display (client mock-up, 2026-12-12). */
+  .type-hero {
+    font-size: 2.75rem;
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
   .type-h2 {
     font-size: 1.75rem;
     line-height: 1.2;
@@ -171,6 +178,9 @@ body {
   @media (min-width: 1024px) {
     .type-display {
       font-size: 3.5rem;
+    }
+    .type-hero {
+      font-size: 5rem;
     }
     .type-h2 {
       font-size: 2.5rem;

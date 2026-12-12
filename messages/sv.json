@@ -23,9 +23,12 @@
   "meta": {
     "homeDescription": "Vi förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg.",
     "servicesDescription": "Tre tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering samt utbildning och överlämning.",
-    "aboutDescription": "Salar Amini är AI-automationsspecialist och grundare av Saliway.",
+    "aboutDescription": "Vi är Saliway. Vi hittar uppgifter som AI kan ta över i ditt företag. Sedan sätter vi upp dem enkelt och rätt.",
     "contactDescription": "Boka ett samtal om var AI kan spara tid i ditt företag.",
-    "privacyDescription": "Så hanterar Saliway dina personuppgifter."
+    "privacyDescription": "Så hanterar Saliway dina personuppgifter.",
+    "servicesTitle": "Tjänster: AI-kartläggning, AI-automatisering och utbildning",
+    "aboutTitle": "Om Saliway: AI-automatisering för små företag",
+    "contactTitle": "Boka ett gratis samtal om AI i ditt företag"
   },
   "home": {
     "hero": {
@@ -42,8 +45,9 @@
     "quote": "Om AI inte är lösningen på ditt problem säger vi det ärligt.",
     "about": {
       "eyebrow": "Om oss",
-      "role": "AI-automationsspecialist och AI-konsult",
-      "text": "Salar har arbetat som mättekniker sedan 2021. Han känner vardagen i bygg- och projektföretag inifrån.",
+      "title": "Vi börjar alltid med ditt företag",
+      "text": "Vi hjälper små och medelstora företag att låta AI ta över återkommande uppgifter, i små och säkra steg. Du får raka svar på ett enkelt språk.",
+      "founderCaption": "Salar Amini, grundare av Saliway",
       "principlesTitle": "Så arbetar vi",
       "principles": [
         "Tydliga steg: prata, hitta rätt uppgift, bygg och lämna över.",
@@ -62,11 +66,11 @@
         },
         {
           "title": "E-post",
-          "text": "AI sorterar inkommande e-post och skriver förslag på svar."
+          "text": "AI sorterar din inkommande e-post och skriver förslag på svar."
         },
         {
           "title": "Rapporter",
-          "text": "AI samlar siffror och skriver en kort rapport."
+          "text": "AI samlar dina siffror och skriver en kort rapport."
         },
         {
           "title": "Offerter",
@@ -83,15 +87,15 @@
     "items": [
       {
         "title": "Prata",
-        "text": "Ett kort samtal om verksamheten och problemet."
+        "text": "Ett kort samtal om ditt företag och ditt problem."
       },
       {
         "title": "Hitta rätt uppgift",
-        "text": "Hitta den återkommande uppgift där AI ger mest värde."
+        "text": "Tillsammans hittar vi den återkommande uppgift där AI ger dig mest värde."
       },
       {
         "title": "Bygg och lämna över",
-        "text": "Bygg, testa, utbilda personalen och lämna över alla konton."
+        "text": "Vi bygger och testar, utbildar din personal och lämnar över alla konton till dig."
       }
     ]
   },
@@ -104,7 +108,7 @@
       {
         "title": "AI-kartläggning",
         "forWhom": "Du vill använda AI i det dagliga arbetet, men vet inte var du ska börja.",
-        "gets": "En kort genomgång av verksamheten. En lista över uppgifter där AI kan spara tid, och uppgifter där den inte kan det. Ett tydligt första steg."
+        "gets": "En kort genomgång av ditt företag. En lista över uppgifter där AI kan spara tid åt dig, och uppgifter där den inte kan det. Ett tydligt första steg."
       },
       {
         "title": "AI-automatisering",
@@ -114,7 +118,7 @@
       {
         "title": "Utbildning och överlämning",
         "forWhom": "Din personal ska använda automatiseringen och behöver kunna kontrollera den.",
-        "gets": "Personalen lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen."
+        "gets": "Din personal lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen."
       }
     ],
     "compare": {
@@ -144,17 +148,10 @@
   "about": {
     "title": "Om oss",
     "intro": [
-      "Salar Amini är AI-automationsspecialist och grundare av Saliway.",
-      "Många företag har testat AI utan att få resultat. Vi hjälper dem att hitta de uppgifter som AI faktiskt kan göra. Sedan sätter vi upp det enkelt och rätt, så att de sparar tid och pengar."
+      "Vi är Saliway. Vi hjälper små och medelstora företag att använda AI i det dagliga arbetet.",
+      "Kanske har du redan testat AI utan att få resultat. Vi hjälper dig att hitta de uppgifter som AI faktiskt kan göra. Sedan sätter vi upp det enkelt och rätt, så att du sparar tid och pengar."
     ],
-    "photoAlt": "Salar Amini",
-    "backgroundTitle": "Bakgrund",
-    "background": [
-      "Kandidatexamen i IT. Examen är erkänd av UHR i Sverige.",
-      "IT-supporttekniker, Shayan System, 2018–2019.",
-      "Mättekniker på Projektstrateg Sverige AB sedan 2021. Han känner vardagen i bygg- och projektföretag inifrån.",
-      "Han bygger AI-automatiseringar med n8n och AI-tjänster. n8n är ett verktyg som kopplar ihop appar utan kod. Han lär sig nya AI-verktyg varje vecka."
-    ],
+    "howTitle": "Så arbetar vi",
     "valuesTitle": "Värderingar",
     "values": [
       {
@@ -178,7 +175,15 @@
         "text": "AI är en möjlighet, inte ett hot."
       }
     ],
-    "quote": "AI ersätter inte människor. Den frigör tid för det viktiga arbetet."
+    "founder": {
+      "title": "Grundaren",
+      "role": "Grundare av Saliway",
+      "text": [
+        "Salar har en kandidatexamen i IT, erkänd av UHR i Sverige.",
+        "Han känner vardagen i bygg- och projektföretag inifrån och bygger AI-automatiseringar med n8n."
+      ]
+    },
+    "quote": "AI ersätter inte dig eller din personal. Den frigör tid för det viktiga arbetet."
   },
   "cta": {
     "title": "Vilken uppgift tar mest tid i dag?",

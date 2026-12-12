@@ -23,9 +23,12 @@
   "meta": {
     "homeDescription": "We explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools.",
     "servicesDescription": "Three services for small and medium businesses: AI opportunity audit, AI automation, and training and handover.",
-    "aboutDescription": "Salar Amini is an AI automation specialist and the founder of Saliway.",
+    "aboutDescription": "We are Saliway. We find tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
     "contactDescription": "Book a call about where AI can save time in your business.",
-    "privacyDescription": "How Saliway handles your personal data."
+    "privacyDescription": "How Saliway handles your personal data.",
+    "servicesTitle": "Services: AI opportunity audit, AI automation and training",
+    "aboutTitle": "About Saliway: AI automation for small businesses",
+    "contactTitle": "Book a free call about AI in your business"
   },
   "home": {
     "hero": {
@@ -42,8 +45,9 @@
     "quote": "If AI is not the solution to your problem, we will tell you honestly.",
     "about": {
       "eyebrow": "About us",
-      "role": "AI Automation Specialist & AI Consultant",
-      "text": "Salar has worked as a surveying technician since 2021. He knows the daily work of construction and project companies from the inside.",
+      "title": "We always start with your business",
+      "text": "We help small and medium businesses let AI take over repetitive tasks, in small and safe steps. You get straight answers in plain language.",
+      "founderCaption": "Salar Amini, founder of Saliway",
       "principlesTitle": "How we work",
       "principles": [
         "Clear steps: talk, find the right task, build and hand over.",
@@ -62,11 +66,11 @@
         },
         {
           "title": "Emails",
-          "text": "AI sorts incoming emails and drafts replies."
+          "text": "AI sorts your incoming emails and drafts replies."
         },
         {
           "title": "Reports",
-          "text": "AI collects numbers and writes a short report."
+          "text": "AI collects your numbers and writes a short report."
         },
         {
           "title": "Quotes",
@@ -83,15 +87,15 @@
     "items": [
       {
         "title": "Talk",
-        "text": "A short call about the business and the problem."
+        "text": "A short call about your business and your problem."
       },
       {
         "title": "Find the right task",
-        "text": "Find the one repetitive task where AI gives the most value."
+        "text": "Together, we find the one repetitive task where AI gives you the most value."
       },
       {
         "title": "Build and hand over",
-        "text": "Build, test, train the staff, hand over all accounts."
+        "text": "We build and test, train your staff and hand over all accounts to you."
       }
     ]
   },
@@ -104,7 +108,7 @@
       {
         "title": "AI opportunity audit",
         "forWhom": "You want to use AI in your daily work, but you do not know where to start.",
-        "gets": "A short review of the business. A list of tasks where AI can save time, and tasks where it cannot. A clear first step."
+        "gets": "A short review of your business. A list of tasks where AI can save you time, and tasks where it cannot. A clear first step."
       },
       {
         "title": "AI automation",
@@ -114,7 +118,7 @@
       {
         "title": "Training and handover",
         "forWhom": "Your staff will use the automation and need to know how to check it.",
-        "gets": "Staff learn to use and check the automation. A simple guide. Support after delivery."
+        "gets": "Your staff learn to use and check the automation. A simple guide. Support after delivery."
       }
     ],
     "compare": {
@@ -144,17 +148,10 @@
   "about": {
     "title": "About us",
     "intro": [
-      "Salar Amini is an AI automation specialist and the founder of Saliway.",
-      "Many businesses have tried AI and got no result. We help them find the tasks that AI can really do. Then we set it up in a simple and correct way, so they save time and money."
+      "We are Saliway. We help small and medium businesses use AI in their daily work.",
+      "Maybe you have already tried AI and got no result. We help you find the tasks that AI can really do. Then we set it up in a simple and correct way, so you save time and money."
     ],
-    "photoAlt": "Salar Amini",
-    "backgroundTitle": "Background",
-    "background": [
-      "Bachelor's degree in IT. The degree is recognised by UHR in Sweden.",
-      "IT support technician, Shayan System, 2018–2019.",
-      "Surveying technician (mättekniker) at Projektstrateg Sverige AB since 2021. He knows the daily work of construction and project companies from the inside.",
-      "He builds AI automations with n8n and AI services. n8n is a tool that connects apps without code. He learns new AI tools every week."
-    ],
+    "howTitle": "How we work",
     "valuesTitle": "Values",
     "values": [
       {
@@ -178,7 +175,15 @@
         "text": "AI is an opportunity, not a threat."
       }
     ],
-    "quote": "AI does not replace people. It frees their time for important work."
+    "founder": {
+      "title": "The founder",
+      "role": "Founder of Saliway",
+      "text": [
+        "Salar has a bachelor's degree in IT, recognised by UHR in Sweden.",
+        "He knows the daily work of construction and project companies from the inside and builds AI automations with n8n."
+      ]
+    },
+    "quote": "AI does not replace you or your staff. It frees time for the important work."
   },
   "cta": {
     "title": "Which task takes the most time today?",
