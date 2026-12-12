@@ -120,6 +120,7 @@ export default async function HomePage({ params }: Props) {
 
   const t = await getTranslations('home');
   const common = await getTranslations('common');
+  const newTab = (await getTranslations('contact'))('form.newTab');
   const services = await getTranslations('services');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const serviceItems = services.raw('items') as { title: string; gets: string }[];
@@ -253,8 +254,9 @@ export default async function HomePage({ params }: Props) {
             />
             <figcaption className="mt-3 flex flex-col items-start text-muted">
               {t('about.founderCaption')}
-              <a href={LINKEDIN_URL} className="link inline-flex min-h-11 items-center gap-1">
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center gap-1">
                 {common('linkedin')}
+                <span className="sr-only"> {newTab}</span>
                 <ExternalLink size={14} strokeWidth={2} aria-hidden />
               </a>
             </figcaption>

@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props) {
  * Turns <contact>…</contact> and <linkedin>…</linkedin> into links.
  * Open facts ([[TBD: …]]) are highlighted, so they cannot be missed before launch.
  */
-function renderText(text: string) {
+function renderText(text: string, newTab: string) {
   return text.split(/(<contact>.*?<\/contact>|<linkedin>.*?<\/linkedin>|\[\[TBD:[^\]]*\]\])/).map((part, i) => {
     const contact = part.match(/^<contact>(.*)<\/contact>$/);
     if (contact) {
@@ -31,8 +31,9 @@ function renderText(text: string) {
     const linkedin = part.match(/^<linkedin>(.*)<\/linkedin>$/);
     if (linkedin) {
       return (
-        <a key={i} href={LINKEDIN_URL} className="link">
+        <a key={i} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">
           {linkedin[1]}
+          <span className="sr-only"> {newTab}</span>
         </a>
       );
     }
@@ -52,6 +53,7 @@ export default async function PrivacyPage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('privacy');
+  const newTab = (await getTranslations('contact'))('form.newTab');
   const sections = t.raw('sections') as { title: string; body: string[] }[];
 
   return (
@@ -64,7 +66,7 @@ export default async function PrivacyPage({ params }: Props) {
               <h2 className="type-h3 text-primary">{s.title}</h2>
               {s.body.map((p) => (
                 <p key={p} className="mt-3">
-                  {renderText(p)}
+                  {renderText(p, newTab)}
                 </p>
               ))}
             </div>

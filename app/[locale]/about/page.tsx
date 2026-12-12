@@ -25,6 +25,7 @@ export default async function AboutPage({ params }: Props) {
   const t = await getTranslations('about');
   const home = await getTranslations('home');
   const common = await getTranslations('common');
+  const newTab = (await getTranslations('contact'))('form.newTab');
   const intro = t.raw('intro') as string[];
   const values = t.raw('values') as { title: string; text: string }[];
   const founderText = t.raw('founder.text') as string[];
@@ -102,8 +103,9 @@ export default async function AboutPage({ params }: Props) {
                 </p>
               ))}
             </blockquote>
-            <a href={LINKEDIN_URL} className="link mt-6 inline-flex min-h-11 items-center gap-2">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link mt-6 inline-flex min-h-11 items-center gap-2">
               {common('linkedinProfile')}
+              <span className="sr-only"> {newTab}</span>
               <ExternalLink size={16} strokeWidth={2} aria-hidden />
             </a>
           </div>

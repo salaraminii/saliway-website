@@ -38,14 +38,15 @@ type Props = { labels: ContactFormLabels; locale: string; linkedinUrl: string };
 const FOCUS_ORDER: FieldName[] = ['name', 'email', 'company', 'message', 'consent'];
 
 /** Turns "text <link>LinkedIn</link> text" into text with a real link. */
-function withLink(text: string, href: string): ReactNode {
+function withLink(text: string, href: string, newTab: string): ReactNode {
   const match = text.match(/^(.*)<link>(.*)<\/link>(.*)$/);
   if (!match) return text;
   return (
     <>
       {match[1]}
-      <a href={href} className="link">
+      <a href={href} target="_blank" rel="noopener noreferrer" className="link">
         {match[2]}
+        <span className="sr-only"> {newTab}</span>
       </a>
       {match[3]}
     </>
@@ -272,7 +273,7 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
             <CircleAlert size={20} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />
             <span>{labels.failedText}</span>
           </p>
-          <p className="mt-2">{withLink(labels.failedLinkedin, linkedinUrl)}</p>
+          <p className="mt-2">{withLink(labels.failedLinkedin, linkedinUrl, labels.newTab)}</p>
         </div>
       )}
 
