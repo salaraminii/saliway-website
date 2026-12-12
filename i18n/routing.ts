@@ -15,6 +15,10 @@ export const routing = defineRouting({
   pathnames: {
     '/': '/',
     '/services': { sv: '/tjanster', en: '/services' },
+    // One page per service (client decision 2026-12-12). Same order as services.items in the messages.
+    '/services/mapping': { sv: '/tjanster/ai-kartlaggning', en: '/services/ai-opportunity-audit' },
+    '/services/automation': { sv: '/tjanster/ai-automatisering', en: '/services/ai-automation' },
+    '/services/training': { sv: '/tjanster/utbildning-och-overlamning', en: '/services/training-and-handover' },
     '/about': { sv: '/om-oss', en: '/about' },
     '/contact': { sv: '/kontakt', en: '/contact' },
     '/privacy': { sv: '/integritetspolicy', en: '/privacy' },
@@ -24,4 +28,8 @@ export const routing = defineRouting({
 export type AppLocale = (typeof routing.locales)[number];
 export type AppPathname = keyof typeof routing.pathnames;
 
-export const PAGES: AppPathname[] = ['/', '/services', '/about', '/contact', '/privacy'];
+/** The service pages, in the same order as services.items in the messages. */
+export const SERVICE_PAGES = ['/services/mapping', '/services/automation', '/services/training'] as const satisfies readonly AppPathname[];
+export type ServicePage = (typeof SERVICE_PAGES)[number];
+
+export const PAGES: AppPathname[] = ['/', '/services', ...SERVICE_PAGES, '/about', '/contact', '/privacy'];

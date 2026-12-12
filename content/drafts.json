@@ -1,5 +1,7 @@
 {
   "about": "Register of every website text that is NOT copied word for word from assets/client-brief.md or assets/saliway-brand-guide.md. Each entry needs the client's approval before launch. '*' matches one key segment. Run `npm run drafts` to rebuild content/drafts-for-approval.md.",  "items": [
+    { "key": "services.readMore", "langs": ["sv", "en"], "basis": "Service pages (client decision 2026-12-12): one page per service. Link to a service page and heading for the other services.", "approved": false },
+    { "key": "services.otherTitle", "langs": ["sv", "en"], "basis": "Service pages (client decision 2026-12-12): one page per service. Link to a service page and heading for the other services.", "approved": false },
     { "key": "services.items.*.summary", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording). Client approved the final wording on 2026-12-12.", "approved": true },
     { "key": "services.firstCall.title", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording). Client approved the final wording on 2026-12-12.", "approved": true },
     { "key": "services.firstCall.text", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording). Client approved the final wording on 2026-12-12.", "approved": true },

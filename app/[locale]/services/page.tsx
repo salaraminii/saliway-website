@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowRight, GraduationCap, PhoneCall, Search, Workflow } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import type { AppLocale } from '@/i18n/routing';
+import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
@@ -60,7 +60,11 @@ export default async function ServicesPage({ params }: Props) {
               return (
                 <li key={item.title} id={`service-${i + 1}`} className="card flex scroll-mt-28 flex-col">
                   <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
-                  <h2 className="type-h3 mt-4 text-primary">{item.title}</h2>
+                  <h2 className="type-h3 mt-4 text-primary">
+                    <Link href={SERVICE_PAGES[i]} className="hover:text-secondary hover:underline">
+                      {item.title}
+                    </Link>
+                  </h2>
                   <p className="mt-2 font-medium text-primary">{item.summary}</p>
                   <dl className="mt-4 flex-1 space-y-4">
                     <div>
@@ -72,10 +76,16 @@ export default async function ServicesPage({ params }: Props) {
                       <dd className="mt-1">{item.gets}</dd>
                     </div>
                   </dl>
-                  <Link href="/contact" className="link mt-6 inline-flex min-h-11 items-center gap-2">
-                    {common('ctaPrimary')}
-                    <ArrowRight size={18} strokeWidth={2} aria-hidden />
-                  </Link>
+                  <div className="mt-6 flex flex-wrap gap-x-6">
+                    <Link href={SERVICE_PAGES[i]} className="link inline-flex min-h-11 items-center gap-2">
+                      {t('readMore')}
+                      <span className="sr-only">: {item.title}</span>
+                      <ArrowRight size={18} strokeWidth={2} aria-hidden />
+                    </Link>
+                    <Link href="/contact" className="link inline-flex min-h-11 items-center gap-2">
+                      {common('ctaPrimary')}
+                    </Link>
+                  </div>
                 </li>
               );
             })}

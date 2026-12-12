@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { ArrowRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
-import type { AppPathname } from '@/i18n/routing';
+import { SERVICE_PAGES, type AppPathname } from '@/i18n/routing';
 
 type Labels = {
   nav: string;
@@ -103,7 +103,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               aria-controls="services-menu"
               onClick={() => setServicesOpen((v) => !v)}
               className={`inline-flex min-h-11 items-center gap-1 font-medium transition-colors hover:text-secondary ${
-                pathname === '/services' ? 'text-secondary' : 'text-ink'
+                pathname.startsWith('/services') ? 'text-secondary' : 'text-ink'
               }`}
             >
               {labels.services}
@@ -118,9 +118,10 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                 {labels.serviceItems.map((name, i) => (
                   <li key={name}>
                     <Link
-                      href={{ pathname: '/services', hash: `service-${i + 1}` }}
+                      href={SERVICE_PAGES[i]}
+                      aria-current={current(SERVICE_PAGES[i])}
                       onClick={() => setServicesOpen(false)}
-                      className="flex min-h-11 items-center rounded-control px-3 font-medium text-ink hover:bg-bg hover:text-secondary"
+                      className="flex min-h-11 items-center rounded-control px-3 font-medium text-ink hover:bg-bg hover:text-secondary aria-[current=page]:text-secondary"
                     >
                       {name}
                     </Link>

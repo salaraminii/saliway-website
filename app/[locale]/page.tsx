@@ -16,7 +16,7 @@ import {
   Workflow,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import type { AppLocale } from '@/i18n/routing';
+import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { absoluteUrl, pageMetadata } from '@/lib/metadata';
 import { LINKEDIN_URL, getSiteUrl } from '@/lib/site';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
@@ -179,10 +179,19 @@ export default async function HomePage({ params }: Props) {
             {serviceItems.map((item, i) => {
               const Icon = SERVICE_ICONS[i];
               return (
-                <li key={item.title} className="card reveal">
+                <li key={item.title} className="card reveal relative transition-colors hover:border-secondary">
                   <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
-                  <h3 className="type-h3 mt-4 text-primary">{item.title}</h3>
+                  <h3 className="type-h3 mt-4 text-primary">
+                    {/* The whole card is clickable; the link text is the service name. */}
+                    <Link href={SERVICE_PAGES[i]} className="after:absolute after:inset-0">
+                      {item.title}
+                    </Link>
+                  </h3>
                   <p className="mt-3">{item.summary}</p>
+                  <span className="link mt-4 inline-flex items-center gap-2" aria-hidden>
+                    {services('readMore')}
+                    <ArrowRight size={18} strokeWidth={2} />
+                  </span>
                 </li>
               );
             })}
