@@ -18,7 +18,7 @@ type Labels = {
   /** The three service names for the Services menu, and the "See all services" link. */
   serviceItems: string[];
   allServices: string;
-  /** "How it works": the section on the home page (client mock-up 4, 2026-12-12). */
+  /** "How it works": its own page (client request 2026-12-12). */
   how: string;
 };
 
@@ -143,7 +143,11 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             </div>
           </li>
           <li>
-            <Link href={{ pathname: '/', hash: 'how-it-works' }} className="font-medium text-ink transition-colors hover:text-secondary">
+            <Link
+              href="/how-it-works"
+              aria-current={current('/how-it-works')}
+              className="font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary"
+            >
               {labels.how}
             </Link>
           </li>
@@ -219,7 +223,12 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                 </li>
                 {item.key === 'services' && (
                   <li className="border-b border-line">
-                    <Link href={{ pathname: '/', hash: 'how-it-works' }} onClick={close} className="type-h3 flex min-h-14 items-center text-primary">
+                    <Link
+                      href="/how-it-works"
+                      aria-current={current('/how-it-works')}
+                      onClick={close}
+                      className="type-h3 flex min-h-14 items-center text-primary aria-[current=page]:text-secondary"
+                    >
                       {labels.how}
                     </Link>
                   </li>

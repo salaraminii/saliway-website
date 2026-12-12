@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
-  ArrowDown,
   ArrowLeftRight,
   ArrowRight,
   ChartColumn,
@@ -123,11 +122,6 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <>
-      <OrganizationJsonLd
-        locale={locale}
-        description={t('hero.lead')}
-        services={serviceItems.map((s) => s.title)}
-      />
       {/* Hero: the client's mock-up 3 (2026-12-12): badge, one-line title, lead, a blue and a light button,
           and the "messy work in, finished tasks out" illustration. Fills the first screen under the floating header.
           Blue as in the mock-up; the orange sticky bar on mobile hides while this button is visible (brand guide 4.3). */}
@@ -147,10 +141,6 @@ export default async function HomePage({ params }: Props) {
                 {t('hero.ctaFree')}
                 <ArrowRight size={18} strokeWidth={2} aria-hidden />
               </Link>
-              <a href="#how-it-works" className="btn-light">
-                {common('ctaSecondary')}
-                <ArrowDown size={18} strokeWidth={2} aria-hidden />
-              </a>
             </div>
             <p className="mt-5 flex items-center gap-2 text-sm font-medium text-muted">
               <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
@@ -171,6 +161,11 @@ export default async function HomePage({ params }: Props) {
           <div className="mt-12">
             <ProcessSteps steps={steps} />
           </div>
+          <Link href="/how-it-works" className="link mt-10 inline-flex min-h-11 items-center gap-2">
+            {services('readMore')}
+            <span className="sr-only">: {t('how.title')}</span>
+            <ArrowRight size={18} strokeWidth={2} aria-hidden />
+          </Link>
         </div>
       </section>
 
@@ -295,6 +290,11 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <FinalCta />
+      <OrganizationJsonLd
+        locale={locale}
+        description={t('hero.lead')}
+        services={serviceItems.map((s) => s.title)}
+      />
     </>
   );
 }

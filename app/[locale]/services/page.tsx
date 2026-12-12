@@ -3,7 +3,6 @@ import { ArrowRight, GraduationCap, PhoneCall, Search, Workflow } from 'lucide-r
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
 
@@ -27,7 +26,6 @@ export default async function ServicesPage({ params }: Props) {
   const t = await getTranslations('services');
   const home = await getTranslations('home');
   const common = await getTranslations('common');
-  const steps = (await getTranslations('steps')).raw('items') as Step[];
   const items = t.raw('items') as Service[];
   const compare = t.raw('compare.items') as Compare[];
 
@@ -90,18 +88,11 @@ export default async function ServicesPage({ params }: Props) {
               );
             })}
           </ul>
-        </div>
-      </section>
 
-      <section aria-labelledby="how-title" className="border-y border-line bg-white">
-        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
-          <h2 id="how-title" className="type-h2 text-primary">
+          <Link href="/how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
             {home('how.title')}
-          </h2>
-          <p className="type-body-lg mt-4 max-w-[60ch]">{home('how.lead')}</p>
-          <div className="mt-12">
-            <ProcessSteps steps={steps} />
-          </div>
+            <ArrowRight size={18} strokeWidth={2} aria-hidden />
+          </Link>
         </div>
       </section>
 

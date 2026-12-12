@@ -3,12 +3,10 @@ import { ArrowLeft, ArrowRight, GraduationCap, PhoneCall, Search, Workflow } fro
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale, type ServicePage } from '@/i18n/routing';
 import { absoluteUrl, pageMetadata } from '@/lib/metadata';
-import ProcessSteps, { type Step } from '@/components/ProcessSteps';
-import FaqList, { type FaqItem } from '@/components/FaqList';
 import FinalCta from '@/components/FinalCta';
 
 // One page per service (client decision 2026-12-12). All texts are the approved service texts;
-// the page only arranges them: summary, who it is for, what you get, how we work and common questions.
+// the page only arranges them: summary, who it is for, what you get, the free first call and the other services.
 
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string };
@@ -58,18 +56,13 @@ export default async function ServicePageView({ params }: Props) {
   const i = indexOf(service);
   const t = await getTranslations('services');
   const home = await getTranslations('home');
-  const contact = await getTranslations('contact');
   const items = t.raw('items') as Service[];
   const item = items[i];
-  const steps = (await getTranslations('steps')).raw('items') as Step[];
-  const faq = contact.raw('faq.items') as FaqItem[];
   const Icon = ICONS[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
 
   return (
     <>
-      <ServiceJsonLd locale={locale} href={SERVICE_PAGES[i]} item={item} />
-
       <section className="bg-bg">
         <div className="mx-auto max-w-site px-5 pt-10 pb-16 lg:px-8 lg:pt-16 lg:pb-24">
           <Link href="/services" className="link inline-flex min-h-11 items-center gap-2">
@@ -112,29 +105,11 @@ export default async function ServicePageView({ params }: Props) {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section aria-labelledby="how-title" className="border-y border-line bg-white">
-        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
-          <h2 id="how-title" className="type-h2 text-primary">
+          <Link href="/how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
             {home('how.title')}
-          </h2>
-          <p className="type-body-lg mt-4 max-w-[60ch]">{home('how.lead')}</p>
-          <div className="mt-12">
-            <ProcessSteps steps={steps} />
-          </div>
-        </div>
-      </section>
-
-      <section aria-labelledby="faq-title" className="bg-bg">
-        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
-          <div className="max-w-3xl">
-            <h2 id="faq-title" className="type-h2 text-primary">
-              {contact('faq.title')}
-            </h2>
-            <FaqList items={faq} className="mt-8" onWhite={false} />
-          </div>
+            <ArrowRight size={18} strokeWidth={2} aria-hidden />
+          </Link>
         </div>
       </section>
 
@@ -167,6 +142,7 @@ export default async function ServicePageView({ params }: Props) {
       </section>
 
       <FinalCta />
+      <ServiceJsonLd locale={locale} href={SERVICE_PAGES[i]} item={item} />
     </>
   );
 }

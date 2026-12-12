@@ -19,6 +19,8 @@ export const routing = defineRouting({
     '/services/mapping': { sv: '/tjanster/ai-kartlaggning', en: '/services/ai-opportunity-audit' },
     '/services/automation': { sv: '/tjanster/ai-automatisering', en: '/services/ai-automation' },
     '/services/training': { sv: '/tjanster/utbildning-och-overlamning', en: '/services/training-and-handover' },
+    // "How it works" has its own page (client request 2026-12-12).
+    '/how-it-works': { sv: '/sa-fungerar-det', en: '/how-it-works' },
     '/about': { sv: '/om-oss', en: '/about' },
     '/contact': { sv: '/kontakt', en: '/contact' },
     '/privacy': { sv: '/integritetspolicy', en: '/privacy' },
@@ -32,4 +34,4 @@ export type AppPathname = keyof typeof routing.pathnames;
 export const SERVICE_PAGES = ['/services/mapping', '/services/automation', '/services/training'] as const satisfies readonly AppPathname[];
 export type ServicePage = (typeof SERVICE_PAGES)[number];
 
-export const PAGES: AppPathname[] = ['/', '/services', ...SERVICE_PAGES, '/about', '/contact', '/privacy'];
+export const PAGES: AppPathname[] = ['/', '/services', ...SERVICE_PAGES, '/how-it-works', '/about', '/contact', '/privacy'];
