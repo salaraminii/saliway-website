@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
-  ArrowDown,
   ArrowLeftRight,
   ArrowRight,
   ChartColumn,
@@ -56,6 +55,16 @@ function highlightAi(tagline: string) {
   );
 }
 
+/** Two short orange strokes above the title, like a small spark (client mock-up). */
+function HeroSpark() {
+  return (
+    <svg viewBox="0 0 40 30" aria-hidden="true" focusable="false" className="absolute -top-7 left-1 h-7 w-9 lg:-top-9 lg:h-9 lg:w-12">
+      <path d="M8 26 L4 8" stroke="var(--color-accent)" strokeWidth="4" strokeLinecap="round" />
+      <path d="M18 24 L26 6" stroke="var(--color-accent)" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 /** Soft round shapes behind the hero, flat brand blue at low strength, and one orange curve (2% orange). */
 function HeroBackdrop() {
   return (
@@ -66,11 +75,10 @@ function HeroBackdrop() {
       preserveAspectRatio="xMidYMid slice"
       className="pointer-events-none absolute inset-0 h-full w-full"
     >
-      <circle cx="1180" cy="330" r="360" fill="var(--color-secondary-light)" opacity="0.18" />
-      <circle cx="1290" cy="120" r="250" fill="var(--color-secondary-light)" opacity="0.22" />
-      <ellipse cx="980" cy="640" rx="330" ry="170" fill="var(--color-secondary-light)" opacity="0.14" />
-      <path d="M1290 560 C 1340 470, 1400 420, 1470 400" stroke="var(--color-accent)" strokeWidth="26" strokeLinecap="round" fill="none" />
-      <path d="M-40 720 C 300 640, 700 700, 1480 640 L1480 800 L-40 800 Z" fill="var(--color-white)" opacity="0.7" />
+      <circle cx="1060" cy="380" r="400" fill="var(--color-secondary-light)" opacity="0.16" />
+      <circle cx="1330" cy="150" r="260" fill="var(--color-secondary-light)" opacity="0.2" />
+      <path d="M1480 300 C 1400 330, 1330 400, 1270 520" stroke="var(--color-accent)" strokeWidth="24" strokeLinecap="round" fill="none" />
+      <path d="M-40 700 C 320 630, 760 690, 1480 620 L1480 800 L-40 800 Z" fill="var(--color-white)" opacity="0.75" />
     </svg>
   );
 }
@@ -127,19 +135,17 @@ export default async function HomePage({ params }: Props) {
         description={t('hero.lead')}
         services={serviceItems.map((s) => s.title)}
       />
-      {/* Hero: brand guide 9.2, look from the client's mock-up (2026-12-12). Answers the four "first 10 seconds"
-          questions (brief 5). The orange CTA is in the header, so the hero keeps only the text link (brand guide 4.3). */}
-      <section className="relative overflow-hidden bg-bg">
+      {/* Hero: the client's mock-up (2026-12-12, second version): title, lead and illustration only, filling the
+          first screen. No button here: "Book a call" is in the header, and on mobile in the sticky bar. */}
+      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-bg lg:min-h-[calc(100svh-76px)]">
         <HeroBackdrop />
-        <div className="relative mx-auto grid max-w-site items-center gap-10 px-5 pt-12 pb-16 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:px-8 lg:pt-20 lg:pb-24">
+        <div className="relative mx-auto grid w-full max-w-site items-center gap-10 px-5 py-12 lg:grid-cols-[1fr_1.1fr] lg:gap-6 lg:px-8 lg:py-16">
           <div>
-            <p className="type-eyebrow text-secondary">{common('eyebrow')}</p>
-            <h1 className="type-hero mt-5 text-primary">{highlightAi(common('tagline'))}</h1>
-            <p className="type-body-lg mt-8 max-w-[52ch]">{t('hero.lead')}</p>
-            <a href="#how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
-              {common('ctaSecondary')}
-              <ArrowDown size={18} strokeWidth={2} aria-hidden />
-            </a>
+            <h1 className="type-hero relative text-primary">
+              <HeroSpark />
+              {highlightAi(common('tagline'))}
+            </h1>
+            <p className="type-body-lg mt-8 max-w-[46ch]">{t('hero.lead')}</p>
           </div>
           <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none" />
         </div>

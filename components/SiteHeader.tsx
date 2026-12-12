@@ -11,7 +11,7 @@ export default async function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-t-4 border-b border-t-accent border-b-line bg-white">
       <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 lg:h-[72px] lg:px-8">
-        {/* Logo only, no extra "Saliway" text (brand guide 3.3, rule 8). 32 px high. */}
+        {/* Logo only, no extra "Saliway" text (brand guide 3.3, rule 8). 38 px high. */}
         <Link href="/" className="shrink-0 rounded-control">
           <Image
             src="/brand/saliway-logo-small-color.svg"
@@ -20,7 +20,7 @@ export default async function SiteHeader() {
             height={32}
             loading="eager"
             unoptimized
-            className="h-8 w-24"
+            className="h-[38px] w-[114px]"
           />
         </Link>
         <HeaderNav

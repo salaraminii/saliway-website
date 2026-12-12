@@ -60,8 +60,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
 
   return (
     <>
-      {/* Desktop: links in the middle, the orange CTA on the right (client decision 2026-12-12).
-          The hero has no orange button, so this stays the one orange CTA on screen (brand guide 4.3). */}
+      {/* Desktop: links in the middle, "Book a call" on the right as a blue outline pill (client mock-up 2026-12-12). */}
       <nav aria-label={labels.nav} className="hidden flex-1 items-center lg:flex">
         <ul className="mx-auto flex items-center gap-10">
           {ITEMS.map((item) => (
@@ -77,7 +76,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
           ))}
           <li>{languageLink('font-medium text-ink transition-colors hover:text-secondary')}</li>
         </ul>
-        <Link href="/contact" className="btn-primary">
+        <Link href="/contact" className="btn-secondary rounded-full">
           {labels.cta}
           <ArrowRight size={18} strokeWidth={2} aria-hidden />
         </Link>
