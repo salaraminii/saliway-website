@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, GraduationCap, Search, Workflow } from 'lucide-react';
+import { ArrowRight, GraduationCap, PhoneCall, Search, Workflow } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props) {
 
 const ICONS = [Search, Workflow, GraduationCap];
 
-type Service = { title: string; forWhom: string; gets: string };
+type Service = { title: string; summary: string; forWhom: string; gets: string };
 type Compare = { option: string; answer: string };
 
 export default async function ServicesPage({ params }: Props) {
@@ -38,14 +38,30 @@ export default async function ServicesPage({ params }: Props) {
           <h1 className="type-display text-primary">{t('title')}</h1>
           <p className="type-body-lg mt-6 max-w-[60ch]">{t('lead')}</p>
 
+          {/* The free first call: where every service starts (client brief 12, 2026-12-12). */}
+          <div className="card card-highlight mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-start gap-4">
+              <PhoneCall size={28} strokeWidth={2} className="mt-1 shrink-0 text-secondary" aria-hidden />
+              <div>
+                <h2 className="type-h3 text-primary">{t('firstCall.title')}</h2>
+                <p className="mt-1">{t('firstCall.text')}</p>
+              </div>
+            </div>
+            <Link href="/contact" className="btn-blue shrink-0" data-cta>
+              {home('hero.ctaFree')}
+              <ArrowRight size={18} strokeWidth={2} aria-hidden />
+            </Link>
+          </div>
+
           {/* Each card: who it is for, what you get, the next step (brief 6). No prices. */}
           <ul className="mt-12 grid gap-6 lg:grid-cols-3">
             {items.map((item, i) => {
               const Icon = ICONS[i];
               return (
-                <li key={item.title} className="card flex flex-col">
+                <li key={item.title} id={`service-${i + 1}`} className="card flex scroll-mt-28 flex-col">
                   <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
                   <h2 className="type-h3 mt-4 text-primary">{item.title}</h2>
+                  <p className="mt-2 font-medium text-primary">{item.summary}</p>
                   <dl className="mt-4 flex-1 space-y-4">
                     <div>
                       <dt className="font-semibold text-primary">{t('forWhomLabel')}</dt>

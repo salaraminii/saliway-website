@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import {
+  ArrowDown,
   ArrowLeftRight,
   ArrowRight,
   ChartColumn,
@@ -11,6 +12,7 @@ import {
   Mail,
   Receipt,
   Search,
+  Sparkles,
   Workflow,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
@@ -55,17 +57,7 @@ function highlightAi(tagline: string) {
   );
 }
 
-/** Two short orange strokes above the title, like a small spark (client mock-up). */
-function HeroSpark() {
-  return (
-    <svg viewBox="0 0 40 30" aria-hidden="true" focusable="false" className="absolute -top-7 left-1 h-7 w-9 lg:-top-9 lg:h-9 lg:w-12">
-      <path d="M8 26 L4 8" stroke="var(--color-accent)" strokeWidth="4" strokeLinecap="round" />
-      <path d="M18 24 L26 6" stroke="var(--color-accent)" strokeWidth="4" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-/** Soft round shapes behind the hero, flat brand blue at low strength, and one orange curve (2% orange). */
+/** Soft round shapes behind the hero, flat brand blue at low strength (no gradients, brand guide 7.1). */
 function HeroBackdrop() {
   return (
     <svg
@@ -75,10 +67,9 @@ function HeroBackdrop() {
       preserveAspectRatio="xMidYMid slice"
       className="pointer-events-none absolute inset-0 h-full w-full"
     >
-      <circle cx="1060" cy="380" r="400" fill="var(--color-secondary-light)" opacity="0.16" />
-      <circle cx="1330" cy="150" r="260" fill="var(--color-secondary-light)" opacity="0.2" />
-      <path d="M1480 300 C 1400 330, 1330 400, 1270 520" stroke="var(--color-accent)" strokeWidth="24" strokeLinecap="round" fill="none" />
-      <path d="M-40 700 C 320 630, 760 690, 1480 620 L1480 800 L-40 800 Z" fill="var(--color-white)" opacity="0.75" />
+      <circle cx="1080" cy="400" r="420" fill="var(--color-secondary-light)" opacity="0.14" />
+      <circle cx="1360" cy="120" r="240" fill="var(--color-secondary-light)" opacity="0.18" />
+      <circle cx="80" cy="720" r="220" fill="var(--color-secondary-light)" opacity="0.1" />
     </svg>
   );
 }
@@ -123,7 +114,7 @@ export default async function HomePage({ params }: Props) {
   const newTab = (await getTranslations('contact'))('form.newTab');
   const services = await getTranslations('services');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
-  const serviceItems = services.raw('items') as { title: string; gets: string }[];
+  const serviceItems = services.raw('items') as { title: string; summary: string }[];
   const principles = t.raw('about.principles') as string[];
   const taskItems = t.raw('tasks.items') as { title: string; text: string }[];
   const contact = await getTranslations('contact');
@@ -136,17 +127,30 @@ export default async function HomePage({ params }: Props) {
         description={t('hero.lead')}
         services={serviceItems.map((s) => s.title)}
       />
-      {/* Hero: the client's mock-up (2026-12-12, second version): title, lead and illustration only, filling the
-          first screen. No button here: "Book a call" is in the header, and on mobile in the sticky bar. */}
-      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-bg lg:min-h-[calc(100svh-76px)]">
+      {/* Hero: the client's mock-up 3 (2026-12-12): badge, one-line title, lead, a blue and a light button,
+          and the "messy work in, finished tasks out" illustration. Fills the first screen under the floating header.
+          Blue as in the mock-up; the orange sticky bar on mobile hides while this button is visible (brand guide 4.3). */}
+      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-bg lg:-mt-[92px] lg:min-h-svh lg:pt-[92px]">
         <HeroBackdrop />
-        <div className="relative mx-auto grid w-full max-w-site items-center gap-10 px-5 py-12 lg:grid-cols-[1fr_1.1fr] lg:gap-6 lg:px-8 lg:py-16">
+        <div className="relative mx-auto grid w-full max-w-site items-center gap-12 px-5 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:px-8 lg:py-16">
           <div>
-            <h1 className="type-hero relative text-primary">
-              <HeroSpark />
-              {highlightAi(common('tagline'))}
-            </h1>
-            <p className="type-body-lg mt-8 max-w-[46ch]">{t('hero.lead')}</p>
+            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-primary shadow-sm">
+              <Sparkles size={16} strokeWidth={2} className="text-accent-hover" aria-hidden />
+              {t('hero.badge')}
+            </p>
+            {/* One line from 1280 px, as in the mock-up; smaller laptops may wrap it. */}
+            <h1 className="type-hero mt-6 text-primary lg:text-[3.75rem] xl:text-[4.5rem] xl:whitespace-nowrap">{highlightAi(common('tagline'))}</h1>
+            <p className="type-body-lg mt-8 max-w-[44ch]">{t('hero.lead')}</p>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Link href="/contact" className="btn-blue" data-cta>
+                {t('hero.ctaFree')}
+                <ArrowRight size={18} strokeWidth={2} aria-hidden />
+              </Link>
+              <a href="#how-it-works" className="btn-light">
+                {common('ctaSecondary')}
+                <ArrowDown size={18} strokeWidth={2} aria-hidden />
+              </a>
+            </div>
           </div>
           <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none" />
         </div>
@@ -178,7 +182,7 @@ export default async function HomePage({ params }: Props) {
                 <li key={item.title} className="card reveal">
                   <Icon size={28} strokeWidth={2} className="text-secondary" aria-hidden />
                   <h3 className="type-h3 mt-4 text-primary">{item.title}</h3>
-                  <p className="mt-3">{item.gets}</p>
+                  <p className="mt-3">{item.summary}</p>
                 </li>
               );
             })}

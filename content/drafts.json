@@ -1,5 +1,13 @@
 {
   "about": "Register of every website text that is NOT copied word for word from assets/client-brief.md or assets/saliway-brand-guide.md. Each entry needs the client's approval before launch. '*' matches one key segment. Run `npm run drafts` to rebuild content/drafts-for-approval.md.",  "items": [
+    { "key": "services.items.*.summary", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording).", "approved": false },
+    { "key": "services.firstCall.title", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording).", "approved": false },
+    { "key": "services.firstCall.text", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording).", "approved": false },
+    { "key": "home.hero.lead", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes.", "approved": false },
+    { "key": "meta.homeDescription", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Same as the hero lead.", "approved": false },
+    { "key": "home.hero.badge", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Small badge above the title.", "approved": false },
+    { "key": "home.hero.ctaFree", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Hero button.", "approved": false },
+    { "key": "common.backToTop", "langs": ["sv", "en"], "basis": "Back-to-top button above the chat button (client request 2026-12-12): screen-reader name and tooltip.", "approved": false },
     { "key": "steps.items.*.text", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
     { "key": "services.items.0.gets", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
     { "key": "services.items.2.gets", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },

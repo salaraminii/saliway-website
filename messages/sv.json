@@ -8,7 +8,8 @@
     "founderName": "Salar Amini",
     "linkedin": "LinkedIn",
     "linkedinProfile": "Salars profil på LinkedIn",
-    "skipToContent": "Hoppa till innehållet"
+    "skipToContent": "Hoppa till innehållet",
+    "backToTop": "Till toppen av sidan"
   },
   "nav": {
     "label": "Huvudmeny",
@@ -21,7 +22,7 @@
     "menuClose": "Stäng menyn"
   },
   "meta": {
-    "homeDescription": "Vi förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg.",
+    "homeDescription": "Vi visar hur AI kan spara tid i ditt företag. Med enkla ord och ett litet steg i taget.",
     "servicesDescription": "Tre tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering samt utbildning och överlämning.",
     "aboutDescription": "Vi är Saliway. Vi hittar uppgifter som AI kan ta över i ditt företag. Sedan sätter vi upp dem enkelt och rätt.",
     "contactDescription": "Boka ett samtal om var AI kan spara tid i ditt företag.",
@@ -32,7 +33,9 @@
   },
   "home": {
     "hero": {
-      "lead": "Vi förklarar AI på ett enkelt språk och gör din väg in kort, säker och praktisk – utan jargong och utan onödiga verktyg."
+      "badge": "AI på ett enkelt och säkert sätt",
+      "lead": "Vi visar hur AI kan spara tid i ditt företag. Med enkla ord och ett litet steg i taget.",
+      "ctaFree": "Boka ett gratis samtal"
     },
     "how": {
       "title": "Så fungerar det",
@@ -102,21 +105,28 @@
   "services": {
     "title": "Tjänster",
     "lead": "Om AI inte har fungerat för dig är det inte verktyget som är problemet. Det är metoden.",
+    "firstCall": {
+      "title": "Gratis första samtal",
+      "text": "30 minuter om ditt företag och var AI kan hjälpa dig."
+    },
     "forWhomLabel": "För vem",
     "getsLabel": "Det här får du",
     "items": [
       {
         "title": "AI-kartläggning",
+        "summary": "Vi visar vilka uppgifter i ditt företag AI kan ta över, och vilka inte.",
         "forWhom": "Du vill använda AI i det dagliga arbetet, men vet inte var du ska börja.",
         "gets": "En kort genomgång av ditt företag. En lista över uppgifter där AI kan spara tid åt dig, och uppgifter där den inte kan det. Ett tydligt första steg."
       },
       {
         "title": "AI-automatisering",
+        "summary": "Vi automatiserar en återkommande uppgift och testar den med riktig data.",
         "forWhom": "Du vill lämna över en återkommande uppgift till AI, till exempel fakturor, e-post eller rapporter.",
         "gets": "En automatisering byggd med verktyg utan kod (n8n + AI). Testad med riktiga data. Alla konton tillhör dig."
       },
       {
         "title": "Utbildning och överlämning",
+        "summary": "Din personal lär sig använda automatiseringen, och du äger allt.",
         "forWhom": "Din personal ska använda automatiseringen och behöver kunna kontrollera den.",
         "gets": "Din personal lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen."
       }

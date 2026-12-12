@@ -195,7 +195,9 @@ body {
 
   /* Buttons, brand guide 9.3 */
   .btn-primary,
-  .btn-secondary {
+  .btn-secondary,
+  .btn-blue,
+  .btn-light {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -226,6 +228,31 @@ body {
   }
   .btn-primary:disabled {
     cursor: progress;
+  }
+
+  /* Solid blue button and light button (client mock-up 3, 2026-12-12). White on blue: 5.17:1. */
+  .btn-blue {
+    background: var(--color-secondary);
+    color: var(--color-white);
+    padding: 14px 22px;
+  }
+  .btn-blue:hover {
+    background: var(--color-secondary-hover);
+  }
+  .btn-light {
+    background: var(--color-white);
+    color: var(--color-primary);
+    border: 1px solid var(--color-on-dark-muted);
+    padding: 13px 22px;
+  }
+  .btn-light:hover {
+    border-color: var(--color-secondary);
+    color: var(--color-secondary);
+  }
+  .btn-blue:focus-visible,
+  .btn-light:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
   }
 
   .btn-secondary {
@@ -346,9 +373,21 @@ body {
 html[data-sticky-bar="shown"] .chat-fab {
   bottom: calc(88px + env(safe-area-inset-bottom));
 }
+/* Back-to-top button: 12 px above the 56 px chat button (components/BackToTop.tsx). */
+.back-to-top {
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transition: bottom 200ms;
+}
+html[data-sticky-bar="shown"] .back-to-top {
+  bottom: calc(156px + env(safe-area-inset-bottom));
+}
 @media (min-width: 1024px) {
   .chat-fab,
   html[data-sticky-bar="shown"] .chat-fab {
     bottom: 24px;
+  }
+  .back-to-top,
+  html[data-sticky-bar="shown"] .back-to-top {
+    bottom: 92px;
   }
 }

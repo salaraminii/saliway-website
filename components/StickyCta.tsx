@@ -15,7 +15,7 @@ export default function StickyCta({ label }: { label: string }) {
 
   useEffect(() => {
     if (onContact) return;
-    const buttons = [...document.querySelectorAll<HTMLElement>('main .btn-primary')];
+    const buttons = [...document.querySelectorAll<HTMLElement>('main .btn-primary, main [data-cta]')];
     if (buttons.length === 0) {
       setOtherVisible(false);
       return;

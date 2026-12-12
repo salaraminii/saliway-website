@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import type { AppPathname } from '@/i18n/routing';
 
@@ -15,6 +15,9 @@ type Labels = {
   menuOpen: string;
   menuClose: string;
   cta: string;
+  /** The three service names for the Services menu, and the "See all services" link. */
+  serviceItems: string[];
+  allServices: string;
 };
 
 const ITEMS: { href: AppPathname; key: 'services' | 'about' | 'contact' }[] = [
@@ -28,6 +31,8 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
   const locale = useLocale();
   const otherLocale = locale === 'sv' ? 'en' : 'sv';
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -48,6 +53,27 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
     };
   }, [open]);
 
+  // Services menu: closes on Escape, on a click outside and when focus leaves it.
+  useEffect(() => {
+    if (!servicesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setServicesOpen(false);
+        servicesRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!servicesRef.current?.contains(e.target as Node)) setServicesOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [servicesOpen]);
+  useEffect(() => setServicesOpen(false), [pathname]);
+
   const close = () => setOpen(false);
   const current = (href: AppPathname) => (pathname === href ? 'page' : undefined);
 
@@ -60,10 +86,60 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
 
   return (
     <>
-      {/* Desktop: links in the middle, "Book a call" on the right as a blue outline pill (client mock-up 2026-12-12). */}
+      {/* Desktop (client mock-up 3, 2026-12-12): links in the middle with a Services menu,
+          the language switch as a small pill and "Book a call" as a solid blue button on the right. */}
       <nav aria-label={labels.nav} className="hidden flex-1 items-center lg:flex">
-        <ul className="mx-auto flex items-center gap-10">
-          {ITEMS.map((item) => (
+        <ul className="mx-auto flex items-center gap-9">
+          <li
+            ref={servicesRef}
+            className="relative"
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOpen(false);
+            }}
+          >
+            <button
+              type="button"
+              aria-expanded={servicesOpen}
+              aria-controls="services-menu"
+              onClick={() => setServicesOpen((v) => !v)}
+              className={`inline-flex min-h-11 items-center gap-1 font-medium transition-colors hover:text-secondary ${
+                pathname === '/services' ? 'text-secondary' : 'text-ink'
+              }`}
+            >
+              {labels.services}
+              <ChevronDown size={18} strokeWidth={2} aria-hidden className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+            </button>
+            <div
+              id="services-menu"
+              hidden={!servicesOpen}
+              className="absolute top-full left-1/2 mt-3 w-72 -translate-x-1/2 rounded-card border border-line bg-white p-2 shadow-lg"
+            >
+              <ul>
+                {labels.serviceItems.map((name, i) => (
+                  <li key={name}>
+                    <Link
+                      href={{ pathname: '/services', hash: `service-${i + 1}` }}
+                      onClick={() => setServicesOpen(false)}
+                      className="flex min-h-11 items-center rounded-control px-3 font-medium text-ink hover:bg-bg hover:text-secondary"
+                    >
+                      {name}
+                    </Link>
+                  </li>
+                ))}
+                <li className="mt-1 border-t border-line pt-1">
+                  <Link
+                    href="/services"
+                    onClick={() => setServicesOpen(false)}
+                    className="flex min-h-11 items-center gap-2 rounded-control px-3 font-medium text-secondary hover:bg-bg"
+                  >
+                    {labels.allServices}
+                    <ArrowRight size={16} strokeWidth={2} aria-hidden />
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </li>
+          {ITEMS.filter((item) => item.key !== 'services').map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}
@@ -74,12 +150,27 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               </Link>
             </li>
           ))}
-          <li>{languageLink('font-medium text-ink transition-colors hover:text-secondary')}</li>
         </ul>
-        <Link href="/contact" className="btn-secondary rounded-full">
-          {labels.cta}
-          <ArrowRight size={18} strokeWidth={2} aria-hidden />
-        </Link>
+        <div className="flex items-center gap-3">
+          <Link
+            href={pathname}
+            locale={otherLocale}
+            hrefLang={otherLocale}
+            aria-label={labels.languageSwitch}
+            className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-3 text-sm font-medium text-muted transition-colors hover:border-secondary hover:text-secondary"
+          >
+            <Globe size={16} strokeWidth={2} aria-hidden />
+            <span aria-hidden>
+              <span className={locale === 'sv' ? 'font-bold text-primary' : ''}>SV</span>
+              {' / '}
+              <span className={locale === 'en' ? 'font-bold text-primary' : ''}>EN</span>
+            </span>
+          </Link>
+          <Link href="/contact" className="btn-blue">
+            {labels.cta}
+            <ArrowRight size={18} strokeWidth={2} aria-hidden />
+          </Link>
+        </div>
       </nav>
 
       {/* Mobile */}

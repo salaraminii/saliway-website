@@ -1,18 +1,22 @@
 import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
 import HeaderNav from './HeaderNav';
+import LogoLink from './LogoLink';
 
 // Brand guide 9.1: white, 1 px bottom border, sticky. Optional 4 px orange top line (brand guide 6).
 export default async function SiteHeader() {
   const nav = await getTranslations('nav');
   const common = await getTranslations('common');
+  const services = await getTranslations('services');
+  const home = await getTranslations('home');
+  const serviceItems = (services.raw('items') as { title: string }[]).map((s) => s.title);
 
   return (
-    <header className="sticky top-0 z-40 border-t-4 border-b border-t-accent border-b-line bg-white">
-      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 lg:h-[72px] lg:px-8">
+    // Mobile: full width with the orange top line. Desktop: a floating white card (client mock-up 3, 2026-12-12).
+    <header className="sticky top-0 z-40 border-t-4 border-b border-t-accent border-b-line bg-white lg:border-0 lg:bg-transparent lg:px-6 lg:pt-4">
+      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 lg:h-[76px] lg:rounded-2xl lg:border lg:border-line lg:bg-white lg:px-6 lg:shadow-lg">
         {/* Logo only, no extra "Saliway" text (brand guide 3.3, rule 8). 38 px high. */}
-        <Link href="/" className="shrink-0 rounded-control">
+        <LogoLink label={common('brand')}>
           <Image
             src="/brand/saliway-logo-small-color.svg"
             alt={common('brand')}
@@ -22,7 +26,7 @@ export default async function SiteHeader() {
             unoptimized
             className="h-[38px] w-[114px]"
           />
-        </Link>
+        </LogoLink>
         <HeaderNav
           labels={{
             nav: nav('label'),
@@ -33,6 +37,8 @@ export default async function SiteHeader() {
             menuOpen: nav('menuOpen'),
             menuClose: nav('menuClose'),
             cta: common('ctaPrimary'),
+            serviceItems,
+            allServices: home('services.more'),
           }}
         />
       </div>

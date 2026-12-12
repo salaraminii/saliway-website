@@ -8,7 +8,8 @@
     "founderName": "Salar Amini",
     "linkedin": "LinkedIn",
     "linkedinProfile": "Salar's profile on LinkedIn",
-    "skipToContent": "Skip to content"
+    "skipToContent": "Skip to content",
+    "backToTop": "Back to the top of the page"
   },
   "nav": {
     "label": "Main menu",
@@ -21,7 +22,7 @@
     "menuClose": "Close the menu"
   },
   "meta": {
-    "homeDescription": "We explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools.",
+    "homeDescription": "We show you how AI can save time in your business. In plain words and one small step at a time.",
     "servicesDescription": "Three services for small and medium businesses: AI opportunity audit, AI automation, and training and handover.",
     "aboutDescription": "We are Saliway. We find tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
     "contactDescription": "Book a call about where AI can save time in your business.",
@@ -32,7 +33,9 @@
   },
   "home": {
     "hero": {
-      "lead": "We explain AI in plain language and make your way into it short, safe and practical — no jargon, no extra tools."
+      "badge": "AI made simple and safe",
+      "lead": "We show you how AI can save time in your business. In plain words and one small step at a time.",
+      "ctaFree": "Book a free call"
     },
     "how": {
       "title": "How it works",
@@ -102,21 +105,28 @@
   "services": {
     "title": "Services",
     "lead": "If AI has not worked for you, the problem is not the tool. It is the method.",
+    "firstCall": {
+      "title": "Free first call",
+      "text": "30 minutes about your business and where AI can help you."
+    },
     "forWhomLabel": "Who it is for",
     "getsLabel": "What you get",
     "items": [
       {
         "title": "AI opportunity audit",
+        "summary": "We show which tasks in your business AI can take over, and which it cannot.",
         "forWhom": "You want to use AI in your daily work, but you do not know where to start.",
         "gets": "A short review of your business. A list of tasks where AI can save you time, and tasks where it cannot. A clear first step."
       },
       {
         "title": "AI automation",
+        "summary": "We automate one repetitive task and test it with real data.",
         "forWhom": "You want to give one repetitive task to AI, for example invoices, emails or reports.",
         "gets": "One automation built with no-code tools (n8n + AI). Tested with real data. All accounts belong to you."
       },
       {
         "title": "Training and handover",
+        "summary": "Your staff learn to use the automation, and you own everything.",
         "forWhom": "Your staff will use the automation and need to know how to check it.",
         "gets": "Your staff learn to use and check the automation. A simple guide. Support after delivery."
       }
