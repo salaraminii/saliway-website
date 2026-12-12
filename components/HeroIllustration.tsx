@@ -1,25 +1,51 @@
-// Hero illustration (brand guide 7.1 and 7.4; layout from the client's mock-up 3, 2026-12-12):
-// messy emails, documents and questions flow into one AI engine, and come out as neat, finished tasks.
-// Flat, brand colors only, no gradients and no photo.
+// Hero illustration (brand guide 7.1 and 7.4; shape from the client's mock-up 4, 2026-12-12):
+// messy emails, documents and open questions flow into one AI engine (a cube with a chip on top)
+// and come out as finished tasks. Flat, brand colors only: no gradients, no glow, no product names.
 // Decorative: the hero text already says what it shows, so screen readers skip it.
 const C = {
-  navy: 'var(--color-primary)',
-  blue: 'var(--color-secondary)',
-  blueLight: 'var(--color-secondary-light)',
-  orange: 'var(--color-accent)',
-  bg: 'var(--color-bg)',
-  line: 'var(--color-line)',
-  lineDark: 'var(--color-on-dark-muted)',
-  white: 'var(--color-white)',
-  muted: 'var(--color-muted)',
-  green: 'var(--color-success)',
+  navy: "var(--color-primary)",
+  ink: "var(--color-ink)",
+  blue: "var(--color-secondary)",
+  blueDark: "var(--color-secondary-hover)",
+  blueLight: "var(--color-secondary-light)",
+  orange: "var(--color-accent)",
+  bg: "var(--color-bg)",
+  line: "var(--color-line)",
+  lineDark: "var(--color-on-dark-muted)",
+  white: "var(--color-white)",
+  green: "var(--color-success)",
 };
+
+const FONT = "var(--font-inter), sans-serif";
+
+/** The cube is drawn around (322, 240) and scaled up from there. */
+const SCALE = 1.4;
+const CUBE_SCALE = `translate(322 240) scale(${SCALE}) translate(-322 -240)`;
+/** Where a point of the unscaled cube ends up on screen. */
+const sx = (x: number) => 322 + (x - 322) * SCALE;
+const sy = (y: number) => 240 + (y - 240) * SCALE;
 
 function Envelope({ x, y, r }: { x: number; y: number; r: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${r})`}>
-      <rect x="-38" y="-26" width="76" height="52" rx="8" fill={C.white} stroke={C.lineDark} strokeWidth="2" />
-      <path d="M-30 -18 L0 4 L30 -18" fill="none" stroke={C.blue} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <rect
+        x="-30"
+        y="-21"
+        width="60"
+        height="42"
+        rx="7"
+        fill={C.white}
+        stroke={C.lineDark}
+        strokeWidth="2"
+      />
+      <path
+        d="M-23 -14 L0 4 L23 -14"
+        fill="none"
+        stroke={C.blue}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </g>
   );
 }
@@ -27,134 +53,322 @@ function Envelope({ x, y, r }: { x: number; y: number; r: number }) {
 function Doc({ x, y, r }: { x: number; y: number; r: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${r})`}>
-      <path d="M-28 -36 H14 L28 -22 V36 H-28 Z" fill={C.white} stroke={C.lineDark} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M14 -36 V-22 H28" fill="none" stroke={C.lineDark} strokeWidth="2" strokeLinejoin="round" />
-      <path d="M-16 -10 H16 M-16 2 H16 M-16 14 H6" stroke={C.line} strokeWidth="4" strokeLinecap="round" />
+      <path
+        d="M-22 -29 H10 L22 -17 V29 H-22 Z"
+        fill={C.white}
+        stroke={C.lineDark}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M10 -29 V-17 H22"
+        fill="none"
+        stroke={C.lineDark}
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M-12 -7 H12 M-12 3 H12 M-12 13 H4"
+        stroke={C.line}
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
     </g>
   );
 }
 
 function Question({ x, y, size }: { x: number; y: number; size: number }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <circle r={size} fill={C.bg} stroke={C.blueLight} strokeWidth="2" />
-      <text
-        y={size * 0.36}
-        textAnchor="middle"
-        fontSize={size * 1.05}
-        fontWeight="800"
-        fill={C.blue}
-        fontFamily="var(--font-inter), sans-serif"
+    <text
+      x={x}
+      y={y}
+      textAnchor="middle"
+      fontSize={size}
+      fontWeight="800"
+      fill={C.lineDark}
+      fontFamily={FONT}
+    >
+      ?
+    </text>
+  );
+}
+
+type CardKind = "check" | "progress" | "box" | "calendar";
+
+/** A finished task card: an icon on the left, text lines, and for some a green progress bar. */
+function TaskCard({ y, kind }: { y: number; kind: CardKind }) {
+  return (
+    <g transform={`translate(470 ${y})`}>
+      <rect
+        width="160"
+        height="54"
+        rx="12"
+        fill={C.white}
+        stroke={C.line}
+        strokeWidth="2"
+      />
+      {kind === "box" ? (
+        <g transform="translate(14 14)">
+          <rect
+            width="26"
+            height="26"
+            rx="6"
+            fill="none"
+            stroke={C.green}
+            strokeWidth="3"
+          />
+          <path
+            d="M6 13 L11 18 L20 8"
+            fill="none"
+            stroke={C.green}
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ) : kind === "calendar" ? (
+        <g transform="translate(14 14)">
+          <rect
+            width="26"
+            height="26"
+            rx="5"
+            fill="none"
+            stroke={C.blue}
+            strokeWidth="3"
+          />
+          <path
+            d="M0 9 H26 M8 -3 V4 M18 -3 V4"
+            stroke={C.blue}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <circle cx="8" cy="17" r="2.5" fill={C.blue} />
+          <circle cx="17" cy="17" r="2.5" fill={C.blue} />
+        </g>
+      ) : (
+        <g>
+          <circle cx="27" cy="27" r="13" fill={C.green} />
+          <path
+            d="M21 27 L25.5 31.5 L33.5 23"
+            fill="none"
+            stroke={C.white}
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      )}
+      <rect x="54" y="15" width="88" height="8" rx="4" fill={C.lineDark} />
+      {kind === "progress" ? (
+        <>
+          <rect x="54" y="31" width="88" height="8" rx="4" fill={C.line} />
+          <rect x="54" y="31" width="58" height="8" rx="4" fill={C.green} />
+        </>
+      ) : (
+        <rect x="54" y="31" width="58" height="8" rx="4" fill={C.line} />
+      )}
+    </g>
+  );
+}
+
+function Head({ x, y, color }: { x: number; y: number; color: string }) {
+  return (
+    <path
+      d={`M${x - 9} ${y - 7} L${x} ${y} L${x - 9} ${y + 7}`}
+      fill="none"
+      stroke={color}
+      strokeWidth="3.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  );
+}
+
+// The cube: three faces in isometric view. Top face corners: (322,150) (391,190) (322,230) (253,190).
+const TOP = "matrix(0.866 0.5 -0.866 0.5 322 150)"; // local 80 x 80 square -> top face
+const LEFT = "matrix(0.866 0.5 0 1 253 190)"; // local 80 x 90 -> left face
+const RIGHT = "matrix(0.866 -0.5 0 1 322 230)"; // local 80 x 90 -> right face
+
+/** The AI chip on top of the cube, drawn on the top face, with pins on every side. */
+function Chip({
+  lift,
+  fill,
+  inner,
+}: {
+  lift: number;
+  fill: string;
+  inner: boolean;
+}) {
+  return (
+    <g transform={`translate(0 ${-lift})`}>
+      <g transform={TOP}>
+        {inner && (
+          <g stroke={C.navy} strokeWidth="3.5" strokeLinecap="round">
+            <path d="M28 10 V18 M40 10 V18 M52 10 V18" />
+            <path d="M28 62 V70 M40 62 V70 M52 62 V70" />
+            <path d="M10 28 H18 M10 40 H18 M10 52 H18" />
+            <path d="M62 28 H70 M62 40 H70 M62 52 H70" />
+          </g>
+        )}
+        <rect x="18" y="18" width="44" height="44" rx="7" fill={fill} />
+        {inner && (
+          <>
+            <rect
+              x="25"
+              y="25"
+              width="30"
+              height="30"
+              rx="4"
+              fill="none"
+              stroke={C.blueLight}
+              strokeWidth="2.5"
+            />
+            <circle cx="49" cy="31" r="3.5" fill={C.orange} />
+          </>
+        )}
+      </g>
+    </g>
+  );
+}
+
+export default function HeroIllustration({
+  className = "",
+}: {
+  className?: string;
+}) {
+  const outputs: { y: number; kind: CardKind; color: string; from: number }[] =
+    [
+      { y: 84, kind: "check", color: C.blue, from: 208 },
+      { y: 152, kind: "progress", color: C.blue, from: 222 },
+      { y: 220, kind: "progress", color: C.green, from: 236 },
+      { y: 288, kind: "box", color: C.blue, from: 250 },
+      { y: 356, kind: "calendar", color: C.blue, from: 264 },
+    ];
+
+  return (
+    <svg
+      viewBox="0 0 640 450"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Small floating circles, flat */}
+      <circle cx="440" cy="44" r="14" fill={C.blueLight} opacity="0.7" />
+      <circle cx="246" cy="78" r="7" fill={C.blue} opacity="0.35" />
+      <circle cx="446" cy="424" r="10" fill={C.blueLight} opacity="0.7" />
+      <circle cx="252" cy="414" r="6" fill={C.blueLight} />
+
+      {/* Input lines: from the messy pile into the cube */}
+      <g
+        stroke={C.lineDark}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        fill="none"
       >
-        ?
-      </text>
-    </g>
-  );
-}
-
-/** A finished task: green check, two text lines, and a small icon on the right. */
-function TaskCard({ y, icon }: { y: number; icon: 'calendar' | 'box' | 'mail' | 'list' }) {
-  return (
-    <g transform={`translate(452 ${y})`}>
-      <rect width="168" height="60" rx="14" fill={C.white} stroke={C.line} strokeWidth="2" />
-      <circle cx="30" cy="30" r="14" fill={C.green} />
-      <path d="M23 30 L28 35 L37 25" fill="none" stroke={C.white} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="56" y="20" width="62" height="8" rx="4" fill={C.lineDark} />
-      <rect x="56" y="34" width="42" height="8" rx="4" fill={C.line} />
-      {icon === 'calendar' && (
-        <g transform="translate(132 16)">
-          <rect width="24" height="26" rx="4" fill="none" stroke={C.blue} strokeWidth="3" />
-          <path d="M0 9 H24 M7 -2 V4 M17 -2 V4" stroke={C.blue} strokeWidth="3" strokeLinecap="round" />
-        </g>
-      )}
-      {icon === 'box' && (
-        <g transform="translate(132 18)">
-          <rect width="24" height="24" rx="5" fill={C.blue} />
-          <path d="M6 12 L10 16 L18 8" fill="none" stroke={C.white} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        </g>
-      )}
-      {icon === 'mail' && (
-        <g transform="translate(130 20)">
-          <rect width="28" height="20" rx="4" fill="none" stroke={C.blue} strokeWidth="3" />
-          <path d="M3 3 L14 11 L25 3" fill="none" stroke={C.blue} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-        </g>
-      )}
-      {icon === 'list' && (
-        <g transform="translate(132 18)" stroke={C.blue} strokeWidth="3" strokeLinecap="round">
-          <path d="M0 3 H2 M8 3 H24 M0 12 H2 M8 12 H24 M0 21 H2 M8 21 H18" />
-        </g>
-      )}
-    </g>
-  );
-}
-
-/** Arrow head pointing right, at the end of an output line. */
-function Head({ x, y }: { x: number; y: number }) {
-  return <path d={`M${x - 8} ${y - 7} L${x} ${y} L${x - 8} ${y + 7}`} fill="none" stroke={C.blue} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />;
-}
-
-export default function HeroIllustration({ className = '' }: { className?: string }) {
-  const cards: { y: number; icon: 'calendar' | 'box' | 'mail' | 'list' }[] = [
-    { y: 62, icon: 'mail' },
-    { y: 150, icon: 'calendar' },
-    { y: 238, icon: 'box' },
-    { y: 326, icon: 'list' },
-  ];
-  return (
-    <svg viewBox="0 0 640 450" className={className} aria-hidden="true" focusable="false">
-      {/* Input lines: from the messy pile into the engine */}
-      <g stroke={C.blueLight} strokeWidth="3" strokeLinecap="round" fill="none">
-        <path className="hero-flow" d="M132 82 C 200 90, 210 190, 262 205" />
-        <path className="hero-flow" d="M92 196 C 170 200, 200 222, 262 222" />
-        <path className="hero-flow" d="M190 140 C 230 150, 230 200, 262 212" />
-        <path className="hero-flow" d="M182 262 C 220 258, 230 240, 262 232" />
-        <path className="hero-flow" d="M110 330 C 190 330, 210 260, 262 242" />
-        <path className="hero-flow" d="M164 390 C 230 380, 230 270, 262 250" />
+        <path
+          className="hero-flow"
+          d={`M90 92 C 170 100, 200 200, ${sx(256)} ${sy(212)}`}
+        />
+        <path
+          className="hero-flow"
+          d={`M212 112 C 240 130, 236 200, ${sx(258)} ${sy(224)}`}
+        />
+        <path
+          className="hero-flow"
+          d={`M80 190 C 160 196, 200 232, ${sx(258)} ${sy(236)}`}
+        />
+        <path
+          className="hero-flow"
+          d={`M152 214 C 200 220, 220 246, ${sx(258)} ${sy(248)}`}
+        />
+        <path
+          className="hero-flow"
+          d={`M168 318 C 214 310, 226 272, ${sx(258)} ${sy(262)}`}
+        />
+        <path
+          className="hero-flow"
+          d={`M96 390 C 190 380, 220 300, ${sx(258)} ${sy(274)}`}
+        />
       </g>
 
       {/* Messy inputs: emails, documents and open questions, at odd angles */}
-      <Envelope x={92} y={78} r={-12} />
-      <Question x={190} y={136} size={20} />
-      <Doc x={58} y={196} r={8} />
-      <Question x={156} y={264} size={26} />
-      <Envelope x={72} y={330} r={10} />
-      <Doc x={134} y={392} r={-10} />
+      <Envelope x={62} y={92} r={-10} />
+      <Question x={142} y={78} size={30} />
+      <Doc x={192} y={112} r={9} />
+      <Envelope x={52} y={190} r={8} />
+      <Doc x={128} y={214} r={-7} />
+      <Question x={64} y={304} size={34} />
+      <Envelope x={142} y={318} r={-8} />
+      <Doc x={72} y={392} r={10} />
+      <Question x={176} y={412} size={26} />
 
-      {/* Output lines: from the engine to each finished task */}
-      <g stroke={C.blue} strokeWidth="3" strokeLinecap="round" fill="none">
-        <path className="hero-flow" d="M382 214 C 410 200, 410 92, 446 92" />
-        <path className="hero-flow" d="M382 222 C 412 218, 414 180, 446 180" />
-        <path className="hero-flow" d="M382 236 C 412 240, 414 268, 446 268" />
-        <path className="hero-flow" d="M382 244 C 410 256, 410 356, 446 356" />
-      </g>
-      <Head x={448} y={92} />
-      <Head x={448} y={180} />
-      <Head x={448} y={268} />
-      <Head x={448} y={356} />
+      {/* Flat ground shadow under the cube */}
+      <ellipse cx="322" cy="372" rx="124" ry="20" fill={C.line} />
 
-      {/* The AI engine: a chip with pins, in the logo's navy, with one small orange dot */}
-      <g stroke={C.blueLight} strokeWidth="4" strokeLinecap="round">
-        <path d="M290 160 V172 M322 160 V172 M354 160 V172" />
-        <path d="M290 288 V300 M322 288 V300 M354 288 V300" />
+      {/* The cube, drawn at 80 px and shown 1.4 times larger around its middle */}
+      <g transform={CUBE_SCALE}>
+        {/* Cube faces */}
+        <g stroke={C.white} strokeWidth="2.5" strokeLinejoin="round">
+          <path d="M253 190 L322 230 L322 320 L253 280 Z" fill={C.blue} />
+          <path d="M322 230 L391 190 L391 280 L322 320 Z" fill={C.navy} />
+          <path d="M322 150 L391 190 L322 230 L253 190 Z" fill={C.blueLight} />
+        </g>
+
+        {/* Left face: the word AI */}
+        <g transform={LEFT}>
+          <text
+            x="40"
+            y="62"
+            textAnchor="middle"
+            fontSize="34"
+            fontWeight="800"
+            fill={C.white}
+            fontFamily={FONT}
+          >
+            AI
+          </text>
+        </g>
+
+        {/* Right face: circuit lines */}
+        <g
+          transform={RIGHT}
+          stroke={C.blueLight}
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          fill="none"
+        >
+          <path d="M12 22 H38 V40 H68" />
+          <path d="M12 58 H30 V72 H68" />
+          <circle cx="12" cy="22" r="3.5" fill={C.blueLight} />
+          <circle cx="68" cy="40" r="3.5" fill={C.blueLight} />
+          <circle cx="12" cy="58" r="3.5" fill={C.blueLight} />
+          <circle cx="68" cy="72" r="3.5" fill={C.blueLight} />
+        </g>
+
+        {/* The chip on top, slightly raised */}
+        <Chip lift={0} fill={C.ink} inner={false} />
+        <Chip lift={7} fill={C.navy} inner />
       </g>
-      <rect x="262" y="170" width="120" height="120" rx="26" fill={C.navy} />
-      <rect x="276" y="184" width="92" height="92" rx="18" fill="none" stroke={C.blue} strokeWidth="3" />
-      <text
-        x="322"
-        y="244"
-        textAnchor="middle"
-        fontSize="40"
-        fontWeight="800"
-        fill={C.white}
-        fontFamily="var(--font-inter), sans-serif"
-      >
-        AI
-      </text>
-      <circle cx="356" cy="196" r="7" fill={C.orange} />
+
+      {/* Output lines: from the cube to each finished task */}
+      <g strokeWidth="3.5" strokeLinecap="round" fill="none">
+        {outputs.map((o) => (
+          <path
+            key={o.y}
+            className="hero-flow"
+            stroke={o.color}
+            d={`M${sx(394)} ${sy(o.from)} C 444 ${sy(o.from)}, 432 ${o.y + 27}, 460 ${o.y + 27}`}
+          />
+        ))}
+      </g>
+      {outputs.map((o) => (
+        <Head key={o.y} x={463} y={o.y + 27} color={o.color} />
+      ))}
 
       {/* Finished tasks */}
-      {cards.map((c) => (
-        <TaskCard key={c.y} y={c.y} icon={c.icon} />
+      {outputs.map((o) => (
+        <TaskCard key={o.y} y={o.y} kind={o.kind} />
       ))}
     </svg>
   );

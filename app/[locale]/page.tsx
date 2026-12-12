@@ -6,6 +6,7 @@ import {
   ArrowRight,
   ChartColumn,
   Check,
+  CircleCheck,
   ExternalLink,
   FileText,
   GraduationCap,
@@ -151,13 +152,17 @@ export default async function HomePage({ params }: Props) {
                 <ArrowDown size={18} strokeWidth={2} aria-hidden />
               </a>
             </div>
+            <p className="mt-5 flex items-center gap-2 text-sm font-medium text-muted">
+              <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
+              {t('hero.note')}
+            </p>
           </div>
           <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none" />
         </div>
       </section>
 
       {/* How it works: brand guide 9.8 */}
-      <section id="how-it-works" aria-labelledby="how-title" className="border-y border-line bg-white">
+      <section id="how-it-works" aria-labelledby="how-title" className="scroll-mt-16 border-y border-line bg-white lg:scroll-mt-24">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="how-title" className="type-h2 text-primary">
             {t('how.title')}

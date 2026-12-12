@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { ArrowRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
@@ -18,6 +18,8 @@ type Labels = {
   /** The three service names for the Services menu, and the "See all services" link. */
   serviceItems: string[];
   allServices: string;
+  /** "How it works": the section on the home page (client mock-up 4, 2026-12-12). */
+  how: string;
 };
 
 const ITEMS: { href: AppPathname; key: 'services' | 'about' | 'contact' }[] = [
@@ -140,6 +142,11 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               </ul>
             </div>
           </li>
+          <li>
+            <Link href={{ pathname: '/', hash: 'how-it-works' }} className="font-medium text-ink transition-colors hover:text-secondary">
+              {labels.how}
+            </Link>
+          </li>
           {ITEMS.filter((item) => item.key !== 'services').map((item) => (
             <li key={item.href}>
               <Link
@@ -199,16 +206,25 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
         <nav aria-label={labels.nav} className="px-5 pt-4 pb-10">
           <ul>
             {ITEMS.map((item) => (
-              <li key={item.href} className="border-b border-line">
-                <Link
-                  href={item.href}
-                  aria-current={current(item.href)}
-                  onClick={close}
-                  className="type-h3 flex min-h-14 items-center text-primary aria-[current=page]:text-secondary"
-                >
-                  {labels[item.key]}
-                </Link>
-              </li>
+              <Fragment key={item.href}>
+                <li className="border-b border-line">
+                  <Link
+                    href={item.href}
+                    aria-current={current(item.href)}
+                    onClick={close}
+                    className="type-h3 flex min-h-14 items-center text-primary aria-[current=page]:text-secondary"
+                  >
+                    {labels[item.key]}
+                  </Link>
+                </li>
+                {item.key === 'services' && (
+                  <li className="border-b border-line">
+                    <Link href={{ pathname: '/', hash: 'how-it-works' }} onClick={close} className="type-h3 flex min-h-14 items-center text-primary">
+                      {labels.how}
+                    </Link>
+                  </li>
+                )}
+              </Fragment>
             ))}
             <li className="pt-8">
               <Link href="/contact" onClick={close} className="btn-primary w-full">

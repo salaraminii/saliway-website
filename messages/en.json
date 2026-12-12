@@ -35,7 +35,8 @@
     "hero": {
       "badge": "AI made simple and safe",
       "lead": "We show you how AI can save time in your business. In plain words and one small step at a time.",
-      "ctaFree": "Book a free call"
+      "ctaFree": "Book a free call",
+      "note": "Free 30-minute first call"
     },
     "how": {
       "title": "How it works",

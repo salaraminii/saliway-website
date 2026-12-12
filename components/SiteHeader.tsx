@@ -39,6 +39,7 @@ export default async function SiteHeader() {
             cta: common('ctaPrimary'),
             serviceItems,
             allServices: home('services.more'),
+            how: home('how.title'),
           }}
         />
       </div>
