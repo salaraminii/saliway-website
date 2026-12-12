@@ -13,6 +13,7 @@ import StickyCta from '@/components/StickyCta';
 import ChatWidget from '@/components/ChatWidget';
 import BackToTop from '@/components/BackToTop';
 import SamePageScroll from '@/components/SamePageScroll';
+import LanguageScroll from '@/components/LanguageScroll';
 import '../globals.css';
 
 // Brand guide 10.2: Inter only, loaded by next/font (no runtime CDN).
@@ -85,6 +86,7 @@ export default async function LocaleLayout({ children, params }: Props) {
           <StickyCta label={common('ctaPrimary')} />
           <BackToTop label={common('backToTop')} />
           <SamePageScroll />
+          <LanguageScroll />
           <ChatWidget labels={(await getMessages()).chat} locale={locale} bookLabel={common('ctaPrimary')} />
         </NextIntlClientProvider>
       </body>

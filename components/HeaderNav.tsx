@@ -4,6 +4,7 @@ import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 import { ArrowRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
+import { rememberScroll } from './LanguageScroll';
 import { SERVICE_PAGES, type AppPathname } from '@/i18n/routing';
 
 type Labels = {
@@ -81,7 +82,18 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
 
   // Language switch keeps the visitor on the same page (brand guide 11).
   const languageLink = (className: string) => (
-    <Link href={pathname} locale={otherLocale} hrefLang={otherLocale} lang={otherLocale} className={className} onClick={close}>
+    <Link
+      href={pathname}
+      locale={otherLocale}
+      hrefLang={otherLocale}
+      lang={otherLocale}
+      className={className}
+      scroll={false}
+      onClick={() => {
+        rememberScroll();
+        close();
+      }}
+    >
       {labels.languageSwitch}
     </Link>
   );
@@ -169,6 +181,9 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             locale={otherLocale}
             hrefLang={otherLocale}
             aria-label={labels.languageSwitch}
+            // Same page, same place on it (components/LanguageScroll.tsx).
+            scroll={false}
+            onClick={rememberScroll}
             className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-3 text-sm font-medium text-muted transition-colors hover:border-secondary hover:text-secondary"
           >
             <Globe size={16} strokeWidth={2} aria-hidden />
