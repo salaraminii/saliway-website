@@ -97,12 +97,6 @@ body {
 
 /* ---------- Motion (subtle; only when the visitor has not asked for less motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero illustration: the line between the steps "flows" slowly. */
-  .hero-flow {
-    stroke-dasharray: 6 8;
-    animation: hero-flow 1.6s linear infinite;
-  }
-
   /* Cards fade in when they scroll into view. CSS only: browsers without
      scroll-driven animations simply show the cards as normal. */
   @supports (animation-timeline: view()) {
@@ -111,12 +105,6 @@ body {
       animation-timeline: view();
       animation-range: entry 0% entry 60%;
     }
-  }
-}
-
-@keyframes hero-flow {
-  to {
-    stroke-dashoffset: -28;
   }
 }
 

@@ -68,7 +68,9 @@ export default async function LocaleLayout({ children, params }: Props) {
   const common = await getTranslations('common');
 
   return (
-    <html lang={locale} className={inter.variable}>
+    // data-scroll-behavior: Next.js 16 turns off the smooth scrolling (globals.css) while it changes page,
+    // so a new page always opens at the top instead of gliding down to the middle (bug found 2026-12-12).
+    <html lang={locale} className={inter.variable} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

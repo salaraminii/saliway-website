@@ -257,6 +257,24 @@ The PDF says: much white space, no gradients, no heavy shadows, no neon. These r
 - Every image has `alt` text in the page language. Decorative images have `alt=""`.
 - Until real photos exist, use illustrations or no image. Do not use stock photos of fake teams.
 
+### 7.6 Exception: the hero picture **[changed]**
+Client decision 2026-12-12: the AI cube picture on the home page (`components/HeroIllustration.tsx`) is drawn exactly like the client's mock-up. Only this picture may break 6 and 7.1–7.3: it uses glass, soft glow, color gradients and violet.
+Extra colors, allowed in that file only (`npm run check:content` checks this):
+
+| HEX | Use |
+|---|---|
+| `#8B5CF6` | Violet: arrows, chips, icons |
+| `#C4B5FD` | Light violet: glass faces, glow |
+| `#DDD6FE` | Pale violet: glass faces, spheres |
+| `#A5B4FC` | Indigo light: spheres, glow, edges |
+| `#3B82F6` | Bright blue: arrows, chips |
+| `#DBEAFE` | Pale blue: glass faces, chip light |
+| `#22C55E` | Green: progress bars |
+| `#16A34A` | Dark green: check circles |
+| `#FDBA74` | Peach: soft glow |
+
+The labels on the cube are texts and follow the drafts flow (`home.hero.cubeHub`, `home.hero.cubeEngine`). Everything else on the site keeps the rules above.
+
 ---
 
 ## 8. Voice and tone

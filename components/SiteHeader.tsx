@@ -39,7 +39,6 @@ export default async function SiteHeader() {
             menuClose: nav('menuClose'),
             cta: common('ctaPrimary'),
             serviceItems,
-            allServices: home('services.more'),
             how: home('how.title'),
           }}
         />

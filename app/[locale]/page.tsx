@@ -125,7 +125,7 @@ export default async function HomePage({ params }: Props) {
           Blue as in the mock-up; the orange sticky bar on mobile hides while this button is visible (brand guide 4.3). */}
       <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-bg lg:-mt-[92px] lg:min-h-svh lg:pt-[92px]">
         <HeroBackdrop />
-        <div className="relative mx-auto grid w-full max-w-site items-center gap-12 px-5 py-12 lg:grid-cols-[1.1fr_1fr] lg:gap-8 lg:px-8 lg:py-16">
+        <div className="relative mx-auto grid w-full max-w-site items-center gap-12 px-5 py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-16">
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-primary shadow-sm">
               <Sparkles size={16} strokeWidth={2} className="text-accent-hover" aria-hidden />
@@ -145,7 +145,7 @@ export default async function HomePage({ params }: Props) {
               {t('hero.note')}
             </p>
           </div>
-          <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none" />
+          <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none xl:w-[calc(100%+64px)]" labels={{ hub: t('hero.cubeHub'), engine: t('hero.cubeEngine') }} />
         </div>
       </section>
 

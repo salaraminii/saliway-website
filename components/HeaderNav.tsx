@@ -16,9 +16,8 @@ type Labels = {
   menuOpen: string;
   menuClose: string;
   cta: string;
-  /** The three service names for the Services menu, and the "See all services" link. */
+  /** The three service names for the Services menu. */
   serviceItems: string[];
-  allServices: string;
   /** "How it works": its own page (client request 2026-12-12). */
   how: string;
 };
@@ -38,6 +37,23 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
   const servicesRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Services menu (client request 2026-12-12): the word "Services" goes to the Services page;
+  // the three services open on mouse-over, or with the small arrow next to it (keyboard and touch).
+  const hoverOpened = useRef(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const openOnHover = () => {
+    window.clearTimeout(closeTimer.current);
+    hoverOpened.current = true;
+    setServicesOpen(true);
+  };
+  const closeAfterHover = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => {
+      hoverOpened.current = false;
+      if (!servicesRef.current?.contains(document.activeElement)) setServicesOpen(false);
+    }, 150);
+  };
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
 
   useEffect(() => {
     if (!open) return;
@@ -110,28 +126,42 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
           <li
             ref={servicesRef}
             className="relative"
+            onMouseEnter={openOnHover}
+            onMouseLeave={closeAfterHover}
             onBlur={(e) => {
               if (!e.currentTarget.contains(e.relatedTarget as Node)) setServicesOpen(false);
             }}
           >
-            <button
-              type="button"
-              aria-expanded={servicesOpen}
-              aria-controls="services-menu"
-              onClick={() => setServicesOpen((v) => !v)}
-              className={`${bar} inline-flex min-h-11 items-center gap-1 font-medium transition-colors hover:text-secondary ${
-                pathname.startsWith('/services') ? 'text-secondary after:opacity-100' : 'text-ink'
-              }`}
-            >
-              {labels.services}
-              <ChevronDown size={18} strokeWidth={2} aria-hidden className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
-            </button>
             <div
-              id="services-menu"
-              hidden={!servicesOpen}
-              className="absolute top-full left-1/2 mt-3 w-72 -translate-x-1/2 rounded-card border border-line bg-white p-2 shadow-lg"
+              className={`${bar} flex min-h-11 items-center ${pathname.startsWith('/services') ? 'text-secondary after:opacity-100' : 'text-ink'}`}
             >
-              <ul>
+              <Link
+                href="/services"
+                aria-current={current('/services')}
+                onClick={() => setServicesOpen(false)}
+                className="inline-flex min-h-11 items-center font-medium transition-colors hover:text-secondary"
+              >
+                {labels.services}
+              </Link>
+              <button
+                type="button"
+                aria-expanded={servicesOpen}
+                aria-controls="services-menu"
+                aria-label={labels.services}
+                onClick={() => {
+                  // A mouse-over has already opened it: the click keeps it open instead of closing it.
+                  const keepOpen = hoverOpened.current;
+                  hoverOpened.current = false;
+                  setServicesOpen((v) => (keepOpen ? true : !v));
+                }}
+                className="inline-flex h-11 w-7 items-center justify-center rounded-control transition-colors hover:text-secondary"
+              >
+                <ChevronDown size={18} strokeWidth={2} aria-hidden className={`transition-transform ${servicesOpen ? 'rotate-180' : ''}`} />
+              </button>
+            </div>
+            {/* Padding instead of a margin, so the mouse can move from the word to the menu without closing it. */}
+            <div id="services-menu" hidden={!servicesOpen} className="absolute top-full left-1/2 w-72 -translate-x-1/2 pt-3">
+              <ul className="rounded-card border border-line bg-white p-2 shadow-lg">
                 {labels.serviceItems.map((name, i) => (
                   <li key={name}>
                     <Link
@@ -144,16 +174,6 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                     </Link>
                   </li>
                 ))}
-                <li className="mt-1 border-t border-line pt-1">
-                  <Link
-                    href="/services"
-                    onClick={() => setServicesOpen(false)}
-                    className="flex min-h-11 items-center gap-2 rounded-control px-3 font-medium text-secondary hover:bg-bg"
-                  >
-                    {labels.allServices}
-                    <ArrowRight size={16} strokeWidth={2} aria-hidden />
-                  </Link>
-                </li>
               </ul>
             </div>
           </li>

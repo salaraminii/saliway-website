@@ -97,6 +97,10 @@ const guide = read('assets/saliway-brand-guide.md');
 const colorSection = guide.slice(guide.indexOf('## 4. Color'), guide.indexOf('### 4.3'));
 const allowed = new Set([...colorSection.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map((m) => m[0].toUpperCase()));
 const allowedRgba = ['rgba(15, 27, 51, 0.06)']; // brand guide 6: optional shadow
+// Brand guide 7.6: extra colors for the hero picture only (client decision 2026-12-12).
+const heroSection = guide.slice(guide.indexOf('### 7.6'), guide.indexOf('## 8.'));
+const heroAllowed = new Set([...heroSection.matchAll(/#[0-9A-Fa-f]{6}\b/g)].map((m) => m[0].toUpperCase()));
+const HERO_FILE = 'components/HeroIllustration.tsx';
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -113,7 +117,9 @@ for (const file of codeFiles) {
   const text = read(relative(ROOT, file));
   const rel = relative(ROOT, file).replaceAll('\\', '/');
   for (const m of text.matchAll(/#[0-9A-Fa-f]{3,8}\b/g)) {
-    if (!allowed.has(m[0].toUpperCase())) errors.push(`Color ${m[0]} is not a brand token: ${rel}`);
+    const hex = m[0].toUpperCase();
+    if (allowed.has(hex) || (rel === HERO_FILE && heroAllowed.has(hex))) continue;
+    errors.push(`Color ${m[0]} is not a brand token: ${rel}`);
   }
   for (const m of text.matchAll(/\b(rgba?|hsla?|oklch|oklab|lab|lch)\([^)]*\)/g)) {
     if (!allowedRgba.includes(m[0])) errors.push(`Color ${m[0]} is not a brand token: ${rel}`);
