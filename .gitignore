@@ -16,3 +16,6 @@ next-env.d.ts
 .DS_Store
 .vercel
 npm-debug.log*
+
+# Screenshots from local test runs
+/shots/
