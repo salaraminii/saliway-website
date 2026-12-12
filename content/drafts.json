@@ -1,170 +1,1369 @@
 {
-  "about": "Register of every website text that is NOT copied word for word from assets/client-brief.md or assets/saliway-brand-guide.md. Each entry needs the client's approval before launch. '*' matches one key segment. Run `npm run drafts` to rebuild content/drafts-for-approval.md.",  "items": [
-    { "key": "services.items.*.summary", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording).", "approved": false },
-    { "key": "services.firstCall.title", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording).", "approved": false },
-    { "key": "services.firstCall.text", "langs": ["sv", "en"], "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording).", "approved": false },
-    { "key": "home.hero.lead", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes.", "approved": false },
-    { "key": "meta.homeDescription", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Same as the hero lead.", "approved": false },
-    { "key": "home.hero.badge", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Small badge above the title.", "approved": false },
-    { "key": "home.hero.ctaFree", "langs": ["sv", "en"], "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Hero button.", "approved": false },
-    { "key": "common.backToTop", "langs": ["sv", "en"], "basis": "Back-to-top button above the chat button (client request 2026-12-12): screen-reader name and tooltip.", "approved": false },
-    { "key": "steps.items.*.text", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
-    { "key": "services.items.0.gets", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
-    { "key": "services.items.2.gets", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
-    { "key": "home.tasks.items.1.text", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
-    { "key": "home.tasks.items.2.text", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").", "approved": true },
-    { "key": "home.about.title", "langs": ["sv", "en"], "basis": "Home \"About us\" block as a team (client request 2026-12-12). Replaces the founder name as heading.", "approved": true },
-    { "key": "home.about.text", "langs": ["sv", "en"], "basis": "Home \"About us\" block as a team (client request 2026-12-12). Replaces the surveying-technician sentence.", "approved": true },
-    { "key": "home.about.founderCaption", "langs": ["sv", "en"], "basis": "Caption under Salar's photo: founder of Saliway (brief 1). Replaces the one-person role title.", "approved": true },
-    { "key": "about.intro.*", "langs": ["sv", "en"], "basis": "About page as a team (client request 2026-12-12): \"so you save time and money\" instead of \"so they ...\".", "approved": true },
-    { "key": "about.howTitle", "langs": ["sv", "en"], "basis": "About page: \"How we work\" section with the approved steps and principles.", "approved": true },
-    { "key": "about.founder.title", "langs": ["sv", "en"], "basis": "About page: founder card (client decision 2026-12-12: only the IT degree and the construction experience stay, no employer names or years).", "approved": true },
-    { "key": "about.founder.role", "langs": ["sv", "en"], "basis": "About page: founder card, role from brief 1 (\"founder of Saliway\").", "approved": true },
-    { "key": "about.founder.text.*", "langs": ["sv", "en"], "basis": "About page founder card in Salar's own voice (client request 2026-12-12, third round): \"jag/I\" for Salar, \"vi/we\" for Saliway. No degree, no n8n.", "approved": true },
-    { "key": "about.quote", "langs": ["sv", "en"], "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\"). Brand key message, rewritten to \"you\".", "approved": true },
-    { "key": "meta.aboutDescription", "langs": ["sv", "en"], "basis": "SEO review 2026-12-12: About page description as a team.", "approved": true },
-    { "key": "meta.servicesTitle", "langs": ["sv", "en"], "basis": "SEO review 2026-12-12 (client request): page title with search words.", "approved": true },
-    { "key": "meta.aboutTitle", "langs": ["sv", "en"], "basis": "SEO review 2026-12-12 (client request): page title with search words.", "approved": true },
-    { "key": "meta.contactTitle", "langs": ["sv", "en"], "basis": "SEO review 2026-12-12 (client request): page title with search words.", "approved": true },
-    { "key": "telegram.onlyText", "langs": ["sv", "en"], "basis": "Sali in Telegram (phase 2, client decision 2026-12-11): answer when a visitor sends a photo, voice message or sticker. No source text.", "approved": true },
-    { "key": "telegram.commandStart", "langs": ["sv", "en"], "basis": "Sali in Telegram: the /start command in the bot menu. No source text.", "approved": true },
-    { "key": "telegram.about", "langs": ["sv", "en"], "basis": "Sali in Telegram: the bot's short \"About\" text in its profile (max 120 characters). No source text.", "approved": true },
-    { "key": "telegram.description", "langs": ["sv", "en"], "basis": "Sali in Telegram: the text visitors see before they press Start. Built from the approved chat.welcome + chat.privacyHint.", "approved": true },
-    { "key": "contact.telegram", "langs": ["sv", "en"], "basis": "Contact page: link to Sali in Telegram (grilling phase 2, question 6). No source text.", "approved": true },
-    { "key": "privacy.sections.7.body.7", "langs": ["sv", "en"], "basis": "Privacy: Sali in Telegram goes through Telegram (own terms). GDPR expert should check this section.", "approved": true },
-    { "key": "privacy.sections.7.body.8", "langs": ["sv", "en"], "basis": "Privacy: Telegram conversation and Telegram ID kept in the EU database (Supabase), deleted one day after the last message.", "approved": true },
-    { "key": "privacy.sections.7.body.9", "langs": ["sv", "en"], "basis": "Privacy: messages per Telegram ID are counted like per IP address (hashed, deleted after one day).", "approved": true },
-    { "key": "common.linkedinProfile", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "nav.about", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "meta.homeDescription", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "meta.aboutDescription", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "home.hero.lead", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "home.quote", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "home.about.eyebrow", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "home.about.text", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "home.about.principlesTitle", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "home.about.more", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "services.compare.lead", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "services.compare.items.0.answer", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "about.title", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "about.intro.0", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "about.intro.1", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "about.values.1.text", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "about.values.3.text", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "contact.lead", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "contact.form.errors.consentRequired", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "contact.form.successText", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "contact.form.failedLinkedin", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "contact.faq.items.0.a", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "contact.faq.items.4.a", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.0.body.1", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.1.title", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.1.body.0", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.1.body.1", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.2.title", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.2.body.0", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.2.body.2", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.2.body.3", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.3.title", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.3.body.0", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.3.body.1", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.4.body.2", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.4.body.3", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.5.body.0", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.5.body.1", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.5.body.3", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.5.body.4", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.7.body.2", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.7.body.3", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "privacy.sections.7.body.4", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "chat.role", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "chat.welcome", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "chat.summaryTitle", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "chat.unavailable", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "chat.limit", "langs": ["sv", "en"], "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.", "approved": true },
-    { "key": "chat.open", "langs": ["sv", "en"], "basis": "Sali chat: button and screen-reader name. No source text.", "approved": true },
-    { "key": "chat.close", "langs": ["sv", "en"], "basis": "Sali chat: close button. No source text.", "approved": true },
-    { "key": "chat.role", "langs": ["sv", "en"], "basis": "Sali chat header (grilling round 3: no face, name + \"AI assistant\"). No source text.", "approved": true },
-    { "key": "chat.welcome", "langs": ["sv", "en"], "basis": "Sali chat: first message, says it is an AI (grilling round 2). No source text.", "approved": true },
-    { "key": "chat.privacyHint", "langs": ["sv", "en"], "basis": "Sali chat: \"no personal data\" line with privacy link (grilling round 2). No source text.", "approved": true },
-    { "key": "chat.quick.*", "langs": ["sv", "en"], "basis": "Sali chat: three quick buttons (grilling round 2). No source text.", "approved": true },
-    { "key": "chat.inputLabel", "langs": ["sv", "en"], "basis": "Sali chat: label of the message field. No source text.", "approved": true },
-    { "key": "chat.send", "langs": ["sv", "en"], "basis": "Sali chat: send button. No source text.", "approved": true },
-    { "key": "chat.typing", "langs": ["sv", "en"], "basis": "Sali chat: shown while the answer is written. No source text.", "approved": true },
-    { "key": "chat.summaryTitle", "langs": ["sv", "en"], "basis": "Sali chat: title of the Summary for Salar card. No source text.", "approved": true },
-    { "key": "chat.summaryNote", "langs": ["sv", "en"], "basis": "Sali chat: says the summary is prefilled in the form and can be changed (grilling round 1, Q2). No source text.", "approved": true },
-    { "key": "chat.unavailable", "langs": ["sv", "en"], "basis": "Sali chat: outage, AI refusal or monthly budget reached -> form link only (plan: guards). No source text.", "approved": true },
-    { "key": "chat.limit", "langs": ["sv", "en"], "basis": "Sali chat: 20 messages per conversation or the daily IP limit reached (plan: guards). No source text.", "approved": true },
-    { "key": "contact.firstCall", "langs": ["sv", "en"], "basis": "First call: 30 minutes, free, no commitment, then a clear proposal. The client's decision (Sali plan, test question 1; grilling round 1, Q5). Wording is new.", "approved": true },
-    { "key": "privacy.sections.7.title", "langs": ["sv", "en"], "basis": "Privacy policy: new section about the Sali chat. No source text. Should be checked by someone who knows GDPR.", "approved": true },
-    { "key": "privacy.sections.7.body.*", "langs": ["sv", "en"], "basis": "Privacy policy: Sali chat. Anthropic = processor; SCCs from Anthropic's DPA (incorporated into its Commercial Terms); API data not used for training. Hashed IP counts deleted nightly (supabase/migrations/20261210000000_sali_guards.sql). Should be checked by someone who knows GDPR.", "approved": true },
-
-    { "key": "common.skipToContent", "langs": ["sv", "en"], "basis": "Accessibility: skip link (brand guide 12). No source text.", "approved": true },
-    { "key": "common.linkedinProfile", "langs": ["sv", "en"], "basis": "Link text for the LinkedIn URL (brief 1, brand guide 13). No source text.", "approved": true },
-    { "key": "nav.label", "langs": ["sv", "en"], "basis": "Screen-reader name of the main menu. No source text.", "approved": true },
-    { "key": "nav.menuOpen", "langs": ["sv", "en"], "basis": "Mobile menu button (brand guide 9.1). No source text.", "approved": true },
-    { "key": "nav.menuClose", "langs": ["sv", "en"], "basis": "Mobile menu button (brand guide 9.1). No source text.", "approved": true },
-
-    { "key": "meta.servicesDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). Built from the service names in brief 6.", "approved": true },
-    { "key": "meta.contactDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": true },
-    { "key": "meta.privacyDescription", "langs": ["sv", "en"], "basis": "SEO description (brief 10). No source text.", "approved": true },
-
-    { "key": "home.how.title", "langs": ["sv"], "basis": "Swedish for 'How it works' (brief 6). English is source.", "approved": true },
-    { "key": "home.tasks.title", "langs": ["sv", "en"], "basis": "Heading for the task cards. Brief 4: 'Wants to give repetitive tasks to AI'. No source text.", "approved": true },
-    { "key": "home.tasks.lead", "langs": ["sv", "en"], "basis": "Intro for the task cards. No source text.", "approved": true },
-    { "key": "home.tasks.items.*.title", "langs": ["sv", "en"], "basis": "The five example tasks named in brief 4: invoices, emails, reports, quotes and data entry.", "approved": true },
-    { "key": "home.tasks.items.*.text", "langs": ["sv", "en"], "basis": "One line per task card. No source text. No numbers or promises; the invoice card repeats the 'human approves' method from brief 7.", "approved": true },
-    { "key": "home.services.more", "langs": ["sv", "en"], "basis": "Link from the home page to the services page. No source text.", "approved": true },
-    { "key": "home.about.text", "langs": ["sv", "en"], "basis": "Brief 1 background, rewritten in the 'I' voice (brand guide 8.3). Brief 1 calls this a real trust point.", "approved": true },
-    { "key": "home.about.principlesTitle", "langs": ["sv", "en"], "basis": "Heading for the method points in brief 7. No source text.", "approved": true },
-    { "key": "home.about.principles.*", "langs": ["sv", "en"], "basis": "Brief 7 'The method': clear steps, human approval before AI sends anything, client owns all accounts and data. Written in the 'you' voice.", "approved": true },
-
-    { "key": "steps.items.*.title", "langs": ["sv"], "basis": "Swedish for the step names. English is source (brand guide 9.8).", "approved": true },
-    { "key": "steps.items.*.text", "langs": ["sv"], "basis": "Swedish for the step texts. English is source (brief 6).", "approved": true },
-
-    { "key": "services.forWhomLabel", "langs": ["sv"], "basis": "Swedish for 'who it is for' (brief 6). English is source.", "approved": true },
-    { "key": "services.getsLabel", "langs": ["sv", "en"], "basis": "Brief 6 says 'What the client gets'. Written in the 'you' voice.", "approved": true },
-    { "key": "services.items.*.forWhom", "langs": ["sv", "en"], "basis": "Brief 6 asks for 'who it is for' on each card, but gives no text. Built from the visitor in brief 4 (incl. its examples).", "approved": true },
-    { "key": "services.items.0.gets", "langs": ["sv"], "basis": "Swedish for brief 6. English is source.", "approved": true },
-    { "key": "services.items.1.gets", "langs": ["sv", "en"], "basis": "Brief 6 text. Changed 'All accounts belong to the client.' to 'All accounts belong to you.' (brand guide 8.3, 'you' voice).", "approved": true },
-    { "key": "services.items.2.gets", "langs": ["sv"], "basis": "Swedish for brief 6. English is source.", "approved": true },
-    { "key": "services.compare.title", "langs": ["sv", "en"], "basis": "Heading for the comparison in brief 9. No source text.", "approved": true },
-    { "key": "services.compare.lead", "langs": ["sv", "en"], "basis": "Intro for the comparison in brief 9. No source text.", "approved": true },
-    { "key": "services.compare.items.*.option", "langs": ["sv"], "basis": "Swedish for the options in brief 9. English is source.", "approved": true },
-    { "key": "services.compare.items.3.option", "langs": ["en"], "basis": "Brief 9 says 'The owner tries alone, by trial and error'. Written in the 'you' voice.", "approved": true },
-    { "key": "services.compare.items.0.answer", "langs": ["sv", "en"], "basis": "Brief 9 'Direct contact with Salar...'. Changed 'Salar' to 'me' (brand guide 8.3).", "approved": true },
-    { "key": "services.compare.items.1.answer", "langs": ["sv"], "basis": "Swedish for brief 9. English is source.", "approved": true },
-    { "key": "services.compare.items.2.answer", "langs": ["sv", "en"], "basis": "Brief 9. Changed 'The client owns all accounts.' to 'You own all accounts.' (brand guide 8.3).", "approved": true },
-    { "key": "services.compare.items.3.answer", "langs": ["sv"], "basis": "Swedish for brief 9. English is source.", "approved": true },
-
-    { "key": "about.intro.1", "langs": ["sv"], "basis": "Brand guide 1.7 Swedish elevator pitch. Its last sentence has 26 words, so it is split in two (brief 13: max 20 words). Now it matches the English structure.", "approved": true },
-    { "key": "about.valuesTitle", "langs": ["sv"], "basis": "Swedish for 'Values' (brand guide 1.4). English is source.", "approved": true },
-    { "key": "about.values.*.text", "langs": ["sv"], "basis": "Brand guide 1.4 gives Swedish value names only. Swedish meanings are drafts. English is source.", "approved": true },
-
-    { "key": "cta.text", "langs": ["sv"], "basis": "Swedish for brief 9 ('A short first call shows...'). English is source.", "approved": true },
-
-    { "key": "contact.lead", "langs": ["sv", "en"], "basis": "Intro on the contact page. No source text.", "approved": true },
-    { "key": "contact.faq.title", "langs": ["sv", "en"], "basis": "Heading for the questions on the contact page. No source text.", "approved": true },
-    { "key": "contact.faq.items.*.q", "langs": ["sv", "en"], "basis": "Questions on the contact page. No source text.", "approved": true },
-    { "key": "contact.faq.items.*.a", "langs": ["sv", "en"], "basis": "Answers reuse texts already on the site: contact.lead, brief 4 example tasks, the method in brief 7 (home.about.principles) and key message 5 (the honesty promise).", "approved": true },
-    { "key": "contact.form.companySizeChoose", "langs": ["sv", "en"], "basis": "Empty first option in the 'company size' list. No source text.", "approved": true },
-    { "key": "contact.form.newTab", "langs": ["sv", "en"], "basis": "Hidden text for screen readers: the privacy link opens in a new tab (WCAG). Not visible on the page. No source text.", "approved": true },
-    { "key": "contact.form.sending", "langs": ["sv", "en"], "basis": "Button text while the form is sending. No source text.", "approved": true },
-    { "key": "contact.form.errors.*", "langs": ["sv", "en"], "basis": "Form error messages (brand guide 9.6). No source text.", "approved": true },
-    { "key": "contact.form.successTitle", "langs": ["sv", "en"], "basis": "Form success message (brief 13). No source text.", "approved": true },
-    { "key": "contact.form.successText", "langs": ["sv", "en"], "basis": "Form success message (brief 13). No source text.", "approved": true },
-    { "key": "contact.form.failedText", "langs": ["sv", "en"], "basis": "Form error message (brief 13). No source text.", "approved": true },
-    { "key": "contact.form.failedLinkedin", "langs": ["sv", "en"], "basis": "Fallback contact when the form fails. Uses the LinkedIn URL (brief 1).", "approved": true },
-
-    { "key": "privacy.sections.*.title", "langs": ["sv", "en"], "basis": "Privacy policy (brief 10). No source text. Should be checked by someone who knows GDPR.", "approved": true },
-    { "key": "privacy.sections.*.body.*", "langs": ["sv", "en"], "basis": "Privacy policy (brief 10, 12). Retention = the brief 12 proposal (12 months), done by supabase/migrations/20261115000000_retention.sql. Transfer wording checked against the Resend and Vercel DPAs (both use EU Standard Contractual Clauses). Contact via the form and LinkedIn, because no email address is decided yet. Should be checked by someone who knows GDPR.", "approved": true },
-
-    { "key": "notFound.title", "langs": ["sv", "en"], "basis": "404 page. No source text.", "approved": true },
-    { "key": "notFound.text", "langs": ["sv", "en"], "basis": "404 page. No source text.", "approved": true },
-    { "key": "notFound.home", "langs": ["sv", "en"], "basis": "404 page. No source text.", "approved": true }
+  "about": "Register of every website text that is NOT copied word for word from assets/client-brief.md or assets/saliway-brand-guide.md. Each entry needs the client's approval before launch. '*' matches one key segment. Run `npm run drafts` to rebuild content/drafts-for-approval.md.",
+  "items": [
+    {
+      "key": "services.items.*.summary",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording). Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "services.firstCall.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording). Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "services.firstCall.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Services one-liners proposed 2026-12-12 (client asked for them; waits for the client to approve the final wording). Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "home.hero.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "meta.homeDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Same as the hero lead. Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "home.hero.badge",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Small badge above the title. Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "home.hero.ctaFree",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Home redesign 2026-12-12 (client mock-up 3): more natural wording, no dashes. Hero button. Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "common.backToTop",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Back-to-top button above the chat button (client request 2026-12-12): screen-reader name and tooltip. Client approved the final wording on 2026-12-12.",
+      "approved": true
+    },
+    {
+      "key": "steps.items.*.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").",
+      "approved": true
+    },
+    {
+      "key": "services.items.0.gets",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").",
+      "approved": true
+    },
+    {
+      "key": "services.items.2.gets",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").",
+      "approved": true
+    },
+    {
+      "key": "home.tasks.items.1.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").",
+      "approved": true
+    },
+    {
+      "key": "home.tasks.items.2.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\").",
+      "approved": true
+    },
+    {
+      "key": "home.about.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Home \"About us\" block as a team (client request 2026-12-12). Replaces the founder name as heading.",
+      "approved": true
+    },
+    {
+      "key": "home.about.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Home \"About us\" block as a team (client request 2026-12-12). Replaces the surveying-technician sentence.",
+      "approved": true
+    },
+    {
+      "key": "home.about.founderCaption",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Caption under Salar's photo: founder of Saliway (brief 1). Replaces the one-person role title.",
+      "approved": true
+    },
+    {
+      "key": "about.intro.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "About page as a team (client request 2026-12-12): \"so you save time and money\" instead of \"so they ...\".",
+      "approved": true
+    },
+    {
+      "key": "about.howTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "About page: \"How we work\" section with the approved steps and principles.",
+      "approved": true
+    },
+    {
+      "key": "about.founder.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "About page: founder card (client decision 2026-12-12: only the IT degree and the construction experience stay, no employer names or years).",
+      "approved": true
+    },
+    {
+      "key": "about.founder.role",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "About page: founder card, role from brief 1 (\"founder of Saliway\").",
+      "approved": true
+    },
+    {
+      "key": "about.founder.text.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "About page founder card in Salar's own voice (client request 2026-12-12, third round): \"jag/I\" for Salar, \"vi/we\" for Saliway. No degree, no n8n.",
+      "approved": true
+    },
+    {
+      "key": "about.quote",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Site review 2026-12-12 (client request): team voice \"vi/we\" and speaking directly to the visitor (\"du/you\"). Brand key message, rewritten to \"you\".",
+      "approved": true
+    },
+    {
+      "key": "meta.aboutDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO review 2026-12-12: About page description as a team.",
+      "approved": true
+    },
+    {
+      "key": "meta.servicesTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO review 2026-12-12 (client request): page title with search words.",
+      "approved": true
+    },
+    {
+      "key": "meta.aboutTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO review 2026-12-12 (client request): page title with search words.",
+      "approved": true
+    },
+    {
+      "key": "meta.contactTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO review 2026-12-12 (client request): page title with search words.",
+      "approved": true
+    },
+    {
+      "key": "telegram.onlyText",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali in Telegram (phase 2, client decision 2026-12-11): answer when a visitor sends a photo, voice message or sticker. No source text.",
+      "approved": true
+    },
+    {
+      "key": "telegram.commandStart",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali in Telegram: the /start command in the bot menu. No source text.",
+      "approved": true
+    },
+    {
+      "key": "telegram.about",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali in Telegram: the bot's short \"About\" text in its profile (max 120 characters). No source text.",
+      "approved": true
+    },
+    {
+      "key": "telegram.description",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali in Telegram: the text visitors see before they press Start. Built from the approved chat.welcome + chat.privacyHint.",
+      "approved": true
+    },
+    {
+      "key": "contact.telegram",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Contact page: link to Sali in Telegram (grilling phase 2, question 6). No source text.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.7",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy: Sali in Telegram goes through Telegram (own terms). GDPR expert should check this section.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.8",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy: Telegram conversation and Telegram ID kept in the EU database (Supabase), deleted one day after the last message.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.9",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy: messages per Telegram ID are counted like per IP address (hashed, deleted after one day).",
+      "approved": true
+    },
+    {
+      "key": "common.linkedinProfile",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "nav.about",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "meta.homeDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "meta.aboutDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "home.hero.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "home.quote",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "home.about.eyebrow",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "home.about.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "home.about.principlesTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "home.about.more",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.0.answer",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "about.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "about.intro.0",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "about.intro.1",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "about.values.1.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "about.values.3.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "contact.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.errors.consentRequired",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.successText",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.failedLinkedin",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "contact.faq.items.0.a",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "contact.faq.items.4.a",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.0.body.1",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.1.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.1.body.0",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.1.body.1",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.2.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.2.body.0",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.2.body.2",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.2.body.3",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.3.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.3.body.0",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.3.body.1",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.4.body.2",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.4.body.3",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.5.body.0",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.5.body.1",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.5.body.3",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.5.body.4",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.2",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.3",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.4",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "chat.role",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "chat.welcome",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "chat.summaryTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "chat.unavailable",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "chat.limit",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Team voice: Saliway speaks as vi/we (client decision 2026-12-11). Rewritten from the jag/I version.",
+      "approved": true
+    },
+    {
+      "key": "chat.open",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: button and screen-reader name. No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.close",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: close button. No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.role",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat header (grilling round 3: no face, name + \"AI assistant\"). No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.welcome",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: first message, says it is an AI (grilling round 2). No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.privacyHint",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: \"no personal data\" line with privacy link (grilling round 2). No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.quick.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: three quick buttons (grilling round 2). No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.inputLabel",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: label of the message field. No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.send",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: send button. No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.typing",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: shown while the answer is written. No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.summaryTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: title of the Summary for Salar card. No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.summaryNote",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: says the summary is prefilled in the form and can be changed (grilling round 1, Q2). No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.unavailable",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: outage, AI refusal or monthly budget reached -> form link only (plan: guards). No source text.",
+      "approved": true
+    },
+    {
+      "key": "chat.limit",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Sali chat: 20 messages per conversation or the daily IP limit reached (plan: guards). No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.firstCall",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "First call: 30 minutes, free, no commitment, then a clear proposal. The client's decision (Sali plan, test question 1; grilling round 1, Q5). Wording is new.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy policy: new section about the Sali chat. No source text. Should be checked by someone who knows GDPR.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.7.body.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy policy: Sali chat. Anthropic = processor; SCCs from Anthropic's DPA (incorporated into its Commercial Terms); API data not used for training. Hashed IP counts deleted nightly (supabase/migrations/20261210000000_sali_guards.sql). Should be checked by someone who knows GDPR.",
+      "approved": true
+    },
+    {
+      "key": "common.skipToContent",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Accessibility: skip link (brand guide 12). No source text.",
+      "approved": true
+    },
+    {
+      "key": "common.linkedinProfile",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Link text for the LinkedIn URL (brief 1, brand guide 13). No source text.",
+      "approved": true
+    },
+    {
+      "key": "nav.label",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Screen-reader name of the main menu. No source text.",
+      "approved": true
+    },
+    {
+      "key": "nav.menuOpen",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Mobile menu button (brand guide 9.1). No source text.",
+      "approved": true
+    },
+    {
+      "key": "nav.menuClose",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Mobile menu button (brand guide 9.1). No source text.",
+      "approved": true
+    },
+    {
+      "key": "meta.servicesDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO description (brief 10). Built from the service names in brief 6.",
+      "approved": true
+    },
+    {
+      "key": "meta.contactDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO description (brief 10). No source text.",
+      "approved": true
+    },
+    {
+      "key": "meta.privacyDescription",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "SEO description (brief 10). No source text.",
+      "approved": true
+    },
+    {
+      "key": "home.how.title",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for 'How it works' (brief 6). English is source.",
+      "approved": true
+    },
+    {
+      "key": "home.tasks.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Heading for the task cards. Brief 4: 'Wants to give repetitive tasks to AI'. No source text.",
+      "approved": true
+    },
+    {
+      "key": "home.tasks.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Intro for the task cards. No source text.",
+      "approved": true
+    },
+    {
+      "key": "home.tasks.items.*.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "The five example tasks named in brief 4: invoices, emails, reports, quotes and data entry.",
+      "approved": true
+    },
+    {
+      "key": "home.tasks.items.*.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "One line per task card. No source text. No numbers or promises; the invoice card repeats the 'human approves' method from brief 7.",
+      "approved": true
+    },
+    {
+      "key": "home.services.more",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Link from the home page to the services page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "home.about.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 1 background, rewritten in the 'I' voice (brand guide 8.3). Brief 1 calls this a real trust point.",
+      "approved": true
+    },
+    {
+      "key": "home.about.principlesTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Heading for the method points in brief 7. No source text.",
+      "approved": true
+    },
+    {
+      "key": "home.about.principles.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 7 'The method': clear steps, human approval before AI sends anything, client owns all accounts and data. Written in the 'you' voice.",
+      "approved": true
+    },
+    {
+      "key": "steps.items.*.title",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for the step names. English is source (brand guide 9.8).",
+      "approved": true
+    },
+    {
+      "key": "steps.items.*.text",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for the step texts. English is source (brief 6).",
+      "approved": true
+    },
+    {
+      "key": "services.forWhomLabel",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for 'who it is for' (brief 6). English is source.",
+      "approved": true
+    },
+    {
+      "key": "services.getsLabel",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 6 says 'What the client gets'. Written in the 'you' voice.",
+      "approved": true
+    },
+    {
+      "key": "services.items.*.forWhom",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 6 asks for 'who it is for' on each card, but gives no text. Built from the visitor in brief 4 (incl. its examples).",
+      "approved": true
+    },
+    {
+      "key": "services.items.0.gets",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for brief 6. English is source.",
+      "approved": true
+    },
+    {
+      "key": "services.items.1.gets",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 6 text. Changed 'All accounts belong to the client.' to 'All accounts belong to you.' (brand guide 8.3, 'you' voice).",
+      "approved": true
+    },
+    {
+      "key": "services.items.2.gets",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for brief 6. English is source.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Heading for the comparison in brief 9. No source text.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Intro for the comparison in brief 9. No source text.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.*.option",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for the options in brief 9. English is source.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.3.option",
+      "langs": [
+        "en"
+      ],
+      "basis": "Brief 9 says 'The owner tries alone, by trial and error'. Written in the 'you' voice.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.0.answer",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 9 'Direct contact with Salar...'. Changed 'Salar' to 'me' (brand guide 8.3).",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.1.answer",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for brief 9. English is source.",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.2.answer",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Brief 9. Changed 'The client owns all accounts.' to 'You own all accounts.' (brand guide 8.3).",
+      "approved": true
+    },
+    {
+      "key": "services.compare.items.3.answer",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for brief 9. English is source.",
+      "approved": true
+    },
+    {
+      "key": "about.intro.1",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Brand guide 1.7 Swedish elevator pitch. Its last sentence has 26 words, so it is split in two (brief 13: max 20 words). Now it matches the English structure.",
+      "approved": true
+    },
+    {
+      "key": "about.valuesTitle",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for 'Values' (brand guide 1.4). English is source.",
+      "approved": true
+    },
+    {
+      "key": "about.values.*.text",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Brand guide 1.4 gives Swedish value names only. Swedish meanings are drafts. English is source.",
+      "approved": true
+    },
+    {
+      "key": "cta.text",
+      "langs": [
+        "sv"
+      ],
+      "basis": "Swedish for brief 9 ('A short first call shows...'). English is source.",
+      "approved": true
+    },
+    {
+      "key": "contact.lead",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Intro on the contact page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.faq.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Heading for the questions on the contact page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.faq.items.*.q",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Questions on the contact page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.faq.items.*.a",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Answers reuse texts already on the site: contact.lead, brief 4 example tasks, the method in brief 7 (home.about.principles) and key message 5 (the honesty promise).",
+      "approved": true
+    },
+    {
+      "key": "contact.form.companySizeChoose",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Empty first option in the 'company size' list. No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.newTab",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Hidden text for screen readers: the privacy link opens in a new tab (WCAG). Not visible on the page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.sending",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Button text while the form is sending. No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.errors.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Form error messages (brand guide 9.6). No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.successTitle",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Form success message (brief 13). No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.successText",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Form success message (brief 13). No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.failedText",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Form error message (brief 13). No source text.",
+      "approved": true
+    },
+    {
+      "key": "contact.form.failedLinkedin",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Fallback contact when the form fails. Uses the LinkedIn URL (brief 1).",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.*.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy policy (brief 10). No source text. Should be checked by someone who knows GDPR.",
+      "approved": true
+    },
+    {
+      "key": "privacy.sections.*.body.*",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "Privacy policy (brief 10, 12). Retention = the brief 12 proposal (12 months), done by supabase/migrations/20261115000000_retention.sql. Transfer wording checked against the Resend and Vercel DPAs (both use EU Standard Contractual Clauses). Contact via the form and LinkedIn, because no email address is decided yet. Should be checked by someone who knows GDPR.",
+      "approved": true
+    },
+    {
+      "key": "notFound.title",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "404 page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "notFound.text",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "404 page. No source text.",
+      "approved": true
+    },
+    {
+      "key": "notFound.home",
+      "langs": [
+        "sv",
+        "en"
+      ],
+      "basis": "404 page. No source text.",
+      "approved": true
+    }
   ],
   "lengthExceptions": [
-    { "key": "home.hero.lead", "basis": "Approved by the client on 2026-11-14: 21/22 words is OK for the hero text." },
-    { "key": "meta.homeDescription", "basis": "Same text as home.hero.lead." }
+    {
+      "key": "home.hero.lead",
+      "basis": "Approved by the client on 2026-11-14: 21/22 words is OK for the hero text."
+    },
+    {
+      "key": "meta.homeDescription",
+      "basis": "Same text as home.hero.lead."
+    }
   ]
 }
