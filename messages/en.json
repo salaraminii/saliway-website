@@ -22,11 +22,17 @@
     "menuClose": "Close the menu"
   },
   "meta": {
-    "homeDescription": "We show you how AI can save time in your business. In plain words and one small step at a time.",
-    "servicesDescription": "Three services for small and medium businesses: AI opportunity audit, AI automation, and training and handover.",
-    "aboutDescription": "We are Saliway. We find tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
-    "contactDescription": "Book a call about where AI can save time in your business.",
-    "privacyDescription": "How Saliway handles your personal data.",
+    "homeDescription": "AI automation for small and medium businesses in Sweden. We show you how AI can save time in your business, in plain words and one small step at a time.",
+    "servicesDescription": "Three services for small and medium businesses: AI opportunity audit, AI automation, and training and handover. Start with one repetitive task.",
+    "howDescription": "How we work: a short call, then we find the right task, then we build, test and hand over. You start with one task and own all data.",
+    "serviceDescriptions": [
+      "AI opportunity audit: a short review of your business. We show which tasks AI can take over, and which it cannot. You get a clear first step.",
+      "AI automation: we automate one repetitive task with no-code tools (n8n + AI) and test it with real data. All accounts belong to you.",
+      "Training and handover: your staff learn to use and check the automation. You get a simple guide and support after delivery, and you own everything."
+    ],
+    "aboutDescription": "We are Saliway, based in Örebro. We find the tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
+    "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
+    "privacyDescription": "How Saliway handles your personal data from the form and the chat. We explain what we store, why, for how long, who else processes it, and your rights.",
     "servicesTitle": "Services: AI opportunity audit, AI automation and training",
     "aboutTitle": "About Saliway: AI automation for small businesses",
     "contactTitle": "Book a free call about AI in your business"
@@ -344,6 +350,11 @@
   },
   "footer": {
     "copyright": "© {year} Saliway"
+  },
+  "llms": {
+    "area": "We are based in Örebro, Sweden. We also work remotely with businesses all over Sweden.",
+    "languages": "We work in Swedish and English.",
+    "pagesTitle": "Pages"
   },
   "chat": {
     "open": "Chat with Sali",

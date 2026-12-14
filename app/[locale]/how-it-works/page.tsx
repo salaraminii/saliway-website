@@ -7,6 +7,7 @@ import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import FinalCta from '@/components/FinalCta';
 import SectionHeading from '@/components/SectionHeading';
+import { JsonLd, faqJsonLd } from '@/lib/jsonld';
 
 // "How it works" as its own page (client request 2026-12-12: every menu item leads to its own place).
 // Approved texts only: the three steps, how we work, the free first call and the common questions.
@@ -16,7 +17,8 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const home = await getTranslations({ locale, namespace: 'home' });
-  return pageMetadata({ locale, href: '/how-it-works', title: home('how.title'), description: home('how.lead') });
+  const meta = await getTranslations({ locale, namespace: 'meta' });
+  return pageMetadata({ locale, href: '/how-it-works', title: home('how.title'), description: meta('howDescription') });
 }
 
 export default async function HowItWorksPage({ params }: Props) {
@@ -99,6 +101,7 @@ export default async function HowItWorksPage({ params }: Props) {
       </section>
 
       <FinalCta />
+      <JsonLd data={faqJsonLd(faq)} />
     </>
   );
 }

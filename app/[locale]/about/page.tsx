@@ -7,6 +7,7 @@ import { LINKEDIN_URL } from '@/lib/site';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
+import { JsonLd, breadcrumbJsonLd, founderJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -25,6 +26,7 @@ export default async function AboutPage({ params }: Props) {
   const t = await getTranslations('about');
   const home = await getTranslations('home');
   const common = await getTranslations('common');
+  const nav = await getTranslations('nav');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const intro = t.raw('intro') as string[];
   const values = t.raw('values') as { title: string; text: string }[];
@@ -114,6 +116,8 @@ export default async function AboutPage({ params }: Props) {
 
       <QuoteBlock text={t('quote')} />
       <FinalCta />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('about'), href: '/about' }])} />
+      <JsonLd data={founderJsonLd(locale, common('founderName'))} />
     </>
   );
 }

@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
-import { absoluteUrl, pageMetadata } from '@/lib/metadata';
-import { LINKEDIN_URL, getSiteUrl } from '@/lib/site';
+import { pageMetadata } from '@/lib/metadata';
+import { LINKEDIN_URL } from '@/lib/site';
+import { JsonLd, faqJsonLd, organizationJsonLd } from '@/lib/jsonld';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
@@ -70,34 +71,6 @@ function HeroBackdrop() {
       <circle cx="1360" cy="120" r="240" fill="var(--color-secondary-light)" opacity="0.18" />
       <circle cx="80" cy="720" r="220" fill="var(--color-secondary-light)" opacity="0.1" />
     </svg>
-  );
-}
-
-/**
- * Structured data for search engines (schema.org), real facts only: name, address of the site, logo,
- * the founder and his LinkedIn, the town from the privacy text, the country served and the languages.
- */
-function OrganizationJsonLd({ locale, description, services }: { locale: AppLocale; description: string; services: string[] }) {
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: 'Saliway',
-    url: absoluteUrl(locale, '/'),
-    logo: new URL('/brand/saliway-icon-180.png', getSiteUrl()).toString(),
-    image: new URL('/brand/saliway-logo-white-on-navy.png', getSiteUrl()).toString(),
-    description,
-    founder: { '@type': 'Person', name: 'Salar Amini', sameAs: [LINKEDIN_URL] },
-    address: { '@type': 'PostalAddress', addressLocality: 'Örebro', addressCountry: 'SE' },
-    areaServed: { '@type': 'Country', name: 'Sweden' },
-    knowsLanguage: ['sv', 'en'],
-    makesOffer: services.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name } })),
-  };
-  // JSON in a script tag: escape "<" so no text can close the tag.
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }}
-    />
   );
 }
 
@@ -289,11 +262,8 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       <FinalCta />
-      <OrganizationJsonLd
-        locale={locale}
-        description={t('hero.lead')}
-        services={serviceItems.map((s) => s.title)}
-      />
+      <JsonLd data={organizationJsonLd({ locale, description: t('hero.lead'), services: serviceItems.map((s) => s.title) })} />
+      <JsonLd data={faqJsonLd(faq)} />
     </>
   );
 }

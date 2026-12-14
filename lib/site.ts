@@ -7,6 +7,11 @@ export const GITHUB_URL = 'https://github.com/salaraminii';
 // Sali in Telegram (GLOSSARY.md), the bot @Saliway_bot.
 export const TELEGRAM_URL = 'https://t.me/Saliway_bot';
 
+// Business email and phone shown on the site and in the structured data.
+// null = not decided by the client yet (asked 2026-12-14); the site then shows neither.
+export const CONTACT_EMAIL: string | null = null;
+export const CONTACT_PHONE: string | null = null;
+
 /**
  * The site address until the custom domain is ready (client decision 2026-12-14).
  * To move to the domain: set NEXT_PUBLIC_SITE_URL in Vercel and build again. Nothing else in the code changes.

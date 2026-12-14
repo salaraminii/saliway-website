@@ -1,8 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ArrowLeft, ArrowRight, Check, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import { SERVICE_PAGES, type AppLocale, type ServicePage } from '@/i18n/routing';
-import { absoluteUrl, pageMetadata } from '@/lib/metadata';
+import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
+import { pageMetadata } from '@/lib/metadata';
+import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from '@/lib/jsonld';
 import FinalCta from '@/components/FinalCta';
 import ServiceArt from '@/components/illustrations/ServiceArt';
 import ServiceCard, { SERVICE_TINTS } from '@/components/ServiceCard';
@@ -34,24 +35,10 @@ export async function generateMetadata({ params }: Props) {
   const { locale, service } = await params;
   const i = indexOf(service);
   const t = await getTranslations({ locale, namespace: 'services' });
+  const meta = await getTranslations({ locale, namespace: 'meta' });
   const item = (t.raw('items') as Service[])[i];
-  return pageMetadata({ locale, href: SERVICE_PAGES[i], title: item.title, description: item.summary });
-}
-
-/** schema.org Service, real facts only: name, description, provider and the country served. */
-function ServiceJsonLd({ locale, href, item }: { locale: AppLocale; href: ServicePage; item: Service }) {
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: item.title,
-    description: item.summary,
-    url: absoluteUrl(locale, href),
-    provider: { '@type': 'ProfessionalService', name: 'Saliway', url: absoluteUrl(locale, '/') },
-    areaServed: { '@type': 'Country', name: 'Sweden' },
-  };
-  return (
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />
-  );
+  const description = (meta.raw('serviceDescriptions') as string[])[i];
+  return pageMetadata({ locale, href: SERVICE_PAGES[i], title: item.title, description });
 }
 
 export default async function ServicePageView({ params }: Props) {
@@ -61,6 +48,7 @@ export default async function ServicePageView({ params }: Props) {
   const i = indexOf(service);
   const t = await getTranslations('services');
   const home = await getTranslations('home');
+  const nav = await getTranslations('nav');
   const items = t.raw('items') as Service[];
   const item = items[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
@@ -147,7 +135,13 @@ export default async function ServicePageView({ params }: Props) {
       </section>
 
       <FinalCta />
-      <ServiceJsonLd locale={locale} href={SERVICE_PAGES[i]} item={item} />
+      <JsonLd data={serviceJsonLd(locale, SERVICE_PAGES[i], item.title, item.summary)} />
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: nav('services'), href: '/services' },
+          { name: item.title, href: SERVICE_PAGES[i] },
+        ])}
+      />
     </>
   );
 }

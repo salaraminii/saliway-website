@@ -4,6 +4,7 @@ import { pageMetadata } from '@/lib/metadata';
 import { LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
+import { JsonLd, faqJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -50,6 +51,7 @@ export default async function ContactPage({ params }: Props) {
           <FaqList items={faq} className="mt-6" />
         </div>
       </div>
+      <JsonLd data={faqJsonLd(faq)} />
     </section>
   );
 }

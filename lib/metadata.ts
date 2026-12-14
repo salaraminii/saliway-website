@@ -2,16 +2,10 @@ import type { Metadata } from 'next';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type AppLocale, type AppPathname } from '@/i18n/routing';
 import { getSiteUrl } from './site';
+import en from '@/messages/en.json';
+import sv from '@/messages/sv.json';
 
 const BRAND = 'Saliway';
-
-// Logo on navy, 1200 x 620 (saliway-logo-pack, brand guide 3.2: "social media").
-export const OG_IMAGE = {
-  url: '/brand/saliway-logo-white-on-navy.png',
-  width: 1200,
-  height: 620,
-  alt: BRAND,
-};
 
 export function absoluteUrl(locale: AppLocale, href: AppPathname): string {
   return new URL(getPathname({ locale, href }), getSiteUrl()).toString();
@@ -23,6 +17,14 @@ export function languageAlternates(href: AppPathname) {
     ...Object.fromEntries(routing.locales.map((l) => [l, absoluteUrl(l, href)])),
     'x-default': absoluteUrl(routing.defaultLocale, href),
   };
+}
+
+/**
+ * The share image of the page's language, made by app/[locale]/opengraph-image.tsx.
+ * Set on every page, because a page's own openGraph settings replace the ones from the layout.
+ */
+export function shareImage(locale: AppLocale) {
+  return { url: `/${locale}/opengraph-image/share`, width: 1200, height: 630, alt: `${BRAND} – ${{ sv, en }[locale].common.tagline}` };
 }
 
 type PageMetaInput = {
@@ -49,13 +51,13 @@ export function pageMetadata({ locale, href, title, absoluteTitle, description }
       title: fullTitle,
       description,
       url: absoluteUrl(locale, href),
-      images: [OG_IMAGE],
+      images: [shareImage(locale)],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [OG_IMAGE.url],
+      images: [shareImage(locale)],
     },
   };
 }
