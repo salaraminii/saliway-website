@@ -49,7 +49,10 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
    `ANTHROPIC_API_KEY` (Sali chat) and `CHAT_IP_SALT` (any long random text, used to hash IP addresses),
    `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ADMIN_CHAT_ID` and `CRON_SECRET` (see below).
    Add the custom domain.
-5. **Test on production** – send one form in Swedish and one in English. Check the row in Supabase and the email.
+5. **Site address and search engines** – `NEXT_PUBLIC_SITE_URL` is the one place for the site address (canonical, hreflang, sitemap, robots.txt, Open Graph, JSON-LD, llms.txt). Without it the code uses https://saliway-website.vercel.app (`lib/site.ts`).
+   Only the production deployment (`VERCEL_ENV=production`) may be indexed; previews and local runs send `noindex, nofollow` and `Disallow: /`.
+   Moving to the custom domain: add the domain in Vercel, set `NEXT_PUBLIC_SITE_URL` to it, redeploy, then redirect saliway-website.vercel.app to the domain (Vercel → Domains → Redirect, 308).
+6. **Test on production** – send one form in Swedish and one in English. Check the row in Supabase and the email.
 
 ## Before launch
 

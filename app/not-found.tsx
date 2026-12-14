@@ -1,7 +1,10 @@
+import type { Metadata } from 'next';
 import sv from '@/messages/sv.json';
 import './globals.css';
 
-// Fallback for paths outside /sv and /en (for example a missing file).
+// Fallback for paths outside /sv and /en (for example a missing file). Swedish, the default language.
+export const metadata: Metadata = { title: `${sv.notFound.title} | ${sv.common.brand}` };
+
 export default function GlobalNotFound() {
   return (
     <html lang="sv">

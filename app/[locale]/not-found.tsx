@@ -1,5 +1,16 @@
+import type { Metadata } from 'next';
+import { hasLocale } from 'next-intl';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { routing } from '@/i18n/routing';
+
+// The 404 title follows the language of the path: /en/... is English, /sv/... is Swedish.
+// Next.js reads the metadata of the nearest not-found file and gives it the [locale] param.
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale, namespace: 'notFound' });
+  return { title: t('title') };
+}
 
 export default async function LocaleNotFound() {
   const t = await getTranslations('notFound');
