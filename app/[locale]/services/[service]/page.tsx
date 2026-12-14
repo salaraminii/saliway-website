@@ -1,18 +1,24 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowLeft, ArrowRight, Check, PhoneCall } from 'lucide-react';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { ArrowLeft, ArrowRight, Check, Tag } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { JsonLd, breadcrumbJsonLd, serviceJsonLd } from '@/lib/jsonld';
+import { JsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
 import FinalCta from '@/components/FinalCta';
 import ServiceArt from '@/components/illustrations/ServiceArt';
 import ServiceCard, { SERVICE_TINTS } from '@/components/ServiceCard';
+import FaqList, { type FaqItem } from '@/components/FaqList';
+import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
 
-// One page per service (client decision 2026-12-12). All texts are the approved service texts;
-// the page only arranges them: summary, who it is for, what you get, the free first call and the other services.
+// One page per service (client decision 2026-12-12), extended on 2026-12-14 (client request): who it is for,
+// what you get, price and the free first call, the steps, one real example (AI automation only), three questions,
+// the other services and the call to action.
 
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
-type Service = { title: string; summary: string; forWhom: string; gets: string };
+type Service = { title: string; summary: string; forWhom: string; gets: string; steps: string[]; faq: FaqItem[] };
+
+/** The real example (Sali) belongs to AI automation; the other services have no example yet. */
+const EXAMPLE_SERVICE = '/services/automation';
 
 /** "What you get" is written as short sentences; each one becomes a line with a check. The words stay the same. */
 function sentences(text: string) {
@@ -49,6 +55,9 @@ export default async function ServicePageView({ params }: Props) {
   const t = await getTranslations('services');
   const home = await getTranslations('home');
   const nav = await getTranslations('nav');
+  const common = await getTranslations('common');
+  const contact = await getTranslations('contact');
+  const example: ExampleTexts = (await getMessages()).home.example;
   const items = t.raw('items') as Service[];
   const item = items[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
@@ -96,15 +105,15 @@ export default async function ServicePageView({ params }: Props) {
               </div>
             </dl>
 
-            {/* The free first call: every service starts here. */}
+            {/* Price and the free first call: every service starts here (no prices yet, client 2026-12-14). */}
             <div className="card-soft flex flex-col justify-between gap-6 p-6 lg:p-8">
               <div className="flex items-start gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
-                  <PhoneCall size={24} strokeWidth={2} aria-hidden />
+                  <Tag size={24} strokeWidth={2} aria-hidden />
                 </span>
                 <div>
-                  <h2 className="type-h3 text-primary">{t('firstCall.title')}</h2>
-                  <p className="mt-1">{t('firstCall.text')}</p>
+                  <h2 className="type-h3 text-primary">{t('priceTitle')}</h2>
+                  <p className="mt-1">{t('priceText')}</p>
                 </div>
               </div>
               <Link href="/contact" className="btn-blue self-start" data-cta>
@@ -114,10 +123,46 @@ export default async function ServicePageView({ params }: Props) {
             </div>
           </div>
 
-          <Link href="/how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
+        </div>
+      </section>
+
+      {/* The steps of this service */}
+      <section aria-labelledby="steps-title" className="section-soft border-y border-line">
+        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
+          <h2 id="steps-title" className="type-h2 text-primary">
             {home('how.title')}
+          </h2>
+          <ol className="mt-10 grid gap-6 md:grid-cols-3">
+            {item.steps.map((step, n) => (
+              <li key={step} className="card-soft flex gap-4 p-6">
+                <span
+                  aria-hidden
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-white"
+                >
+                  {String(n + 1).padStart(2, '0')}
+                </span>
+                <p className="pt-1.5">{step}</p>
+              </li>
+            ))}
+          </ol>
+          <Link href="/how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
+            {common('ctaSecondary')}
             <ArrowRight size={18} strokeWidth={2} aria-hidden />
           </Link>
+        </div>
+      </section>
+
+      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={example} className="bg-white" />}
+
+      {/* Three questions about this service, also as FAQPage structured data */}
+      <section aria-labelledby="service-faq-title" className="border-t border-line bg-bg">
+        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
+          <div className="max-w-3xl">
+            <h2 id="service-faq-title" className="type-h2 text-primary">
+              {contact('faq.title')}
+            </h2>
+            <FaqList items={item.faq} className="mt-8" onWhite={false} />
+          </div>
         </div>
       </section>
 
@@ -136,6 +181,7 @@ export default async function ServicePageView({ params }: Props) {
 
       <FinalCta />
       <JsonLd data={serviceJsonLd(locale, SERVICE_PAGES[i], item.title, item.summary)} />
+      <JsonLd data={faqJsonLd(item.faq)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: nav('services'), href: '/services' },

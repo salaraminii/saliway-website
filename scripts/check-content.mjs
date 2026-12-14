@@ -76,8 +76,9 @@ for (const lang of LOCALES) {
     for (const w of hype) if (lower.includes(w)) errors.push(`Hype word "${w}": ${id}`);
 
     // 5. Saliway speaks as a team: "vi" / "we", never "jag" / "I".
-    //    Allowed exceptions: the Visitor's own voice (consent box, FAQ questions) and Sali about itself (chat.*).
-    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|chat\.|telegram\.|about\.founder\.text\.)/;
+    //    Allowed exceptions: the Visitor's own voice (consent box, FAQ questions, also on the service pages)
+    //    and Sali about itself (chat.*).
+    const visitorOrSali = /^(contact\.form\.consent|contact\.faq\.items\.\d+\.q|services\.items\.\d+\.faq\.\d+\.q|chat\.|telegram\.|about\.founder\.text\.)/;
     const iEn = /(^|[^\p{L}])(i|me|my|mine|myself|i'm|i'll|i've)(?=[^\p{L}]|$)/iu;
     const iSv = /(^|[^\p{L}])(jag|mig|min|mitt|mina|mej)(?=[^\p{L}]|$)/iu;
     if (!visitorOrSali.test(key) && ((lang === 'en' && iEn.test(value)) || (lang === 'sv' && iSv.test(value)))) {

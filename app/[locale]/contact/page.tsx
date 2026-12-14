@@ -1,7 +1,8 @@
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
+import { CalendarDays, Clock, ExternalLink, Mail, MapPin } from 'lucide-react';
+import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import { JsonLd, faqJsonLd } from '@/lib/jsonld';
@@ -38,11 +39,54 @@ export default async function ContactPage({ params }: Props) {
               ),
             })}
           </p>
+
+          {/* Contact details (client request 2026-12-14): email, town and reply time. */}
+          <div className="mt-8">
+            <h2 className="type-h3 text-primary">{t('info.title')}</h2>
+            <ul className="mt-4 space-y-3">
+              {CONTACT_EMAIL && (
+                <li className="flex items-center gap-3">
+                  <Mail size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+                  <span className="sr-only">{labels.email}: </span>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="link inline-flex min-h-11 items-center break-all">
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
+              )}
+              <li className="flex items-center gap-3">
+                <MapPin size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+                {t('info.location')}
+              </li>
+              <li className="flex items-center gap-3">
+                <Clock size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+                {t('info.reply')}
+              </li>
+            </ul>
+          </div>
         </div>
 
         {/* Form first on mobile, right column on desktop */}
         <div className="card p-6 md:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <ContactForm labels={labels} locale={locale} linkedinUrl={LINKEDIN_URL} />
+          {/* Booking calendar first, the form second (client decision 2026-12-14). Shown once the calendar link exists.
+              A plain link that opens the calendar in a new tab: no third-party script on this site. */}
+          {BOOKING_URL && (
+            <>
+            <div className="mb-8 border-b border-line pb-8">
+              <h2 className="type-h3 flex items-center gap-3 text-primary">
+                <CalendarDays size={24} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+                {t('booking.title')}
+              </h2>
+              <p className="mt-2">{t('booking.text')}</p>
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-primary mt-5">
+                {t('booking.button')}
+                <span className="sr-only"> {labels.newTab}</span>
+                <ExternalLink size={18} strokeWidth={2} aria-hidden />
+              </a>
+            </div>
+            <h2 className="type-h3 mb-6 text-primary">{t('formTitle')}</h2>
+            </>
+          )}
+          <ContactForm labels={labels} locale={locale} linkedinUrl={LINKEDIN_URL} replyNote={t('info.reply')} />
         </div>
 
         {/* Questions next to the form (layout idea: Jiro "Contact Us 02 – Orbit"). */}

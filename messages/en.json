@@ -43,6 +43,7 @@
       "lead": "We show you how AI can save time in your business. In plain words and one small step at a time.",
       "ctaFree": "Book a free call",
       "note": "Free 30-minute first call",
+      "trust": "Based in Örebro · Svenska & English · You own all data",
       "cubeHub": "AI Automation Hub",
       "cubeEngine": "Saliway AI Engine"
     },
@@ -74,25 +75,46 @@
       "items": [
         {
           "title": "Invoices",
-          "text": "AI reads and sorts invoices. You approve before anything is sent."
+          "text": "AI reads and sorts invoices. You approve before anything is sent.",
+          "benefit": "Less manual sorting and typing."
         },
         {
           "title": "Emails",
-          "text": "AI sorts your incoming emails and drafts replies."
+          "text": "AI sorts your incoming emails and drafts replies.",
+          "benefit": "A draft reply is ready when you open the email."
         },
         {
           "title": "Reports",
-          "text": "AI collects your numbers and writes a short report."
+          "text": "AI collects your numbers and writes a short report.",
+          "benefit": "No more copying numbers by hand."
         },
         {
           "title": "Quotes",
-          "text": "AI makes a first draft of the quote from your details."
+          "text": "AI makes a first draft of the quote from your details.",
+          "benefit": "You start from a draft, not a blank page."
         },
         {
           "title": "Data entry",
-          "text": "AI moves data between your systems, so you do not have to type it in."
+          "text": "AI moves data between your systems, so you do not have to type it in.",
+          "benefit": "Less manual typing between your systems."
         }
       ]
+    },
+    "example": {
+      "label": "Example",
+      "title": "Sali, our own AI assistant",
+      "lead": "This is a real example. We built Sali for Saliway, and you can try it on this website.",
+      "taskLabel": "The task",
+      "task": "Visitors have questions about our services and want to know where to start.",
+      "toolsLabel": "Tools",
+      "tools": "Claude (AI), Telegram, Supabase and Vercel.",
+      "beforeLabel": "Before",
+      "before": "The visitor sent the form and waited for our reply.",
+      "afterLabel": "After",
+      "after": "Sali answers at once, in Swedish or English, on the website and in Telegram.",
+      "approveLabel": "A person approves",
+      "approve": "Sali never books or sends anything by itself. The visitor checks the summary and sends the form. Then we reply.",
+      "tryText": "Try Sali: use the chat button at the bottom of the page, or open Sali in <link>Telegram</link>."
     }
   },
   "steps": {
@@ -120,6 +142,8 @@
     },
     "forWhomLabel": "Who it is for",
     "getsLabel": "What you get",
+    "priceTitle": "Price",
+    "priceText": "The price depends on the task, so there is no fixed price online. The first call is free and takes 30 minutes. After the call, you get a clear proposal.",
     "readMore": "Read more",
     "otherTitle": "More services",
     "items": [
@@ -127,19 +151,76 @@
         "title": "AI opportunity audit",
         "summary": "We show which tasks in your business AI can take over, and which it cannot.",
         "forWhom": "You want to use AI in your daily work, but you do not know where to start.",
-        "gets": "A short review of your business. A list of tasks where AI can save you time, and tasks where it cannot. A clear first step."
+        "gets": "A short review of your business. A list of tasks where AI can save you time, and tasks where it cannot. A clear first step.",
+        "steps": [
+          "We talk about your business and your daily tasks.",
+          "We go through the tasks and see where AI can save you time, and where it cannot.",
+          "You get a short list of tasks and a clear first step."
+        ],
+        "faq": [
+          {
+            "q": "Do I need to know anything about AI first?",
+            "a": "No. We explain everything in plain language. You only need to know your own business."
+          },
+          {
+            "q": "What if AI cannot help my business?",
+            "a": "Then we tell you honestly. The list also shows the tasks where AI cannot help."
+          },
+          {
+            "q": "What do I get at the end?",
+            "a": "A list of tasks where AI can save you time, and tasks where it cannot. And a clear first step."
+          }
+        ]
       },
       {
         "title": "AI automation",
         "summary": "We automate one repetitive task and test it with real data.",
         "forWhom": "You want to give one repetitive task to AI, for example invoices, emails or reports.",
-        "gets": "One automation built with no-code tools (n8n + AI). Tested with real data. All accounts belong to you."
+        "gets": "One automation built with no-code tools (n8n + AI). Tested with real data. All accounts belong to you.",
+        "steps": [
+          "Together, we choose one repetitive task.",
+          "We build the automation with no-code tools (n8n + AI) and test it with real data.",
+          "We hand over the automation and all accounts to you."
+        ],
+        "faq": [
+          {
+            "q": "Which tasks can you automate?",
+            "a": "For example invoices, emails, reports, quotes and data entry. We start with one task."
+          },
+          {
+            "q": "Does AI send anything without my approval?",
+            "a": "No. A person approves before AI sends anything."
+          },
+          {
+            "q": "Who owns the automation?",
+            "a": "You do. All accounts and data belong to you."
+          }
+        ]
       },
       {
         "title": "Training and handover",
         "summary": "Your staff learn to use the automation, and you own everything.",
         "forWhom": "Your staff will use the automation and need to know how to check it.",
-        "gets": "Your staff learn to use and check the automation. A simple guide. Support after delivery."
+        "gets": "Your staff learn to use and check the automation. A simple guide. Support after delivery.",
+        "steps": [
+          "We show your staff how the automation works.",
+          "Your staff practise using and checking the automation.",
+          "You get a simple guide and support after delivery."
+        ],
+        "faq": [
+          {
+            "q": "Who should join the training?",
+            "a": "The staff who will use and check the automation."
+          },
+          {
+            "q": "What if something stops working after the handover?",
+            "a": "Contact us. You get support after delivery."
+          },
+          {
+            "q": "Do we depend on Saliway after the handover?",
+            "a": "You own all accounts and data. With the guide, your staff can use and check the automation themselves."
+          }
+        ]
       }
     ],
     "compare": {
@@ -215,6 +296,17 @@
     "lead": "Tell us briefly about your business and which task takes the most time. We will contact you to book a call.",
     "firstCall": "The first call takes 30 minutes and is free. It does not commit you to anything. After the call, you get a clear proposal.",
     "telegram": "You can also chat with Sali, our AI assistant, on <link>Telegram</link>.",
+    "info": {
+      "title": "Contact details",
+      "location": "Örebro, Sweden",
+      "reply": "We reply within 1 working day."
+    },
+    "booking": {
+      "title": "Book a time in our calendar",
+      "text": "Choose a time that suits you for the free 30-minute first call.",
+      "button": "Choose a time"
+    },
+    "formTitle": "Or send a request",
     "form": {
       "name": "Name",
       "email": "Email",
@@ -349,7 +441,9 @@
     "home": "Go to the home page"
   },
   "footer": {
-    "copyright": "© {year} Saliway"
+    "copyright": "© {year} Saliway",
+    "company": "Company",
+    "telegram": "Sali on Telegram"
   },
   "llms": {
     "area": "We are based in Örebro, Sweden. We also work remotely with businesses all over Sweden.",

@@ -43,6 +43,7 @@
       "lead": "Vi visar hur AI kan spara tid i ditt företag. Med enkla ord och ett litet steg i taget.",
       "ctaFree": "Boka ett gratis samtal",
       "note": "Gratis första samtal på 30 minuter",
+      "trust": "Vi finns i Örebro · Svenska & English · Du äger all data",
       "cubeHub": "AI Automation Hub",
       "cubeEngine": "Saliway AI Engine"
     },
@@ -74,25 +75,46 @@
       "items": [
         {
           "title": "Fakturor",
-          "text": "AI läser och sorterar fakturor. Du godkänner innan något skickas."
+          "text": "AI läser och sorterar fakturor. Du godkänner innan något skickas.",
+          "benefit": "Mindre manuell sortering och inmatning."
         },
         {
           "title": "E-post",
-          "text": "AI sorterar din inkommande e-post och skriver förslag på svar."
+          "text": "AI sorterar din inkommande e-post och skriver förslag på svar.",
+          "benefit": "Ett svarsutkast är klart när du öppnar mejlet."
         },
         {
           "title": "Rapporter",
-          "text": "AI samlar dina siffror och skriver en kort rapport."
+          "text": "AI samlar dina siffror och skriver en kort rapport.",
+          "benefit": "Du slipper kopiera siffror för hand."
         },
         {
           "title": "Offerter",
-          "text": "AI gör ett första utkast till offerten utifrån dina uppgifter."
+          "text": "AI gör ett första utkast till offerten utifrån dina uppgifter.",
+          "benefit": "Du börjar från ett utkast, inte från noll."
         },
         {
           "title": "Datainmatning",
-          "text": "AI flyttar uppgifter mellan dina system, så att du slipper skriva in dem."
+          "text": "AI flyttar uppgifter mellan dina system, så att du slipper skriva in dem.",
+          "benefit": "Mindre manuell inmatning mellan dina system."
         }
       ]
+    },
+    "example": {
+      "label": "Exempel",
+      "title": "Sali, vår egen AI-assistent",
+      "lead": "Det här är ett riktigt exempel. Vi byggde Sali för Saliway, och du kan testa Sali på den här webbplatsen.",
+      "taskLabel": "Uppgiften",
+      "task": "Besökare har frågor om våra tjänster och vill veta var de ska börja.",
+      "toolsLabel": "Verktyg",
+      "tools": "Claude (AI), Telegram, Supabase och Vercel.",
+      "beforeLabel": "Före",
+      "before": "Besökaren skickade formuläret och väntade på vårt svar.",
+      "afterLabel": "Efter",
+      "after": "Sali svarar direkt, på svenska eller engelska, på webbplatsen och i Telegram.",
+      "approveLabel": "En människa godkänner",
+      "approve": "Sali bokar eller skickar aldrig något själv. Besökaren läser sammanfattningen och skickar formuläret. Sedan svarar vi.",
+      "tryText": "Testa Sali: använd chattknappen längst ned på sidan, eller öppna Sali i <link>Telegram</link>."
     }
   },
   "steps": {
@@ -120,6 +142,8 @@
     },
     "forWhomLabel": "För vem",
     "getsLabel": "Det här får du",
+    "priceTitle": "Pris",
+    "priceText": "Priset beror på uppgiften, så det finns inget fast pris på webbplatsen. Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag.",
     "readMore": "Läs mer",
     "otherTitle": "Fler tjänster",
     "items": [
@@ -127,19 +151,76 @@
         "title": "AI-kartläggning",
         "summary": "Vi visar vilka uppgifter i ditt företag AI kan ta över, och vilka inte.",
         "forWhom": "Du vill använda AI i det dagliga arbetet, men vet inte var du ska börja.",
-        "gets": "En kort genomgång av ditt företag. En lista över uppgifter där AI kan spara tid åt dig, och uppgifter där den inte kan det. Ett tydligt första steg."
+        "gets": "En kort genomgång av ditt företag. En lista över uppgifter där AI kan spara tid åt dig, och uppgifter där den inte kan det. Ett tydligt första steg.",
+        "steps": [
+          "Vi pratar om ditt företag och dina dagliga uppgifter.",
+          "Vi går igenom uppgifterna och ser var AI kan spara tid åt dig, och var den inte kan det.",
+          "Du får en kort lista över uppgifter och ett tydligt första steg."
+        ],
+        "faq": [
+          {
+            "q": "Behöver jag kunna något om AI först?",
+            "a": "Nej. Vi förklarar allt med enkla ord. Du behöver bara känna ditt eget företag."
+          },
+          {
+            "q": "Vad händer om AI inte kan hjälpa mitt företag?",
+            "a": "Då säger vi det ärligt. Listan visar också uppgifterna där AI inte kan hjälpa."
+          },
+          {
+            "q": "Vad får jag i slutet?",
+            "a": "En lista över uppgifter där AI kan spara tid åt dig, och uppgifter där den inte kan det. Och ett tydligt första steg."
+          }
+        ]
       },
       {
         "title": "AI-automatisering",
         "summary": "Vi automatiserar en återkommande uppgift och testar den med riktig data.",
         "forWhom": "Du vill lämna över en återkommande uppgift till AI, till exempel fakturor, e-post eller rapporter.",
-        "gets": "En automatisering byggd med verktyg utan kod (n8n + AI). Testad med riktiga data. Alla konton tillhör dig."
+        "gets": "En automatisering byggd med verktyg utan kod (n8n + AI). Testad med riktiga data. Alla konton tillhör dig.",
+        "steps": [
+          "Tillsammans väljer vi en återkommande uppgift.",
+          "Vi bygger automatiseringen med verktyg utan kod (n8n + AI) och testar den med riktiga data.",
+          "Vi lämnar över automatiseringen och alla konton till dig."
+        ],
+        "faq": [
+          {
+            "q": "Vilka uppgifter kan ni automatisera?",
+            "a": "Till exempel fakturor, e-post, rapporter, offerter och datainmatning. Vi börjar med en uppgift."
+          },
+          {
+            "q": "Skickar AI något utan att jag godkänner det?",
+            "a": "Nej. En människa godkänner innan AI skickar något."
+          },
+          {
+            "q": "Vem äger automatiseringen?",
+            "a": "Det gör du. Alla konton och all data tillhör dig."
+          }
+        ]
       },
       {
         "title": "Utbildning och överlämning",
         "summary": "Din personal lär sig använda automatiseringen, och du äger allt.",
         "forWhom": "Din personal ska använda automatiseringen och behöver kunna kontrollera den.",
-        "gets": "Din personal lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen."
+        "gets": "Din personal lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen.",
+        "steps": [
+          "Vi visar din personal hur automatiseringen fungerar.",
+          "Din personal övar på att använda och kontrollera automatiseringen.",
+          "Du får en enkel guide och support efter leveransen."
+        ],
+        "faq": [
+          {
+            "q": "Vem ska vara med på utbildningen?",
+            "a": "Den personal som ska använda och kontrollera automatiseringen."
+          },
+          {
+            "q": "Vad händer om något slutar fungera efter överlämningen?",
+            "a": "Hör av dig till oss. Du får support efter leveransen."
+          },
+          {
+            "q": "Blir vi beroende av Saliway efter överlämningen?",
+            "a": "Du äger alla konton och all data. Med guiden kan din personal använda och kontrollera automatiseringen själv."
+          }
+        ]
       }
     ],
     "compare": {
@@ -215,6 +296,17 @@
     "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Vi hör av oss för att boka ett samtal.",
     "firstCall": "Det första samtalet tar 30 minuter och är gratis. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "telegram": "Du kan också chatta med Sali, vår AI-assistent, på <link>Telegram</link>.",
+    "info": {
+      "title": "Kontaktuppgifter",
+      "location": "Örebro, Sverige",
+      "reply": "Vi svarar inom en arbetsdag."
+    },
+    "booking": {
+      "title": "Boka en tid i vår kalender",
+      "text": "Välj en tid som passar dig för det kostnadsfria första samtalet på 30 minuter.",
+      "button": "Välj en tid"
+    },
+    "formTitle": "Eller skicka en förfrågan",
     "form": {
       "name": "Namn",
       "email": "E-post",
@@ -349,7 +441,9 @@
     "home": "Till startsidan"
   },
   "footer": {
-    "copyright": "© {year} Saliway"
+    "copyright": "© {year} Saliway",
+    "company": "Företaget",
+    "telegram": "Sali på Telegram"
   },
   "llms": {
     "area": "Vi finns i Örebro. Vi arbetar också på distans med företag i hela Sverige.",

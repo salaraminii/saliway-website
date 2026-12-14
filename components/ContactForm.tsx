@@ -1,7 +1,7 @@
 'use client';
 
 import { startTransition, useActionState, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { ChevronDown, CircleAlert, CircleCheck, ExternalLink } from 'lucide-react';
+import { ChevronDown, CircleAlert, CircleCheck, Clock, ExternalLink } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { submitConsultation } from '@/app/[locale]/contact/actions';
 import { SUMMARY_KEY } from '@/components/ChatWidget';
@@ -33,7 +33,7 @@ export type ContactFormLabels = {
   failedLinkedin: string;
 };
 
-type Props = { labels: ContactFormLabels; locale: string; linkedinUrl: string };
+type Props = { labels: ContactFormLabels; locale: string; linkedinUrl: string; replyNote: string };
 
 const FOCUS_ORDER: FieldName[] = ['name', 'email', 'company', 'message', 'consent'];
 
@@ -53,7 +53,7 @@ function withLink(text: string, href: string, newTab: string): ReactNode {
   );
 }
 
-export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
+export default function ContactForm({ labels, locale, linkedinUrl, replyNote }: Props) {
   const [state, dispatch, pending] = useActionState(submitConsultation, initialFormState);
   const [values, setValues] = useState({ name: '', email: '', company: '', companySize: '', message: '' });
   const [consent, setConsent] = useState(false);
@@ -151,6 +151,8 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
           {...fieldProps('name')}
           type="text"
           autoComplete="name"
+          required
+          aria-required="true"
           maxLength={LIMITS.name}
           value={values.name}
           onChange={set('name')}
@@ -168,6 +170,8 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
           {...fieldProps('email')}
           type="email"
           inputMode="email"
+          required
+          aria-required="true"
           autoComplete="email"
           spellCheck={false}
           maxLength={LIMITS.email}
@@ -230,6 +234,8 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
         <textarea
           {...fieldProps('message')}
           rows={5}
+          required
+          aria-required="true"
           maxLength={LIMITS.message}
           value={values.message}
           onChange={set('message')}
@@ -243,6 +249,8 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
           <input
             {...fieldProps('consent')}
             type="checkbox"
+            required
+            aria-required="true"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             className="mt-0.5 h-6 w-6 shrink-0 accent-secondary"
@@ -278,9 +286,16 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
         </div>
       )}
 
-      <button type="submit" disabled={pending} aria-disabled={pending} className="btn-primary w-full sm:w-auto">
-        {pending ? labels.sending : labels.submit}
-      </button>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <button type="submit" disabled={pending} aria-disabled={pending} className="btn-primary w-full sm:w-auto">
+          {pending ? labels.sending : labels.submit}
+        </button>
+        {/* Reply time next to the button (client request 2026-12-14) */}
+        <p className="flex items-center gap-2 text-sm text-ink">
+          <Clock size={16} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+          {replyNote}
+        </p>
+      </div>
     </form>
   );
 }

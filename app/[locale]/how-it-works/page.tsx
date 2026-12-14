@@ -46,7 +46,7 @@ export default async function HowItWorksPage({ params }: Props) {
               {home('hero.ctaFree')}
               <ArrowRight size={18} strokeWidth={2} aria-hidden />
             </Link>
-            <p className="flex items-center gap-2 text-sm font-medium text-muted">
+            <p className="flex items-center gap-2 text-sm font-medium text-ink">
               <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
               {home('hero.note')}
             </p>

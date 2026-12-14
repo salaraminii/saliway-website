@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { LINKEDIN_URL } from '@/lib/site';
-import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
 import { JsonLd, breadcrumbJsonLd, founderJsonLd } from '@/lib/jsonld';
@@ -31,7 +31,6 @@ export default async function AboutPage({ params }: Props) {
   const intro = t.raw('intro') as string[];
   const values = t.raw('values') as { title: string; text: string }[];
   const founderText = t.raw('founder.text') as string[];
-  const steps = (await getTranslations('steps')).raw('items') as Step[];
   const principles = home.raw('about.principles') as string[];
 
   return (
@@ -44,22 +43,23 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      {/* How we work: the three steps (brand guide 9.8) and our promises */}
+      {/* How we work, in short: our promises and a link to the full steps (client request 2026-12-14: less repetition). */}
       <section aria-labelledby="how-title" className="section-soft border-y border-line">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="how-title" className="type-h2 text-primary">
             {t('howTitle')}
           </h2>
-          <div className="mt-16">
-            <ProcessSteps steps={steps} />
-          </div>
-          <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {principles.map((p) => (
               <li key={p} className="card">
                 {p}
               </li>
             ))}
           </ul>
+          <Link href="/how-it-works" className="link mt-8 inline-flex min-h-11 items-center gap-2">
+            {common('ctaSecondary')}
+            <ArrowRight size={18} strokeWidth={2} aria-hidden />
+          </Link>
         </div>
       </section>
 

@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import {
   ArrowLeftRight,
   ArrowRight,
@@ -11,6 +11,7 @@ import {
   Mail,
   Receipt,
   Sparkles,
+  TrendingUp,
 } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
@@ -24,6 +25,7 @@ import FaqList, { type FaqItem } from '@/components/FaqList';
 import HeroIllustration from '@/components/HeroIllustration';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceCard from '@/components/ServiceCard';
+import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -87,7 +89,8 @@ export default async function HomePage({ params }: Props) {
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const serviceItems = services.raw('items') as { title: string; summary: string }[];
   const principles = t.raw('about.principles') as string[];
-  const taskItems = t.raw('tasks.items') as { title: string; text: string }[];
+  const taskItems = t.raw('tasks.items') as { title: string; text: string; benefit: string }[];
+  const example: ExampleTexts = (await getMessages()).home.example;
   const contact = await getTranslations('contact');
   const faq = contact.raw('faq.items') as FaqItem[];
 
@@ -113,10 +116,12 @@ export default async function HomePage({ params }: Props) {
                 <ArrowRight size={18} strokeWidth={2} aria-hidden />
               </Link>
             </div>
-            <p className="mt-5 flex items-center gap-2 text-sm font-medium text-muted">
+            {/* Body text color, not muted gray: at least 4.5:1 on the light background (client request 2026-12-14). */}
+            <p className="mt-5 flex items-center gap-2 text-sm font-medium text-ink">
               <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
               {t('hero.note')}
             </p>
+            <p className="mt-2 text-sm text-ink">{t('hero.trust')}</p>
           </div>
           <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none xl:w-[calc(100%+64px)]" labels={{ hub: t('hero.cubeHub'), engine: t('hero.cubeEngine') }} />
         </div>
@@ -142,7 +147,7 @@ export default async function HomePage({ params }: Props) {
                 <ArrowRight size={18} strokeWidth={2} aria-hidden />
               </Link>
             </div>
-            <p className="flex items-center gap-2 text-sm font-medium text-muted">
+            <p className="flex items-center gap-2 text-sm font-medium text-ink">
               <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
               {t('hero.note')}
             </p>
@@ -183,23 +188,32 @@ export default async function HomePage({ params }: Props) {
             {t('tasks.title')}
           </h2>
           <p className="type-body-lg mt-4 max-w-[60ch]">{t('tasks.lead')}</p>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-6">
+          {/* Even grid (client request 2026-12-14): 3 + 2 on desktop and 2 + 2 + 1 on tablet, the last row centred. */}
+          <ul className="mt-10 grid gap-6 md:grid-cols-4 lg:grid-cols-6">
             {taskItems.map((item, i) => {
               const Icon = TASK_ICONS[i];
-              const span = i < 2 ? 'lg:col-span-3' : i === 4 ? 'md:col-span-2 lg:col-span-2' : 'lg:col-span-2';
+              const place = i === 3 ? 'lg:col-start-2' : i === 4 ? 'md:col-start-2 lg:col-start-auto' : '';
               return (
-                <li key={item.title} className={`card reveal ${span}`}>
+                <li key={item.title} className={`card reveal flex flex-col md:col-span-2 ${place}`}>
                   <span className="flex h-12 w-12 items-center justify-center rounded-control bg-bg text-secondary">
                     <Icon size={24} strokeWidth={2} aria-hidden />
                   </span>
                   <h3 className="type-h3 mt-5 text-primary">{item.title}</h3>
-                  <p className="mt-2">{item.text}</p>
+                  <p className="mt-2 mb-4">{item.text}</p>
+                  {/* The typical benefit, in words only (no invented numbers). */}
+                  <p className="mt-auto flex items-start gap-2 border-t border-line pt-4 font-medium text-primary">
+                    <TrendingUp size={18} strokeWidth={2} className="mt-0.5 shrink-0 text-success" aria-hidden />
+                    {item.benefit}
+                  </p>
                 </li>
               );
             })}
           </ul>
         </div>
       </section>
+
+      {/* A real example, clearly labelled (client request 2026-12-14). */}
+      <ExampleCase t={example} className="bg-white" />
 
       <QuoteBlock text={t('quote')} />
 

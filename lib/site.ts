@@ -7,10 +7,15 @@ export const GITHUB_URL = 'https://github.com/salaraminii';
 // Sali in Telegram (GLOSSARY.md), the bot @Saliway_bot.
 export const TELEGRAM_URL = 'https://t.me/Saliway_bot';
 
-// Business email and phone shown on the site and in the structured data.
-// null = not decided by the client yet (asked 2026-12-14); the site then shows neither.
-export const CONTACT_EMAIL: string | null = null;
+// Business email shown on the contact page, in the footer and in the structured data.
+// Client decision 2026-12-14: Salar's Gmail for now; change it here when there is an address on the own domain.
+export const CONTACT_EMAIL: string | null = 'salaramini1993@gmail.com';
+// No phone number on the site (client decision 2026-12-14).
 export const CONTACT_PHONE: string | null = null;
+
+// Booking calendar link (for example Cal.com) for the free first call. The client wants calendar + form (2026-12-14).
+// null = no link yet: the contact page then shows the form only. It is a plain link, no third-party script.
+export const BOOKING_URL: string | null = null;
 
 /**
  * The site address until the custom domain is ready (client decision 2026-12-14).
