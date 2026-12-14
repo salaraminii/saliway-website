@@ -65,7 +65,7 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
  */
 export default function ExampleCase({ t, className = '' }: { t: ExampleTexts; className?: string }) {
   return (
-    <section aria-labelledby="examples-title" className={className}>
+    <section id="examples" aria-labelledby="examples-title" className={className}>
       <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
         <div className="max-w-3xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-primary">

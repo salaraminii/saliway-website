@@ -9,6 +9,7 @@ import ServiceArt from '@/components/illustrations/ServiceArt';
 import ServiceCard, { SERVICE_TINTS } from '@/components/ServiceCard';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
+import WorkGrid, { type WorkTexts } from '@/components/WorkGrid';
 
 // One page per service (client decision 2026-12-12), extended on 2026-12-14 (client request): who it is for,
 // what you get, price and the free first call, the steps, the real examples (AI automation only), the questions,
@@ -17,8 +18,9 @@ import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string; steps: string[]; faq: FaqItem[] };
 
-/** The real examples (Sali, CCA Institute) belong to AI automation; the other services have no example yet. */
+/** The real examples (Sali, CCA Institute) belong to AI automation; our websites belong to website design. */
 const EXAMPLE_SERVICE = '/services/automation';
+const WEBSITE_SERVICE = '/services/website';
 
 /** "What you get" is written as short sentences; each one becomes a line with a check. The words stay the same. */
 function sentences(text: string) {
@@ -57,7 +59,9 @@ export default async function ServicePageView({ params }: Props) {
   const nav = await getTranslations('nav');
   const common = await getTranslations('common');
   const contact = await getTranslations('contact');
-  const examples: ExampleTexts = (await getMessages()).home.examples;
+  const messages = await getMessages();
+  const examples: ExampleTexts = messages.home.examples;
+  const work: WorkTexts = messages.home.work;
   const items = t.raw('items') as Service[];
   const item = items[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
@@ -153,6 +157,18 @@ export default async function ServicePageView({ params }: Props) {
       </section>
 
       {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={examples} className="bg-white" />}
+
+      {/* Websites we have built (client message 2026-12-14) */}
+      {SERVICE_PAGES[i] === WEBSITE_SERVICE && (
+        <section aria-labelledby="work-title" className="bg-white">
+          <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
+            <h2 id="work-title" className="type-h2 text-primary">
+              {work.title}
+            </h2>
+            <WorkGrid t={work} newTab={contact('form.newTab')} only="website" className="mt-10 max-w-4xl" />
+          </div>
+        </section>
+      )}
 
       {/* Questions about this service, also as FAQPage structured data */}
       <section aria-labelledby="service-faq-title" className="border-t border-line bg-bg">

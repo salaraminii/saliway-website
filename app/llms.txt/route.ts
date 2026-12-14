@@ -2,7 +2,7 @@ import en from '@/messages/en.json';
 import sv from '@/messages/sv.json';
 import { PAGES, SERVICE_PAGES, type AppLocale, type AppPathname } from '@/i18n/routing';
 import { absoluteUrl } from '@/lib/metadata';
-import { BOOKING_URL, CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
+import { BOOKING_URL, CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, TELEGRAM_URL, WORK_LINKS } from '@/lib/site';
 
 // /llms.txt (llmstxt.org): a short plain-text summary of Saliway for AI answer engines (client request 2026-12-14).
 // Built only from the site texts in messages/*.json, so it always says the same as the pages.
@@ -47,6 +47,9 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
   return [
     m.llms.area,
     m.llms.languages,
+    '',
+    `${h} ${m.home.work.title}`,
+    ...m.home.work.items.map((w, i) => `- ${w.title}: ${w.text}${WORK_LINKS[i] ? ` ${WORK_LINKS[i]}` : ''}`),
     '',
     `${h} ${m.nav.services}`,
     '',

@@ -259,7 +259,8 @@ The PDF says: much white space, no gradients, no heavy shadows, no neon. These r
 - Until real photos exist, use illustrations or no image. Do not use stock photos of fake teams.
 
 ### 7.6 Exception: the hero picture **[changed]**
-Client decision 2026-12-12: the AI cube picture on the home page (`components/HeroIllustration.tsx`) is drawn exactly like the client's mock-up. Only this picture may break 6 and 7.1–7.3: it uses glass, soft glow, color gradients and violet.
+Client decision 2026-12-12: the hero picture on the home page (`components/HeroIllustration.tsx`) is drawn exactly like the client's mock-up. Only this picture may break 6 and 7.1–7.3: it uses glass, soft glow, color gradients and violet.
+**[changed 2026-12-14]** Client's new mock-up ("exactly like this, keep only the logo"): the cube is replaced by a flow picture. Three kinds of work flow into the real Saliway logo and come out as three results. Same exception and colors.
 Extra colors, allowed in that file only (`npm run check:content` checks this):
 
 | HEX | Use |

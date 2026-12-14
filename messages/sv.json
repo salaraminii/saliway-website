@@ -40,13 +40,37 @@
   },
   "home": {
     "hero": {
-      "badge": "AI på ett enkelt och säkert sätt",
+      "badge": "AI-automatisering & smarta assistenter",
       "lead": "Vi visar hur AI kan spara tid i ditt företag. Med enkla ord och ett litet steg i taget.",
-      "ctaFree": "Boka ett gratis samtal",
-      "note": "Gratis första samtal på 30 minuter",
-      "trust": "Vi finns i Örebro · Svenska & English · Du äger all data",
-      "cubeHub": "AI Automation Hub",
-      "cubeEngine": "Saliway AI Engine"
+      "ctaFree": "Boka ett gratis samtal på 30 minuter",
+      "note": "Kom igång enkelt. Inga tekniska kunskaper behövs.",
+      "flow": {
+        "inputs": [
+          "Kundfråga",
+          "Boka möte",
+          "Hantera dokument"
+        ],
+        "outputs": [
+          "Smart svar",
+          "Automatiskt flöde",
+          "Högre produktivitet"
+        ]
+      },
+      "cards": [
+        {
+          "title": "AI-assistenter",
+          "text": "Ge ditt team och dina kunder snabb hjälp med smarta assistenter."
+        },
+        {
+          "title": "Automatiserade arbetsflöden",
+          "text": "Automatisera återkommande uppgifter och koppla ihop dina verktyg."
+        },
+        {
+          "title": "AI-rådgivning",
+          "text": "Hitta rätt AI-lösningar för ditt företags behov."
+        }
+      ],
+      "cardMore": "Läs mer"
     },
     "how": {
       "title": "Så fungerar det",
@@ -129,6 +153,32 @@
           "before": "Frågorna kom till akademin en i taget, och en person svarade på varje fråga för hand.",
           "after": "Assistenten svarar direkt i Telegram, utifrån akademins egna kurser, schema och priser.",
           "approve": "När assistenten inte vet svaret gissar den inte. Då svarar en person på akademin i stället."
+        }
+      ]
+    },
+    "work": {
+      "title": "Vårt arbete",
+      "lead": "Webbplatser och AI-assistenter som vi har byggt. Alla är riktiga och används i dag.",
+      "website": "Webbplats",
+      "assistant": "AI-assistent",
+      "visit": "Besök webbplatsen",
+      "open": "Öppna i Telegram",
+      "items": [
+        {
+          "title": "Sali Foods",
+          "text": "Webbplats för en grossist i torkad frukt och dadlar i Sverige."
+        },
+        {
+          "title": "HAMED",
+          "text": "Webbplats för en tillverkare av fruktkoncentrat och fruktpuréer för livsmedelsindustrin."
+        },
+        {
+          "title": "Sali",
+          "text": "Vår egen AI-assistent. Sali svarar på frågor om våra tjänster här på webbplatsen och i Telegram."
+        },
+        {
+          "title": "CCA Institute",
+          "text": "AI-assistent i Telegram för en akademi. Lärare, elever och chefen för akademin använder den."
         }
       ]
     }

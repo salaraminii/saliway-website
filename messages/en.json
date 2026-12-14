@@ -40,13 +40,37 @@
   },
   "home": {
     "hero": {
-      "badge": "AI made simple and safe",
+      "badge": "AI automation & smart assistants",
       "lead": "We show you how AI can save time in your business. In plain words and one small step at a time.",
-      "ctaFree": "Book a free call",
-      "note": "Free 30-minute first call",
-      "trust": "Based in Örebro · Svenska & English · You own all data",
-      "cubeHub": "AI Automation Hub",
-      "cubeEngine": "Saliway AI Engine"
+      "ctaFree": "Book a free 30-minute call",
+      "note": "Get started easily. No technical expertise needed.",
+      "flow": {
+        "inputs": [
+          "Customer Inquiry",
+          "Book a Meeting",
+          "Process Documents"
+        ],
+        "outputs": [
+          "Smart Response",
+          "Automated Workflow",
+          "Better Productivity"
+        ]
+      },
+      "cards": [
+        {
+          "title": "AI Assistants",
+          "text": "Give your team and customers instant help with smart assistants."
+        },
+        {
+          "title": "Workflow Automation",
+          "text": "Automate repetitive tasks and connect your tools."
+        },
+        {
+          "title": "AI Consulting",
+          "text": "Find the right AI solutions for your business needs."
+        }
+      ],
+      "cardMore": "Learn more"
     },
     "how": {
       "title": "How it works",
@@ -129,6 +153,32 @@
           "before": "The questions came to the academy one by one, and a person answered each one by hand.",
           "after": "The assistant answers at once in Telegram, from the academy’s own classes, schedule and prices.",
           "approve": "When the assistant does not know the answer, it does not guess. A person at the academy answers instead."
+        }
+      ]
+    },
+    "work": {
+      "title": "Our work",
+      "lead": "Websites and AI assistants we have built. All of them are real and in use today.",
+      "website": "Website",
+      "assistant": "AI assistant",
+      "visit": "Visit the website",
+      "open": "Open in Telegram",
+      "items": [
+        {
+          "title": "Sali Foods",
+          "text": "Website for a wholesale supplier of dried fruit and dates in Sweden."
+        },
+        {
+          "title": "HAMED",
+          "text": "Website for a maker of fruit concentrates and purées for the food industry."
+        },
+        {
+          "title": "Sali",
+          "text": "Our own AI assistant. It answers questions about our services on this website and in Telegram."
+        },
+        {
+          "title": "CCA Institute",
+          "text": "AI assistant in Telegram for an academy. Its teachers, students and manager use it."
         }
       ]
     }

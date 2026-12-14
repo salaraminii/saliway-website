@@ -1,15 +1,19 @@
 import Image from 'next/image';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import type { ComponentProps } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
+  Bot,
   ChartColumn,
   Check,
   CircleCheck,
   ExternalLink,
   FileText,
+  Lightbulb,
   Mail,
   Receipt,
+  Settings,
   Sparkles,
   TrendingUp,
 } from 'lucide-react';
@@ -22,10 +26,10 @@ import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
 import FaqList, { type FaqItem } from '@/components/FaqList';
-import HeroIllustration from '@/components/HeroIllustration';
+import HeroIllustration, { type HeroFlowLabels } from '@/components/HeroIllustration';
 import SectionHeading from '@/components/SectionHeading';
 import ServiceCard from '@/components/ServiceCard';
-import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
+import WorkGrid, { type WorkTexts } from '@/components/WorkGrid';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -69,14 +73,24 @@ function HeroBackdrop() {
       preserveAspectRatio="xMidYMid slice"
       className="pointer-events-none absolute inset-0 h-full w-full"
     >
-      <circle cx="1080" cy="400" r="420" fill="var(--color-secondary-light)" opacity="0.14" />
-      <circle cx="1360" cy="120" r="240" fill="var(--color-secondary-light)" opacity="0.18" />
-      <circle cx="80" cy="720" r="220" fill="var(--color-secondary-light)" opacity="0.1" />
+      <circle cx="1030" cy="330" r="470" fill="var(--color-secondary-light)" opacity="0.13" />
+      <circle cx="1390" cy="60" r="260" fill="var(--color-secondary-light)" opacity="0.16" />
+      <circle cx="40" cy="760" r="260" fill="var(--color-secondary-light)" opacity="0.1" />
+      <circle cx="1420" cy="780" r="200" fill="var(--color-secondary-light)" opacity="0.12" />
     </svg>
   );
 }
 
 const TASK_ICONS = [Receipt, Mail, ChartColumn, FileText, ArrowLeftRight];
+
+/** The three hero cards (mock-up 2026-12-14): AI assistants -> the two assistants on the AI automation page,
+    workflow automation -> AI automation, AI consulting -> AI opportunity audit. */
+const HERO_CARD_ICONS = [Bot, Settings, Lightbulb];
+const HERO_CARD_LINKS: ComponentProps<typeof Link>['href'][] = [
+  { pathname: '/services/automation', hash: 'examples' },
+  '/services/automation',
+  '/services/mapping',
+];
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -90,40 +104,78 @@ export default async function HomePage({ params }: Props) {
   const serviceItems = services.raw('items') as { title: string; summary: string }[];
   const principles = t.raw('about.principles') as string[];
   const taskItems = t.raw('tasks.items') as { title: string; text: string; benefit: string }[];
-  const examples: ExampleTexts = (await getMessages()).home.examples;
+  const messages = await getMessages();
+  const work: WorkTexts = messages.home.work;
+  const heroFlow: HeroFlowLabels = messages.home.hero.flow;
+  const heroCards = messages.home.hero.cards as { title: string; text: string }[];
   const contact = await getTranslations('contact');
   const faq = contact.raw('faq.items') as FaqItem[];
 
   return (
     <>
-      {/* Hero: the client's mock-up 3 (2026-12-12): badge, one-line title, lead, a blue and a light button,
-          and the "messy work in, finished tasks out" illustration. Fills the first screen under the floating header.
-          Blue as in the mock-up; the orange sticky bar on mobile hides while this button is visible (brand guide 4.3). */}
-      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-bg lg:-mt-[92px] lg:min-h-svh lg:pt-[92px]">
+      {/* Hero: the client's mock-up of 2026-12-14 ("exactly like this, keep only the logo"): badge, one-line title,
+          lead, one blue button, a short note, the flow picture, and three cards that lead to the services.
+          Fills the first screen under the floating header on desktop. The orange sticky bar on mobile hides while
+          this button is visible (brand guide 4.3). */}
+      <section className="relative overflow-hidden bg-bg lg:-mt-[92px] lg:flex lg:min-h-svh lg:flex-col lg:pt-[92px]">
         <HeroBackdrop />
-        <div className="relative mx-auto grid w-full max-w-site items-center gap-12 px-5 py-12 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:py-16">
-          <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-primary shadow-sm">
-              <Sparkles size={16} strokeWidth={2} className="text-accent-hover" aria-hidden />
-              {t('hero.badge')}
-            </p>
-            {/* One line from 1280 px, as in the mock-up; smaller laptops may wrap it. */}
-            <h1 className="type-hero mt-6 text-primary lg:text-[3.75rem] xl:text-[4.5rem] xl:whitespace-nowrap">{highlightAi(common('tagline'))}</h1>
-            <p className="type-body-lg mt-8 max-w-[44ch]">{t('hero.lead')}</p>
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link href="/contact" className="btn-blue" data-cta>
-                {t('hero.ctaFree')}
-                <ArrowRight size={18} strokeWidth={2} aria-hidden />
-              </Link>
+        <div className="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-center px-5 pt-10 pb-14 lg:px-8 lg:pt-8 lg:pb-12">
+          <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+            <div>
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold tracking-wide text-primary uppercase shadow-sm">
+                <Sparkles size={16} strokeWidth={2} className="text-accent-hover" aria-hidden />
+                {t('hero.badge')}
+              </p>
+              <h1 className="type-hero mt-6 text-primary lg:text-[3.6rem] xl:text-[4.25rem] xl:whitespace-nowrap">{highlightAi(common('tagline'))}</h1>
+              <p className="type-body-lg mt-7 max-w-[44ch]">{t('hero.lead')}</p>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link href="/contact" className="btn-blue" data-cta>
+                  {t('hero.ctaFree')}
+                  <ArrowRight size={18} strokeWidth={2} aria-hidden />
+                </Link>
+              </div>
+              {/* Body text color, not muted gray: at least 4.5:1 on the light background (client request 2026-12-14). */}
+              <p className="mt-5 flex items-center gap-2 text-sm font-medium text-ink">
+                <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
+                {t('hero.note')}
+              </p>
             </div>
-            {/* Body text color, not muted gray: at least 4.5:1 on the light background (client request 2026-12-14). */}
-            <p className="mt-5 flex items-center gap-2 text-sm font-medium text-ink">
-              <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
-              {t('hero.note')}
-            </p>
-            <p className="mt-2 text-sm text-ink">{t('hero.trust')}</p>
+            <HeroIllustration className="w-full" labels={heroFlow} />
           </div>
-          <HeroIllustration className="mx-auto w-full max-w-lg lg:max-w-none xl:w-[calc(100%+64px)]" labels={{ hub: t('hero.cubeHub'), engine: t('hero.cubeEngine') }} />
+
+          {/* Three cards under the hero, as in the mock-up. Each one leads to the matching service page. */}
+          <ul className="mt-12 grid gap-5 lg:mt-14 lg:grid-cols-3">
+            {heroCards.map((card, i) => {
+              const Icon = HERO_CARD_ICONS[i];
+              return (
+                <li key={card.title} className="card-soft group relative flex items-start gap-5 p-6 transition duration-200 hover:border-secondary lg:flex-col xl:flex-row">
+                  <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
+                    <Icon size={30} strokeWidth={2} aria-hidden />
+                  </span>
+                  <div>
+                    <h2 className="text-lg leading-snug font-bold text-primary">
+                      <Link href={HERO_CARD_LINKS[i]} className="after:absolute after:inset-0 after:rounded-[20px] group-hover:text-secondary">
+                        {card.title}
+                      </Link>
+                    </h2>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{card.text}</p>
+                    <span className="link mt-3 inline-flex items-center gap-2" aria-hidden>
+                      {t('hero.cardMore')}
+                      <ArrowRight size={18} strokeWidth={2} />
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      {/* Our real work: two websites and two AI assistants (client message 2026-12-14). */}
+      <section id="work" aria-labelledby="work-title" className="border-t border-line bg-white">
+        <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
+          <SectionHeading id="work-title" title={work.title} lead={work.lead} />
+          <WorkGrid t={work} newTab={newTab} className="mt-12" />
         </div>
       </section>
 
@@ -212,9 +264,6 @@ export default async function HomePage({ params }: Props) {
           </ul>
         </div>
       </section>
-
-      {/* Two real examples, clearly labelled (client requests 2026-12-14). */}
-      <ExampleCase t={examples} className="bg-white" />
 
       <QuoteBlock text={t('quote')} />
 

@@ -21,6 +21,13 @@ export const BOOKING_URL: string | null = 'https://cal.com/salar-amini/30min';
 export const BOOKING_PRIVACY_URL = 'https://cal.com/privacy';
 
 /**
+ * Links for our real work, in the order of home.work.items (client message 2026-12-14): two websites, Sali and the
+ * CCA Institute assistant. The CCA assistant has no public link: it belongs to the customer, and every message
+ * costs the customer money.
+ */
+export const WORK_LINKS: (string | null)[] = ['https://salifoods.com/', 'https://hamedgroup.org/', TELEGRAM_URL, null];
+
+/**
  * The site address until the custom domain is ready (client decision 2026-12-14).
  * To move to the domain: set NEXT_PUBLIC_SITE_URL in Vercel and build again. Nothing else in the code changes.
  */
