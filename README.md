@@ -34,6 +34,9 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 
 - Retention: requests are deleted 12 months after they were sent (the proposal in brief section 12). Done by a nightly job in `supabase/migrations/20261115000000_retention.sql`.
 - Privacy policy contact: the contact form and LinkedIn, because no email address is decided yet.
+- Business email (client decision 2026-12-14): Salar's Gmail, shown on the contact page, in the footer, in JSON-LD and llms.txt (`CONTACT_EMAIL` in `lib/site.ts`). No phone, no prices yet; the first call is free and 30 minutes.
+- Booking calendar (client wants calendar + form, 2026-12-14): set `BOOKING_URL` in `lib/site.ts`; until then the contact page shows the form only. When it is set, the privacy text needs a paragraph about the booking service.
+- Lint: `npm run lint` (ESLint 9 + eslint-config-next, added 2026-12-14).
 - Organisation number / F-skatt: not shown until the company is registered (brief section 14, question 4).
 - Server functions run in Dublin (`vercel.json`, region `dub1`), next to the Supabase database (Ireland, `eu-west-1`). Changed from Stockholm on 2026-11-22.
 
