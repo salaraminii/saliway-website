@@ -87,6 +87,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
           }}
         />
 
+        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse draws a plain img, next/image does not work here */}
         <img src={logoSrc} width={330} height={110} alt="" style={{ marginLeft: -24 }} />
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>

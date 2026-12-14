@@ -75,10 +75,16 @@ export default function ChatWidget({ labels, locale, bookLabel }: { labels: Chat
   const router = useRouter();
   const pathname = usePathname();
 
+  // The saved conversation lives in sessionStorage, which exists only in the browser: read it once after hydration.
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from an external store (sessionStorage) on mount
   useEffect(() => setState(load()), []);
 
-  // Close the panel when the visitor moves to another page.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the panel when the visitor moves to another page (state adjusted during render, as React recommends).
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     if (!open) return;

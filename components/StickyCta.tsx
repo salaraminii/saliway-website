@@ -5,8 +5,8 @@ import { Link, usePathname } from '@/i18n/navigation';
 
 /**
  * Mobile only: a "Book a call" bar at the bottom of the screen.
- * Brand guide 4.3 allows one orange CTA per screen, so the bar hides while
- * any other orange button is visible, and on the contact page (the form is there).
+ * One primary button per screen (brand guide 4.3), so the bar hides while
+ * another primary button is visible, and on the contact page (the form is there).
  */
 export default function StickyCta({ label }: { label: string }) {
   const pathname = usePathname();
@@ -17,6 +17,7 @@ export default function StickyCta({ label }: { label: string }) {
     if (onContact) return;
     const buttons = [...document.querySelectorAll<HTMLElement>('main .btn-primary, main [data-cta]')];
     if (buttons.length === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- result of reading the page (DOM) after navigation
       setOtherVisible(false);
       return;
     }

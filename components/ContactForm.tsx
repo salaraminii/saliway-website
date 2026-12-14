@@ -74,6 +74,7 @@ export default function ContactForm({ labels, locale, linkedinUrl }: Props) {
       const summary = fromLink?.trim() || sessionStorage.getItem(SUMMARY_KEY);
       if (!summary) return;
       sessionStorage.removeItem(SUMMARY_KEY);
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- syncing from the URL and sessionStorage once after hydration
       setValues((v) => (v.message ? v : { ...v, message: summary.slice(0, LIMITS.message) }));
     } catch {}
   }, []);

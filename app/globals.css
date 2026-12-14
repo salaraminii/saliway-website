@@ -202,16 +202,18 @@ body {
       border-color 150ms;
   }
 
+  /* Primary action: ONE color for all primary buttons, the blue (client decision 2026-12-14, brand guide 4.3).
+     Orange stays an accent only (the dot, short lines, small highlights), never a button. White on blue: 5.17:1. */
   .btn-primary {
-    background: var(--color-accent);
-    color: var(--color-primary); /* never white */
+    background: var(--color-secondary);
+    color: var(--color-white);
     padding: 14px 24px;
   }
   .btn-primary:hover {
-    background: var(--color-accent-hover);
+    background: var(--color-secondary-hover);
   }
   .btn-primary:focus-visible {
-    outline: 3px solid var(--color-secondary);
+    outline: 3px solid var(--color-primary);
     outline-offset: 3px;
   }
   .btn-primary:disabled {

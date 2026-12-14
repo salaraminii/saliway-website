@@ -91,7 +91,12 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
       document.removeEventListener('mousedown', onClick);
     };
   }, [servicesOpen]);
-  useEffect(() => setServicesOpen(false), [pathname]);
+  // Close the services menu on a new page (state adjusted during render, as React recommends).
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setServicesOpen(false);
+  }
 
   const close = () => setOpen(false);
   // Desktop: a short blue bar under the current menu item, on the bottom edge of the header (client mock-up, 2026-12-12).

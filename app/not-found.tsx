@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import sv from '@/messages/sv.json';
 import './globals.css';
 
@@ -12,9 +13,9 @@ export default function GlobalNotFound() {
         <main className="mx-auto max-w-site px-5 py-24 lg:px-8">
           <h1 className="type-h2 text-primary">{sv.notFound.title}</h1>
           <p className="mt-4">{sv.notFound.text}</p>
-          <a href="/sv" className="link mt-6 inline-block">
+          <Link href="/sv" className="link mt-6 inline-block">
             {sv.notFound.home}
-          </a>
+          </Link>
         </main>
       </body>
     </html>

@@ -133,8 +133,8 @@ All text in the SVG files is converted to outlines. No font is needed.
 | Token | HEX | Role | Use |
 |---|---|---|---|
 | `primary` | `#0F1B33` | Navy | Logo, header text, footer, dark sections, CTA text |
-| `secondary` | `#2563EB` | Blue | Sub-headings, links, icons, charts |
-| `accent` | `#F59E0B` | Orange | CTA button background, the dot, small highlights |
+| `secondary` | `#2563EB` | Blue | Primary buttons **[changed 2026-12-14]**, sub-headings, links, icons, charts |
+| `accent` | `#F59E0B` | Orange | The dot, short lines, small highlights. **[changed 2026-12-14]** Not for buttons. |
 | `bg` | `#F8FAFC` | Off-white | Page background |
 | `ink` | `#1E293B` | Slate | Body text |
 | `white` | `#FFFFFF` | White | Cards, form fields |
@@ -155,7 +155,8 @@ Use these only for the stated purpose.
 
 ### 4.3 Proportion
 - About 70% light (`bg`, `white`), 20% navy, 8% blue, 2% orange.
-- Orange is for attention. Use **one** orange CTA per screen. More orange removes the effect.
+- **[changed]** All primary buttons are blue `secondary` with white text (client decision 2026-12-14: one color for all primary actions). Use **one** primary button per screen.
+- Orange is an accent only: the dot, short lines, small highlights. Never a button. More orange removes the effect.
 
 ### 4.4 Contrast (WCAG 2.1, calculated)
 
@@ -358,22 +359,23 @@ Use as section headings, banners and social posts.
 - Eyebrow (optional): "AI automation for small and medium businesses" / "AI-automatisering för små och medelstora företag".
 - H1: tagline "Your way into AI" / "Din väg in i AI". Color `primary`.
 - Lead text: the USP (section 1.6). Color `ink`.
-- One orange CTA. One secondary text link.
+- One primary (blue) CTA. One secondary text link. **[changed 2026-12-14]**
 - No image is necessary. If there is one, follow section 7.
 
 ### 9.3 Buttons
 
 ```css
+/* [changed 2026-12-14] Primary buttons are blue (client decision). White on blue: 5.17:1. */
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-primary);        /* never white */
+  background: var(--color-secondary);
+  color: var(--color-white);
   font-weight: 700;
   border-radius: 10px;
   padding: 14px 24px;
   min-height: 48px;
 }
-.btn-primary:hover { background: var(--color-accent-hover); }
-.btn-primary:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+.btn-primary:hover { background: var(--color-secondary-hover); }
+.btn-primary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 
 .btn-secondary {
   background: transparent;
@@ -513,7 +515,7 @@ const inter = Inter({
 
 - [ ] Only colors from section 4 are used.
 - [ ] No white text on orange. No orange text on light backgrounds.
-- [ ] One orange CTA per screen.
+- [ ] One primary (blue) button per screen. No orange buttons.
 - [ ] The logo is an SVG from the logo pack. It is not stretched and it has clear space.
 - [ ] All text uses Inter.
 - [ ] No robots, digital brains, matrix code or stock clichés.
