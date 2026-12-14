@@ -3,7 +3,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { LINKEDIN_URL } from '@/lib/site';
+import { BOOKING_PRIVACY_URL, LINKEDIN_URL } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -15,11 +15,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 /**
- * Turns <contact>…</contact> and <linkedin>…</linkedin> into links.
+ * Turns <contact>…</contact>, <linkedin>…</linkedin> and <calcom>…</calcom> into links.
  * Open facts ([[TBD: …]]) are highlighted, so they cannot be missed before launch.
  */
 function renderText(text: string, newTab: string) {
-  return text.split(/(<contact>.*?<\/contact>|<linkedin>.*?<\/linkedin>|\[\[TBD:[^\]]*\]\])/).map((part, i) => {
+  return text.split(/(<contact>.*?<\/contact>|<linkedin>.*?<\/linkedin>|<calcom>.*?<\/calcom>|\[\[TBD:[^\]]*\]\])/).map((part, i) => {
     const contact = part.match(/^<contact>(.*)<\/contact>$/);
     if (contact) {
       return (
@@ -29,10 +29,11 @@ function renderText(text: string, newTab: string) {
       );
     }
     const linkedin = part.match(/^<linkedin>(.*)<\/linkedin>$/);
-    if (linkedin) {
+    const calcom = part.match(/^<calcom>(.*)<\/calcom>$/);
+    if (linkedin || calcom) {
       return (
-        <a key={i} href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link">
-          {linkedin[1]}
+        <a key={i} href={linkedin ? LINKEDIN_URL : BOOKING_PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="link">
+          {(linkedin ?? calcom)![1]}
           <span className="sr-only"> {newTab}</span>
         </a>
       );

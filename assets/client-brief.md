@@ -93,6 +93,8 @@ Three services. Each service card has: who it is for, what the client gets, and 
 | 2 | AI automation | AI-automatisering | One automation built with no-code tools (n8n + AI). Tested with real data. All accounts belong to the client. |
 | 3 | Training and handover | Utbildning och överlämning | Staff learn to use and check the automation. A simple guide. Support after delivery. |
 
+**[changed 2026-12-14]** Client decision: a fourth service, **Website design / Webbdesign** (we design and build the client's website; it can have a contact form and an AI assistant). Its texts are drafts in `content/drafts.json`. Client facts from the same day: the audit result is a written report, explained in a meeting (in person or by video call); training is in person when possible, otherwise online.
+
 **How it works** (3 steps, from the Saliway method):
 1. **Talk** — a short call about the business and the problem.
 2. **Find** — find the one repetitive task where AI gives the most value.

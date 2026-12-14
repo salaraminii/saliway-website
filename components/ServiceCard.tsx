@@ -3,8 +3,8 @@ import { Link } from '@/i18n/navigation';
 import type { AppPathname } from '@/i18n/routing';
 import ServiceArt from './illustrations/ServiceArt';
 
-/** Pale panel behind each service picture: sky, mist, cream (client mock-up "Services", 2026-12-12). */
-export const SERVICE_TINTS = ['tint-sky', 'tint-mist', 'tint-cream'];
+/** Pale panel behind each service picture: sky, mist, cream (client mock-up "Services", 2026-12-12), then sky again. */
+export const SERVICE_TINTS = ['tint-sky', 'tint-mist', 'tint-cream', 'tint-sky'];
 
 /** Compact service card: picture, name (the link; the whole card is clickable), summary and "Read more". */
 export default function ServiceCard({

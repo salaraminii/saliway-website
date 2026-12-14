@@ -13,9 +13,12 @@ export const CONTACT_EMAIL: string | null = 'salaramini1993@gmail.com';
 // No phone number on the site (client decision 2026-12-14).
 export const CONTACT_PHONE: string | null = null;
 
-// Booking calendar link (for example Cal.com) for the free first call. The client wants calendar + form (2026-12-14).
-// null = no link yet: the contact page then shows the form only. It is a plain link, no third-party script.
-export const BOOKING_URL: string | null = null;
+// Booking calendar for the free 30-minute first call (Cal.com link from the client, 2026-12-14). The client wants
+// calendar + form. null = the contact page shows the form only. It is a plain link, no third-party script.
+export const BOOKING_URL: string | null = 'https://cal.com/salar-amini/30min';
+
+/** Cal.com's privacy policy, linked from our privacy text about the booking calendar. */
+export const BOOKING_PRIVACY_URL = 'https://cal.com/privacy';
 
 /**
  * The site address until the custom domain is ready (client decision 2026-12-14).

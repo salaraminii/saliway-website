@@ -43,7 +43,8 @@ export default async function ServicesPage({ params }: Props) {
         <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
           <SectionHeading level={1} title={t('title')} lead={t('lead')} />
 
-          <ul className="mt-14 grid gap-6 lg:grid-cols-3">
+          {/* Four services (website design added 2026-12-14): 2 + 2 from tablet width. */}
+          <ul className="mt-14 grid gap-6 md:grid-cols-2">
             {items.map((item, i) => (
               <li key={item.title} id={`service-${i + 1}`} className="card-soft flex scroll-mt-28 flex-col p-3">
                 <div className={`rounded-[14px] px-4 py-4 ${SERVICE_TINTS[i]}`}>

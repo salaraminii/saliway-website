@@ -23,17 +23,18 @@
   },
   "meta": {
     "homeDescription": "AI-automatisering för små och medelstora företag i Sverige. Vi visar hur AI kan spara tid i ditt företag, med enkla ord och ett litet steg i taget.",
-    "servicesDescription": "Tre tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering samt utbildning och överlämning. Börja med en återkommande uppgift.",
+    "servicesDescription": "Fyra tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering, utbildning och överlämning samt webbdesign. Börja med en uppgift.",
     "howDescription": "Så arbetar vi: ett kort samtal, sedan hittar vi rätt uppgift, sedan bygger, testar och lämnar vi över. Du börjar med en uppgift och äger all data.",
     "serviceDescriptions": [
       "AI-kartläggning: en kort genomgång av ditt företag. Vi visar vilka uppgifter AI kan ta över, och vilka inte. Du får ett tydligt första steg.",
       "AI-automatisering: vi automatiserar en återkommande uppgift med verktyg utan kod (n8n + AI) och testar den med riktiga data. Alla konton tillhör dig.",
-      "Utbildning och överlämning: din personal lär sig använda och kontrollera automatiseringen. Du får en enkel guide, support efter leveransen och äger allt."
+      "Utbildning och överlämning: din personal lär sig använda och kontrollera automatiseringen. Du får en enkel guide, support efter leveransen och äger allt.",
+      "Webbdesign: vi designar och bygger en tydlig webbplats som fungerar bra i mobilen. Den kan ha kontaktformulär och AI-assistent. Du äger alla konton."
     ],
     "aboutDescription": "Vi är Saliway och finns i Örebro. Vi hittar uppgifterna i ditt företag som AI kan ta över. Sedan sätter vi upp dem enkelt och rätt.",
     "contactDescription": "Boka ett gratis samtal på 30 minuter om var AI kan spara tid i ditt företag. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
-    "privacyDescription": "Så hanterar Saliway dina personuppgifter från formuläret och chatten. Vad vi sparar, varför, hur länge, vem mer som behandlar dem och dina rättigheter.",
-    "servicesTitle": "Tjänster: AI-kartläggning, AI-automatisering och utbildning",
+    "privacyDescription": "Så hanterar Saliway dina personuppgifter från formulär, chatt och kalender. Vad vi sparar, varför, hur länge, vem som behandlar dem och dina rättigheter.",
+    "servicesTitle": "Tjänster: AI-kartläggning, automatisering, utbildning och webbdesign",
     "aboutTitle": "Om Saliway: AI-automatisering för små företag",
     "contactTitle": "Boka ett gratis samtal om AI i ditt företag"
   },
@@ -100,21 +101,36 @@
         }
       ]
     },
-    "example": {
+    "examples": {
       "label": "Exempel",
-      "title": "Sali, vår egen AI-assistent",
-      "lead": "Det här är ett riktigt exempel. Vi byggde Sali för Saliway, och du kan testa Sali på den här webbplatsen.",
+      "title": "Två AI-assistenter som vi har byggt",
+      "lead": "Båda är riktiga och används i dag.",
       "taskLabel": "Uppgiften",
-      "task": "Besökare har frågor om våra tjänster och vill veta var de ska börja.",
       "toolsLabel": "Verktyg",
-      "tools": "Claude (AI), Telegram, Supabase och Vercel.",
       "beforeLabel": "Före",
-      "before": "Besökaren skickade formuläret och väntade på vårt svar.",
       "afterLabel": "Efter",
-      "after": "Sali svarar direkt, på svenska eller engelska, på webbplatsen och i Telegram.",
       "approveLabel": "En människa godkänner",
-      "approve": "Sali bokar eller skickar aldrig något själv. Besökaren läser sammanfattningen och skickar formuläret. Sedan svarar vi.",
-      "tryText": "Testa Sali: använd chattknappen längst ned på sidan, eller öppna Sali i <link>Telegram</link>."
+      "items": [
+        {
+          "title": "Sali, vår egen AI-assistent",
+          "lead": "Det här är ett riktigt exempel. Vi byggde Sali för Saliway, och du kan testa Sali på den här webbplatsen.",
+          "task": "Besökare har frågor om våra tjänster och vill veta var de ska börja.",
+          "tools": "Claude (AI), Telegram, Supabase och Vercel.",
+          "before": "Besökaren skickade formuläret och väntade på vårt svar.",
+          "after": "Sali svarar direkt, på svenska eller engelska, på webbplatsen och i Telegram.",
+          "approve": "Sali bokar eller skickar aldrig något själv. Besökaren läser sammanfattningen och skickar formuläret. Sedan svarar vi.",
+          "tryText": "Testa Sali: använd chattknappen längst ned på sidan, eller öppna Sali i <link>Telegram</link>."
+        },
+        {
+          "title": "AI-assistenten för CCA Institute",
+          "lead": "Det här är ett riktigt kundexempel. CCA Institute är en akademi. Lärare, elever och chefen för akademin använder assistenten i Telegram.",
+          "task": "Elever och lärare har frågor om kurser, tider och priser.",
+          "tools": "Claude (AI), n8n, Telegram och Google Sheets.",
+          "before": "Frågorna kom till akademin en i taget, och en person svarade på varje fråga för hand.",
+          "after": "Assistenten svarar direkt i Telegram, utifrån akademins egna kurser, schema och priser.",
+          "approve": "När assistenten inte vet svaret gissar den inte. Då svarar en person på akademin i stället."
+        }
+      ]
     }
   },
   "steps": {
@@ -155,7 +171,7 @@
         "steps": [
           "Vi pratar om ditt företag och dina dagliga uppgifter.",
           "Vi går igenom uppgifterna och ser var AI kan spara tid åt dig, och var den inte kan det.",
-          "Du får en kort lista över uppgifter och ett tydligt första steg."
+          "Du får en skriftlig rapport med uppgifterna och ett tydligt första steg. Vi går igenom den med dig på ett möte."
         ],
         "faq": [
           {
@@ -169,6 +185,10 @@
           {
             "q": "Vad får jag i slutet?",
             "a": "En lista över uppgifter där AI kan spara tid åt dig, och uppgifter där den inte kan det. Och ett tydligt första steg."
+          },
+          {
+            "q": "Hur får jag resultatet?",
+            "a": "Som en skriftlig rapport. Vi förklarar den på ett möte, hos dig eller via videosamtal."
           }
         ]
       },
@@ -203,7 +223,7 @@
         "forWhom": "Din personal ska använda automatiseringen och behöver kunna kontrollera den.",
         "gets": "Din personal lär sig använda och kontrollera automatiseringen. En enkel guide. Support efter leveransen.",
         "steps": [
-          "Vi visar din personal hur automatiseringen fungerar.",
+          "Vi visar din personal hur automatiseringen fungerar. Vi ses hos dig när det går, annars online.",
           "Din personal övar på att använda och kontrollera automatiseringen.",
           "Du får en enkel guide och support efter leveransen."
         ],
@@ -219,6 +239,39 @@
           {
             "q": "Blir vi beroende av Saliway efter överlämningen?",
             "a": "Du äger alla konton och all data. Med guiden kan din personal använda och kontrollera automatiseringen själv."
+          },
+          {
+            "q": "Sker utbildningen på plats eller online?",
+            "a": "På plats hos dig när det går. Annars online, via videosamtal."
+          }
+        ]
+      },
+      {
+        "title": "Webbdesign",
+        "summary": "Vi designar och bygger en tydlig webbplats för ditt företag. Den kan också ha en AI-assistent.",
+        "forWhom": "Du behöver en ny webbplats, eller så är din webbplats gammal och svår att använda i mobilen.",
+        "gets": "En tydlig webbplats som fungerar bra i mobilen. Ett kontaktformulär, och en AI-assistent om du vill. Alla konton tillhör dig.",
+        "steps": [
+          "Vi pratar om ditt företag och vad webbplatsen ska göra.",
+          "Vi designar och bygger webbplatsen. Du granskar den innan den publiceras.",
+          "Vi publicerar webbplatsen och lämnar över alla konton till dig."
+        ],
+        "faq": [
+          {
+            "q": "Kan min webbplats ha en AI-assistent?",
+            "a": "Ja. Till exempel en assistent som Sali, som svarar på besökarnas frågor. Du bestämmer vad den får svara på."
+          },
+          {
+            "q": "Kan jag se webbplatsen innan den publiceras?",
+            "a": "Ja. Du granskar och godkänner webbplatsen innan den publiceras."
+          },
+          {
+            "q": "Vem äger webbplatsen?",
+            "a": "Du gör det. Webbplatsen och alla konton tillhör dig."
+          },
+          {
+            "q": "Har ni byggt den här webbplatsen?",
+            "a": "Ja. Vi har designat och byggt den här webbplatsen själva, tillsammans med Sali."
           }
         ]
       }
@@ -431,6 +484,16 @@
           "Du kan också chatta med Sali i Telegram. Då går dina meddelanden via Telegram, som har egna villkor och en egen integritetspolicy.",
           "I Telegram sparar vi konversationen och ditt Telegram-ID i vår databas i EU, så att Sali kan minnas den. Allt raderas ett dygn efter ditt senaste meddelande.",
           "I Telegram räknar vi meddelanden per Telegram-ID på samma sätt som per IP-adress."
+        ]
+      },
+      {
+        "title": "Bokning i vår kalender",
+        "body": [
+          "Du kan boka det första samtalet i vår kalender. Kalendern öppnas på webbplatsen för Cal.com, Inc., ett företag i USA.",
+          "När du bokar sparar Cal.com ditt namn, din e-post, tiden du väljer och det du skriver i bokningen. Vi får samma uppgifter via e-post.",
+          "Vi använder uppgifterna bara för att hålla samtalet och svara dig. Den rättsliga grunden är åtgärder som du begär innan ett eventuellt avtal.",
+          "Cal.com behandlar uppgifterna åt oss i USA. Överföringen skyddas av ramverket för dataskydd mellan EU och USA och av EU:s standardavtalsklausuler.",
+          "Vi raderar bokningen 12 månader efter samtalet, som med förfrågningar via formuläret. Läs mer i <calcom>Cal.coms integritetspolicy</calcom>."
         ]
       }
     ]

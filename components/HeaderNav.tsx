@@ -38,7 +38,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   // Services menu (client request 2026-12-12): the word "Services" goes to the Services page;
-  // the three services open on mouse-over, or with the small arrow next to it (keyboard and touch).
+  // the services open on mouse-over, or with the small arrow next to it (keyboard and touch).
   const hoverOpened = useRef(false);
   const closeTimer = useRef<number | undefined>(undefined);
   const openOnHover = () => {

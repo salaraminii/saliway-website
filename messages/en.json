@@ -23,17 +23,18 @@
   },
   "meta": {
     "homeDescription": "AI automation for small and medium businesses in Sweden. We show you how AI can save time in your business, in plain words and one small step at a time.",
-    "servicesDescription": "Three services for small and medium businesses: AI opportunity audit, AI automation, and training and handover. Start with one repetitive task.",
+    "servicesDescription": "Four services for small and medium businesses: AI opportunity audit, AI automation, training and handover, and website design. Start with one task.",
     "howDescription": "How we work: a short call, then we find the right task, then we build, test and hand over. You start with one task and own all data.",
     "serviceDescriptions": [
       "AI opportunity audit: a short review of your business. We show which tasks AI can take over, and which it cannot. You get a clear first step.",
       "AI automation: we automate one repetitive task with no-code tools (n8n + AI) and test it with real data. All accounts belong to you.",
-      "Training and handover: your staff learn to use and check the automation. You get a simple guide and support after delivery, and you own everything."
+      "Training and handover: your staff learn to use and check the automation. You get a simple guide and support after delivery, and you own everything.",
+      "Website design: we design and build a clear website that works well on mobile phones. It can have a contact form and an AI assistant. You own all accounts."
     ],
     "aboutDescription": "We are Saliway, based in Örebro. We find the tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
     "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
-    "privacyDescription": "How Saliway handles your personal data from the form and the chat. We explain what we store, why, for how long, who else processes it, and your rights.",
-    "servicesTitle": "Services: AI opportunity audit, AI automation and training",
+    "privacyDescription": "How Saliway handles your personal data from the form, the chat and the calendar. We explain what we store, why, how long, who processes it and your rights.",
+    "servicesTitle": "Services: AI audit, AI automation, training and website design",
     "aboutTitle": "About Saliway: AI automation for small businesses",
     "contactTitle": "Book a free call about AI in your business"
   },
@@ -100,21 +101,36 @@
         }
       ]
     },
-    "example": {
-      "label": "Example",
-      "title": "Sali, our own AI assistant",
-      "lead": "This is a real example. We built Sali for Saliway, and you can try it on this website.",
+    "examples": {
+      "label": "Examples",
+      "title": "Two AI assistants we have built",
+      "lead": "Both are real and in use today.",
       "taskLabel": "The task",
-      "task": "Visitors have questions about our services and want to know where to start.",
       "toolsLabel": "Tools",
-      "tools": "Claude (AI), Telegram, Supabase and Vercel.",
       "beforeLabel": "Before",
-      "before": "The visitor sent the form and waited for our reply.",
       "afterLabel": "After",
-      "after": "Sali answers at once, in Swedish or English, on the website and in Telegram.",
       "approveLabel": "A person approves",
-      "approve": "Sali never books or sends anything by itself. The visitor checks the summary and sends the form. Then we reply.",
-      "tryText": "Try Sali: use the chat button at the bottom of the page, or open Sali in <link>Telegram</link>."
+      "items": [
+        {
+          "title": "Sali, our own AI assistant",
+          "lead": "This is a real example. We built Sali for Saliway, and you can try it on this website.",
+          "task": "Visitors have questions about our services and want to know where to start.",
+          "tools": "Claude (AI), Telegram, Supabase and Vercel.",
+          "before": "The visitor sent the form and waited for our reply.",
+          "after": "Sali answers at once, in Swedish or English, on the website and in Telegram.",
+          "approve": "Sali never books or sends anything by itself. The visitor checks the summary and sends the form. Then we reply.",
+          "tryText": "Try Sali: use the chat button at the bottom of the page, or open Sali in <link>Telegram</link>."
+        },
+        {
+          "title": "The AI assistant for CCA Institute",
+          "lead": "This is a real customer example. CCA Institute is an academy. Its teachers, students and manager use the assistant in Telegram.",
+          "task": "Students and teachers have questions about classes, times and prices.",
+          "tools": "Claude (AI), n8n, Telegram and Google Sheets.",
+          "before": "The questions came to the academy one by one, and a person answered each one by hand.",
+          "after": "The assistant answers at once in Telegram, from the academy’s own classes, schedule and prices.",
+          "approve": "When the assistant does not know the answer, it does not guess. A person at the academy answers instead."
+        }
+      ]
     }
   },
   "steps": {
@@ -155,7 +171,7 @@
         "steps": [
           "We talk about your business and your daily tasks.",
           "We go through the tasks and see where AI can save you time, and where it cannot.",
-          "You get a short list of tasks and a clear first step."
+          "You get a written report with the tasks and a clear first step. We go through it with you in a meeting."
         ],
         "faq": [
           {
@@ -169,6 +185,10 @@
           {
             "q": "What do I get at the end?",
             "a": "A list of tasks where AI can save you time, and tasks where it cannot. And a clear first step."
+          },
+          {
+            "q": "How do I get the result?",
+            "a": "As a written report. We explain it in a meeting, at your office or by video call."
           }
         ]
       },
@@ -203,7 +223,7 @@
         "forWhom": "Your staff will use the automation and need to know how to check it.",
         "gets": "Your staff learn to use and check the automation. A simple guide. Support after delivery.",
         "steps": [
-          "We show your staff how the automation works.",
+          "We show your staff how the automation works. We meet at your office when possible, otherwise online.",
           "Your staff practise using and checking the automation.",
           "You get a simple guide and support after delivery."
         ],
@@ -219,6 +239,39 @@
           {
             "q": "Do we depend on Saliway after the handover?",
             "a": "You own all accounts and data. With the guide, your staff can use and check the automation themselves."
+          },
+          {
+            "q": "Is the training in person or online?",
+            "a": "In person at your office when possible. Otherwise online, by video call."
+          }
+        ]
+      },
+      {
+        "title": "Website design",
+        "summary": "We design and build a clear website for your business. It can also have an AI assistant.",
+        "forWhom": "You need a new website, or your website is old and hard to use on a mobile phone.",
+        "gets": "A clear website that works well on mobile phones. A contact form, and an AI assistant if you want one. All accounts belong to you.",
+        "steps": [
+          "We talk about your business and what the website must do.",
+          "We design and build the website. You check it before it goes live.",
+          "We publish the website and hand over all accounts to you."
+        ],
+        "faq": [
+          {
+            "q": "Can my website have an AI assistant?",
+            "a": "Yes. For example an assistant like Sali, which answers your visitors’ questions. You decide what it may answer."
+          },
+          {
+            "q": "Can I see the website before it goes live?",
+            "a": "Yes. You check and approve the website before it goes live."
+          },
+          {
+            "q": "Who owns the website?",
+            "a": "You do. The website and all accounts belong to you."
+          },
+          {
+            "q": "Did you build this website?",
+            "a": "Yes. We designed and built this website ourselves, together with Sali."
           }
         ]
       }
@@ -431,6 +484,16 @@
           "You can also chat with Sali in Telegram. Your messages then go through Telegram, which has its own terms and privacy policy.",
           "In Telegram, we keep the conversation and your Telegram ID in our EU database, so Sali can remember it. Everything is deleted one day after your last message.",
           "In Telegram, we count messages per Telegram ID in the same way as per IP address."
+        ]
+      },
+      {
+        "title": "Booking a call in our calendar",
+        "body": [
+          "You can book the first call in our calendar. The calendar opens on the website of Cal.com, Inc., a company in the USA.",
+          "When you book, Cal.com stores your name, email, the time you choose and what you write in the booking. We get the same data by email.",
+          "We use the data only to hold the call and to reply to you. The legal basis is steps that you ask for before a possible agreement.",
+          "Cal.com processes the data for us in the USA. The transfer is protected by the EU-U.S. Data Privacy Framework and the EU Standard Contractual Clauses.",
+          "We delete the booking 12 months after the call, the same as form requests. Read more in <calcom>Cal.com’s privacy policy</calcom>."
         ]
       }
     ]

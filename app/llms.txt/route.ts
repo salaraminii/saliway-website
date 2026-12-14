@@ -2,7 +2,7 @@ import en from '@/messages/en.json';
 import sv from '@/messages/sv.json';
 import { PAGES, SERVICE_PAGES, type AppLocale, type AppPathname } from '@/i18n/routing';
 import { absoluteUrl } from '@/lib/metadata';
-import { CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
+import { BOOKING_URL, CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 
 // /llms.txt (llmstxt.org): a short plain-text summary of Saliway for AI answer engines (client request 2026-12-14).
 // Built only from the site texts in messages/*.json, so it always says the same as the pages.
@@ -38,6 +38,7 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
   const contact = [
     CONTACT_EMAIL ? `- ${m.contact.form.email}: ${CONTACT_EMAIL}` : null,
     CONTACT_PHONE ? `- ${CONTACT_PHONE}` : null,
+    BOOKING_URL ? `- ${m.contact.booking.title}: ${BOOKING_URL}` : null,
     `- ${m.nav.contact}: ${absoluteUrl(locale, '/contact')}`,
     `- ${m.common.linkedin}: ${LINKEDIN_URL}`,
     `- Telegram: ${TELEGRAM_URL}`,

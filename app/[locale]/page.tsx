@@ -90,7 +90,7 @@ export default async function HomePage({ params }: Props) {
   const serviceItems = services.raw('items') as { title: string; summary: string }[];
   const principles = t.raw('about.principles') as string[];
   const taskItems = t.raw('tasks.items') as { title: string; text: string; benefit: string }[];
-  const example: ExampleTexts = (await getMessages()).home.example;
+  const examples: ExampleTexts = (await getMessages()).home.examples;
   const contact = await getTranslations('contact');
   const faq = contact.raw('faq.items') as FaqItem[];
 
@@ -159,7 +159,8 @@ export default async function HomePage({ params }: Props) {
       <section aria-labelledby="services-title" className="bg-white">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <SectionHeading id="services-title" title={t('services.title')} />
-          <ul className="mt-12 grid gap-6 md:grid-cols-3">
+          {/* Four services (website design added 2026-12-14): 2 + 2 on tablets, one row on desktop. */}
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {serviceItems.map((item, i) => (
               <ServiceCard
                 key={item.title}
@@ -212,8 +213,8 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* A real example, clearly labelled (client request 2026-12-14). */}
-      <ExampleCase t={example} className="bg-white" />
+      {/* Two real examples, clearly labelled (client requests 2026-12-14). */}
+      <ExampleCase t={examples} className="bg-white" />
 
       <QuoteBlock text={t('quote')} />
 

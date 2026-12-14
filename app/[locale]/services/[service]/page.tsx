@@ -11,13 +11,13 @@ import FaqList, { type FaqItem } from '@/components/FaqList';
 import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
 
 // One page per service (client decision 2026-12-12), extended on 2026-12-14 (client request): who it is for,
-// what you get, price and the free first call, the steps, one real example (AI automation only), three questions,
-// the other services and the call to action.
+// what you get, price and the free first call, the steps, the real examples (AI automation only), the questions,
+// the other services and the call to action. Website design is the fourth service (2026-12-14).
 
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string; steps: string[]; faq: FaqItem[] };
 
-/** The real example (Sali) belongs to AI automation; the other services have no example yet. */
+/** The real examples (Sali, CCA Institute) belong to AI automation; the other services have no example yet. */
 const EXAMPLE_SERVICE = '/services/automation';
 
 /** "What you get" is written as short sentences; each one becomes a line with a check. The words stay the same. */
@@ -25,7 +25,7 @@ function sentences(text: string) {
   return text.split(/(?<=\.)\s+/).filter(Boolean);
 }
 
-// Only the three services exist; any other address is a 404.
+// Only the listed services exist; any other address is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -57,7 +57,7 @@ export default async function ServicePageView({ params }: Props) {
   const nav = await getTranslations('nav');
   const common = await getTranslations('common');
   const contact = await getTranslations('contact');
-  const example: ExampleTexts = (await getMessages()).home.example;
+  const examples: ExampleTexts = (await getMessages()).home.examples;
   const items = t.raw('items') as Service[];
   const item = items[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
@@ -152,9 +152,9 @@ export default async function ServicePageView({ params }: Props) {
         </div>
       </section>
 
-      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={example} className="bg-white" />}
+      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={examples} className="bg-white" />}
 
-      {/* Three questions about this service, also as FAQPage structured data */}
+      {/* Questions about this service, also as FAQPage structured data */}
       <section aria-labelledby="service-faq-title" className="border-t border-line bg-bg">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <div className="max-w-3xl">
@@ -171,7 +171,7 @@ export default async function ServicePageView({ params }: Props) {
           <h2 id="other-title" className="type-h2 text-primary">
             {t('otherTitle')}
           </h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2">
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map(({ href, j }) => (
               <ServiceCard key={href} index={j} href={href} title={items[j].title} summary={items[j].summary} readMore={t('readMore')} />
             ))}

@@ -1,7 +1,8 @@
-// Pictures for the three service cards (client mock-up "Services", 2026-12-12), redrawn flat in brand colors:
+// Pictures for the service cards (client mock-up "Services", 2026-12-12), redrawn flat in brand colors:
 // 0 AI opportunity audit: a magnifier over a task list, where some tasks suit AI and one does not.
 // 1 AI automation: an email goes into a gear and comes out as a checklist, saved time and a calendar.
 // 2 Training and handover: two people at a board with a simple flow, an idea and a talk.
+// 3 Website design (added 2026-12-14): a browser window and a phone with the same page, and an AI chat bubble.
 import { ArrowHead, C, Calendar, CheckBadge, FONT, Gear, OUTLINE, Sparkle } from './shared';
 
 function Audit() {
@@ -137,7 +138,51 @@ function Training() {
   );
 }
 
-const ART = [Audit, Automation, Training];
+function Website() {
+  return (
+    <>
+      <circle cx="150" cy="90" r="72" fill={C.white} opacity="0.7" />
+
+      {/* Browser window with a simple page: title, text, button, picture and three cards */}
+      <rect x="40" y="26" width="180" height="128" rx="10" fill={C.white} {...OUTLINE} />
+      <path d="M40 46 H220" stroke={C.ink} strokeWidth="2" />
+      <circle cx="54" cy="36" r="3.5" fill={C.orange} />
+      <circle cx="66" cy="36" r="3.5" fill={C.lineDark} />
+      <circle cx="78" cy="36" r="3.5" fill={C.lineDark} />
+      <rect x="92" y="31" width="112" height="10" rx="5" fill={C.line} />
+      <rect x="54" y="58" width="84" height="9" rx="4.5" fill={C.navy} />
+      <rect x="54" y="73" width="66" height="6" rx="3" fill={C.lineDark} />
+      <rect x="54" y="84" width="74" height="6" rx="3" fill={C.lineDark} />
+      <rect x="54" y="98" width="44" height="14" rx="7" fill={C.blue} />
+      <rect x="150" y="56" width="56" height="56" rx="8" fill={C.blueLight} />
+      <Sparkle x={178} y={84} size={12} color={C.blue} />
+      <rect x="54" y="122" width="44" height="20" rx="5" fill={C.white} stroke={C.lineDark} strokeWidth="2" />
+      <rect x="108" y="122" width="44" height="20" rx="5" fill={C.white} stroke={C.lineDark} strokeWidth="2" />
+      <rect x="162" y="122" width="44" height="20" rx="5" fill={C.white} stroke={C.lineDark} strokeWidth="2" />
+
+      {/* The same page on a phone */}
+      <rect x="232" y="54" width="50" height="98" rx="10" fill={C.white} {...OUTLINE} />
+      <rect x="249" y="60" width="16" height="4" rx="2" fill={C.ink} />
+      <rect x="240" y="72" width="34" height="7" rx="3.5" fill={C.navy} />
+      <rect x="240" y="84" width="26" height="5" rx="2.5" fill={C.lineDark} />
+      <rect x="240" y="95" width="34" height="20" rx="4" fill={C.blueLight} />
+      <rect x="240" y="121" width="24" height="9" rx="4.5" fill={C.blue} />
+
+      {/* AI assistant on the website */}
+      <path d="M272 150 L266 160 L280 152 Z" fill={C.navy} />
+      <circle cx="284" cy="138" r="17" fill={C.navy} />
+      <text x="284" y="143" textAnchor="middle" fontSize="13" fontWeight="800" fill={C.white} fontFamily={FONT}>
+        AI
+      </text>
+
+      <Sparkle x={24} y={56} size={8} color={C.blue} />
+      <Sparkle x={300} y={40} size={6} color={C.blue} />
+      <Sparkle x={26} y={146} size={5} color={C.blue} />
+    </>
+  );
+}
+
+const ART = [Audit, Automation, Training, Website];
 
 export default function ServiceArt({ index, className = '' }: { index: number; className?: string }) {
   const Art = ART[index] ?? Audit;
