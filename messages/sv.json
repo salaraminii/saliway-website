@@ -477,7 +477,8 @@
         "title": "Vilka uppgifter sparar vi?",
         "body": [
           "När du skickar formuläret sparar vi det du skriver: namn, e-post, företag, antal anställda och ditt meddelande.",
-          "Vi sparar också sidans språk och tidpunkten när du skickade formuläret."
+          "Vi sparar också sidans språk och tidpunkten när du skickade formuläret.",
+          "För att stoppa missbruk räknar vi hur många gånger formuläret skickas från varje IP-adress. Adressen sparas bara som en hashad kod och raderas efter en dag. Den rättsliga grunden är vårt berättigade intresse av att stoppa missbruk."
         ]
       },
       {

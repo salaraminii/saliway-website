@@ -68,6 +68,19 @@ function Logo({ className = '' }: { className?: string }) {
   );
 }
 
+/**
+ * The blue middle line. It is perfectly straight, and SVG does not paint a gradient that is measured on a line
+ * with no height or width, so this one is set in the drawing's own units, from (x1, y1) to (x2, y2).
+ */
+function MidGradient({ id, x1 = 0, x2 = 0, y1 = 0, y2 = 0 }: { id: string; x1?: number; x2?: number; y1?: number; y2?: number }) {
+  return (
+    <linearGradient id={id} gradientUnits="userSpaceOnUse" x1={x1} x2={x2} y1={y1} y2={y2}>
+      <stop offset="0" stopColor={C.blueLight} />
+      <stop offset="1" stopColor={C.blue} />
+    </linearGradient>
+  );
+}
+
 /** Shared SVG definitions: line colors and the soft blue light behind the logo box. */
 function Defs({ id }: { id: string }) {
   return (
@@ -80,10 +93,6 @@ function Defs({ id }: { id: string }) {
         <stop offset="0" stopColor={C.violet} />
         <stop offset="1" stopColor={C.violetLight} />
       </linearGradient>
-      <linearGradient id={`${id}-mid`} x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stopColor={C.blueLight} />
-        <stop offset="1" stopColor={C.blue} />
-      </linearGradient>
       <radialGradient id={`${id}-glow`}>
         <stop offset="0" stopColor={C.blue} stopOpacity="0.38" />
         <stop offset="0.55" stopColor={C.blueLight} stopOpacity="0.2" />
@@ -93,37 +102,44 @@ function Defs({ id }: { id: string }) {
   );
 }
 
-// Desktop layout on a 580 x 300 grid; boxes are placed in percent of it, lines are drawn in the same grid.
-const W = 580;
-const H = 300;
-const IN = { x: 0, w: 140, h: 58, cy: [46, 136, 226] };
-const OUT = { x: 424, w: 156, h: 58, cy: [40, 136, 232] };
-const HUB = { x: 218, y: 80, w: 122, h: 114 };
+// Desktop layout on a 640 x 331 grid; boxes are placed in percent of it, lines are drawn in the same grid.
+// 2026-12-15 (audit V-01): the label boxes were too narrow ("Kundfråga" touched the edge, "Documents" stuck out),
+// so they are wider now. Same height, same logo box and same text size as before; only the lines are shorter.
+const W = 640;
+const H = 331;
+const IN = { x: 0, w: 186, h: 64, cy: [51, 150, 249] };
+const OUT = { x: 454, w: 186, h: 64, cy: [44, 150, 256] };
+const HUB = { x: 253, y: 87, w: 134, h: 126 };
+const HUB_CX = HUB.x + HUB.w / 2;
 const HUB_CY = HUB.y + HUB.h / 2;
 const pct = (v: number, of: number) => `${(v / of) * 100}%`;
 
 function DesktopFlow({ labels }: { labels: HeroFlowLabels }) {
   return (
-    <div className="@container relative hidden aspect-[580/300] w-full lg:block">
+    <div className="@container relative hidden aspect-[640/331] w-full lg:block">
       <svg viewBox={`0 0 ${W} ${H}`} className="absolute inset-0 h-full w-full overflow-visible" focusable="false">
         <Defs id="hero-d" />
-        <circle cx={HUB.x + HUB.w / 2} cy={HUB_CY} r="150" fill={C.white} opacity="0.5" />
-        <circle cx={HUB.x + HUB.w / 2} cy={HUB_CY} r="150" fill="none" stroke={C.lineDark} strokeDasharray="3 6" />
-        <circle cx={HUB.x + HUB.w / 2} cy={HUB_CY} r="104" fill="none" stroke={C.lineDark} strokeDasharray="3 6" opacity="0.8" />
-        <circle cx={HUB.x + HUB.w / 2} cy={HUB_CY} r="110" fill="url(#hero-d-glow)" />
+        <defs>
+          <MidGradient id="hero-d-mid-in" x1={IN.x + IN.w} x2={HUB.x} />
+          <MidGradient id="hero-d-mid-out" x1={HUB.x + HUB.w} x2={OUT.x} />
+        </defs>
+        <circle cx={HUB_CX} cy={HUB_CY} r="166" fill={C.white} opacity="0.5" />
+        <circle cx={HUB_CX} cy={HUB_CY} r="166" fill="none" stroke={C.lineDark} strokeDasharray="3 6" />
+        <circle cx={HUB_CX} cy={HUB_CY} r="115" fill="none" stroke={C.lineDark} strokeDasharray="3 6" opacity="0.8" />
+        <circle cx={HUB_CX} cy={HUB_CY} r="121" fill="url(#hero-d-glow)" />
         <g fill="none" strokeWidth="3" strokeLinecap="round" opacity="0.85">
           {IN.cy.map((cy, i) => (
             <path
               key={`in-${cy}`}
-              d={`M${IN.x + IN.w} ${cy} C ${IN.x + IN.w + 46} ${cy}, ${HUB.x - 40} ${HUB_CY}, ${HUB.x} ${HUB_CY}`}
-              stroke={i === 1 ? 'url(#hero-d-mid)' : 'url(#hero-d-in)'}
+              d={`M${IN.x + IN.w} ${cy} C ${IN.x + IN.w + 40} ${cy}, ${HUB.x - 34} ${HUB_CY}, ${HUB.x} ${HUB_CY}`}
+              stroke={i === 1 ? 'url(#hero-d-mid-in)' : 'url(#hero-d-in)'}
             />
           ))}
           {OUT.cy.map((cy, i) => (
             <path
               key={`out-${cy}`}
-              d={`M${HUB.x + HUB.w} ${HUB_CY} C ${HUB.x + HUB.w + 46} ${HUB_CY}, ${OUT.x - 40} ${cy}, ${OUT.x} ${cy}`}
-              stroke={i === 1 ? 'url(#hero-d-mid)' : 'url(#hero-d-out)'}
+              d={`M${HUB.x + HUB.w} ${HUB_CY} C ${HUB.x + HUB.w + 37} ${HUB_CY}, ${OUT.x - 32} ${cy}, ${OUT.x} ${cy}`}
+              stroke={i === 1 ? 'url(#hero-d-mid-out)' : 'url(#hero-d-out)'}
             />
           ))}
         </g>
@@ -172,6 +188,7 @@ function StackedFlow({ labels }: { labels: HeroFlowLabels }) {
             key={x}
             d={down ? `M${x} 0 C ${x} 22, 150 22, 150 44` : `M150 0 C 150 22, ${x} 22, ${x} 44`}
             stroke={x === 150 ? 'url(#hero-m-mid)' : down ? 'url(#hero-m-in)' : 'url(#hero-m-out)'}
+            // The middle line is straight down: it was never painted before 2026-12-15 (see MidGradient).
             vectorEffect="non-scaling-stroke"
           />
         ))}
@@ -182,6 +199,9 @@ function StackedFlow({ labels }: { labels: HeroFlowLabels }) {
     <div className="relative mx-auto w-full max-w-md lg:hidden">
       <svg className="absolute h-0 w-0" focusable="false">
         <Defs id="hero-m" />
+        <defs>
+          <MidGradient id="hero-m-mid" y2={44} />
+        </defs>
       </svg>
       <ul className="grid grid-cols-3 gap-3">
         {labels.inputs.map((label, i) => (

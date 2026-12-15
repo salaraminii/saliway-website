@@ -43,26 +43,32 @@ export function hashIp(ip: string): string {
 const memIp = new Map<string, number>();
 const memSpend = new Map<string, number>();
 
-/** Counts one message for this IP. False when today's limit is reached. */
-export async function takeIpSlot(ipHash: string): Promise<boolean> {
+/**
+ * Counts one use for this hashed code today, up to `limit` a day. 'error' when the counter can't be reached,
+ * so each caller decides for itself whether to let the visitor through.
+ * Also used by the contact form (lib/form-limit.ts), with its own codes and limit.
+ */
+export async function countIpUse(ipHash: string, limit: number): Promise<'ok' | 'limit' | 'error'> {
   const supabase = db();
   if (!supabase) {
     const key = `${today()}|${ipHash}`;
     const n = memIp.get(key) ?? 0;
-    if (n >= MAX_MESSAGES_PER_IP_PER_DAY) return false;
+    if (n >= limit) return 'limit';
     memIp.set(key, n + 1);
-    return true;
+    return 'ok';
   }
-  const { data, error } = await supabase.rpc('chat_take_ip_slot', {
-    p_ip_hash: ipHash,
-    p_limit: MAX_MESSAGES_PER_IP_PER_DAY,
-  });
+  const { data, error } = await supabase.rpc('chat_take_ip_slot', { p_ip_hash: ipHash, p_limit: limit });
   if (error) {
-    // Fail closed: without the counter, nothing stops abuse.
-    console.error('[sali] IP counter failed:', error.message);
-    return false;
+    console.error('[guards] IP counter failed:', error.message);
+    return 'error';
   }
-  return data === true;
+  return data === true ? 'ok' : 'limit';
+}
+
+/** Counts one message for this IP. False when today's limit is reached. */
+export async function takeIpSlot(ipHash: string): Promise<boolean> {
+  // Fail closed: without the counter, nothing stops abuse, and every answer costs money.
+  return (await countIpUse(ipHash, MAX_MESSAGES_PER_IP_PER_DAY)) === 'ok';
 }
 
 /** True while this month's AI cost is under the budget. */

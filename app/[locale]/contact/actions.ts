@@ -5,10 +5,11 @@ import { saveRequest } from '@/lib/store';
 import { sendNotification } from '@/lib/notify';
 import { after } from 'next/server';
 import { sendRequestAlert } from '@/lib/report';
+import { takeFormSlot } from '@/lib/form-limit';
 
 /**
  * Handles the consultation form (client-brief.md, sections 12 and 13).
- * Order: validate -> save in the database and send the email (in parallel).
+ * Order: validate -> daily limit per IP -> save in the database and send the email (in parallel).
  * If one of the two fails, the request is still kept by the other one.
  * Only when both fail does the visitor see the error message.
  */
@@ -21,6 +22,13 @@ export async function submitConsultation(_prev: FormState, formData: FormData): 
 
   const { data, errors } = validateConsultation(formData);
   if (!data) return { status: 'invalid', errors };
+
+  // At most 5 sent forms per IP address a day (lib/form-limit.ts). Only valid forms are counted.
+  // Over the limit the visitor sees the normal "try again later" message, with LinkedIn as another way.
+  if (!(await takeFormSlot())) {
+    console.warn('[consultation] Daily form limit reached for one IP address; request not sent.');
+    return { status: 'failed', errors: {} };
+  }
 
   // Independent of each other, so both run at the same time.
   const [stored, notified] = await Promise.all([saveRequest(data), sendNotification(data)]);

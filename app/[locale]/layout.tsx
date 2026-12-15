@@ -31,6 +31,10 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+// Only /sv and /en exist. A path like /favicon.ico or /x.y (dots skip proxy.ts) is a 404 at once,
+// instead of rendering the pages with "favicon.ico" as the language (that crashed with a 500, audit 2026-12-15).
+export const dynamicParams = false;
+
 export const viewport: Viewport = {
   themeColor: '#FFFFFF',
 };

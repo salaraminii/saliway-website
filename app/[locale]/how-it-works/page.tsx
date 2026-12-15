@@ -39,7 +39,7 @@ export default async function HowItWorksPage({ params }: Props) {
         <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
           <SectionHeading level={1} title={home('how.title')} lead={home('how.lead')} />
           <div className="mt-16">
-            <ProcessSteps steps={steps} />
+            <ProcessSteps steps={steps} headingLevel={2} />
           </div>
           <div className="mt-14 flex flex-col items-center gap-4 text-center">
             <Link href="/contact" className="btn-blue" data-cta>

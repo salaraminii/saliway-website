@@ -5,7 +5,20 @@ import StepArt from './illustrations/StepArt';
 
 export type Step = { title: string; text: string };
 
-export default function ProcessSteps({ steps, vertical = false }: { steps: Step[]; vertical?: boolean }) {
+/**
+ * headingLevel: 3 under a section's h2 (home page), 2 where the steps sit right under the page's h1
+ * (How it works), so no heading level is skipped (audit 2026-12-15, A-02). The look stays the same.
+ */
+export default function ProcessSteps({
+  steps,
+  vertical = false,
+  headingLevel = 3,
+}: {
+  steps: Step[];
+  vertical?: boolean;
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   if (vertical) {
     return (
       <ol className="grid gap-8">
@@ -16,7 +29,7 @@ export default function ProcessSteps({ steps, vertical = false }: { steps: Step[
               {!last && <span aria-hidden className="absolute top-10 -bottom-8 left-[17px] w-0.5 bg-secondary" />}
               <Dot index={i} last={last} />
               <div>
-                <h3 className="type-h3 text-primary">{step.title}</h3>
+                <Heading className="type-h3 text-primary">{step.title}</Heading>
                 <p className="mt-2">{step.text}</p>
               </div>
             </li>
@@ -35,7 +48,7 @@ export default function ProcessSteps({ steps, vertical = false }: { steps: Step[
             <NumberDot index={i} last={last} />
             {!last && <Connector />}
             <StepArt index={i} className="h-auto w-full max-w-[260px]" />
-            <h3 className="type-h3 mt-6 text-primary">{step.title}</h3>
+            <Heading className="type-h3 mt-6 text-primary">{step.title}</Heading>
             <p className="mt-2 max-w-[34ch]">{step.text}</p>
           </li>
         );

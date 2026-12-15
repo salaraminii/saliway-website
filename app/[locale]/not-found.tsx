@@ -9,7 +9,8 @@ import { routing } from '@/i18n/routing';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale, namespace: 'notFound' });
-  return { title: t('title') };
+  // Replaces the layout's "index, follow", so the page does not say both "noindex" and "index" (audit 2026-12-15, SEO-01).
+  return { title: t('title'), robots: { index: false, follow: true } };
 }
 
 export default async function LocaleNotFound() {

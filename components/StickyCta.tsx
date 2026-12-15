@@ -42,8 +42,9 @@ export default function StickyCta({ label }: { label: string }) {
 
   if (onContact) return null;
 
+  // <aside>: a landmark, so screen-reader users who move by landmarks also reach the bar (audit 2026-12-15, A-03).
   return (
-    <div
+    <aside
       data-sticky-cta
       className={`fixed inset-x-0 bottom-0 z-20 border-t border-line bg-white px-5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] transition-[transform,visibility] duration-200 lg:hidden ${
         show ? 'visible translate-y-0' : 'invisible translate-y-full'
@@ -52,6 +53,6 @@ export default function StickyCta({ label }: { label: string }) {
       <Link href="/contact" className="btn-primary w-full">
         {label}
       </Link>
-    </div>
+    </aside>
   );
 }

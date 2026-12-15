@@ -208,17 +208,21 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             href={pathname}
             locale={otherLocale}
             hrefLang={otherLocale}
-            aria-label={labels.languageSwitch}
             // Same page, same place on it (components/LanguageScroll.tsx).
             scroll={false}
             onClick={rememberScroll}
             className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-3 text-sm font-medium text-muted transition-colors hover:border-secondary hover:text-secondary"
           >
             <Globe size={16} strokeWidth={2} aria-hidden />
-            <span aria-hidden>
+            {/* The name a screen reader or voice control hears starts with the visible "SV / EN",
+                then the other language's name (WCAG 2.5.3 Label in Name, audit 2026-12-15, A-01). */}
+            <span>
               <span className={locale === 'sv' ? 'font-bold text-primary' : ''}>SV</span>
               {' / '}
               <span className={locale === 'en' ? 'font-bold text-primary' : ''}>EN</span>
+            </span>
+            <span lang={otherLocale} className="sr-only">
+              {labels.languageSwitch}
             </span>
           </Link>
           <Link href="/contact" className="btn-blue">

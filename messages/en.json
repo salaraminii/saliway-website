@@ -477,7 +477,8 @@
         "title": "What data do we store?",
         "body": [
           "When you send the form, we store what you write: name, email, company, number of employees and your message.",
-          "We also store the page language and the time when you sent the form."
+          "We also store the page language and the time when you sent the form.",
+          "To stop misuse, we count how many times the form is sent from each IP address. The address is stored only as a hashed code and is deleted after one day. The legal basis is our legitimate interest in stopping misuse."
         ]
       },
       {
