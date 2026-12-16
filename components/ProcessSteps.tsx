@@ -49,7 +49,8 @@ export default function ProcessSteps({
             {!last && <Connector />}
             <StepArt index={i} className="h-auto w-full max-w-[260px]" />
             <Heading className="type-h3 mt-6 text-primary">{step.title}</Heading>
-            <p className="mt-2 max-w-[34ch]">{step.text}</p>
+            {/* Balanced lines, so no word is left alone on the last line (audit 2026-12-15, V-03). */}
+            <p className="mt-2 max-w-[34ch] text-balance">{step.text}</p>
           </li>
         );
       })}

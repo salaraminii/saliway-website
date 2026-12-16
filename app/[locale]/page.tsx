@@ -112,8 +112,9 @@ export default async function HomePage({ params }: Props) {
       {/* Hero: the client's mock-up of 2026-12-14 ("exactly like this, keep only the logo"): badge, one-line title,
           lead, one blue button, a short note, the flow picture, and three cards that lead to the services.
           Fills the first screen under the floating header on desktop. The orange sticky bar on mobile hides while
-          this button is visible (brand guide 4.3). */}
-      <section className="relative overflow-hidden bg-bg lg:-mt-[92px] lg:flex lg:min-h-svh lg:flex-col lg:pt-[92px]">
+          this button is visible (brand guide 4.3). On tall screens the height stops at 56rem, the size that looks
+          right on a 900 px screen, so there is no big empty band above and below (audit 2026-12-15, V-07). */}
+      <section className="relative overflow-hidden bg-bg lg:-mt-[92px] lg:flex lg:min-h-[min(100svh,56rem)] lg:flex-col lg:pt-[92px]">
         <HeroBackdrop />
         <div className="relative mx-auto flex w-full max-w-site flex-1 flex-col justify-center px-5 pt-10 pb-14 lg:px-8 lg:pt-8 lg:pb-12">
           <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
@@ -196,7 +197,7 @@ export default async function HomePage({ params }: Props) {
                 <ArrowRight size={18} strokeWidth={2} aria-hidden />
               </Link>
             </div>
-            <p className="flex items-center gap-2 text-sm font-medium text-ink">
+            <p className="flex items-center gap-2 text-sm font-medium text-balance text-ink">
               <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
               {t('hero.note')}
             </p>

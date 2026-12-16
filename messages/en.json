@@ -34,7 +34,7 @@
     "aboutDescription": "We are Saliway, based in Örebro. We find the tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
     "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
     "privacyDescription": "How Saliway handles your personal data from the form, the chat and the calendar. We explain what we store, why, how long, who processes it and your rights.",
-    "servicesTitle": "Services: AI audit, AI automation, training and website design",
+    "servicesTitle": "Our services: AI automation and website design",
     "aboutTitle": "About Saliway: AI automation for small businesses",
     "contactTitle": "Book a free call about AI in your business"
   },
@@ -132,8 +132,8 @@
           "tryText": "Try Sali: use the chat button at the bottom of the page, or open Sali in <link>Telegram</link>."
         },
         {
-          "title": "The AI assistant for CCA Institute",
-          "lead": "This is a real customer example. CCA Institute is an academy. Its teachers, students and manager use the assistant in Telegram.",
+          "title": "The AI assistant for Culture Connect Academy",
+          "lead": "This is a real customer example. The teachers, students and manager of Culture Connect Academy use the assistant in Telegram.",
           "task": "Students and teachers have questions about classes, times and prices.",
           "tools": "Claude (AI), n8n, Telegram and Google Sheets.",
           "before": "The questions came to the academy one by one, and a person answered each one by hand.",
@@ -163,7 +163,7 @@
           "text": "Our own AI assistant. It answers questions about our services on this website and in Telegram."
         },
         {
-          "title": "CCA Institute",
+          "title": "Culture Connect Academy",
           "text": "AI assistant in Telegram for an academy. Its teachers, students and manager use it."
         }
       ]

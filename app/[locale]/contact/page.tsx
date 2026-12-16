@@ -5,7 +5,7 @@ import { CalendarDays, Clock, ExternalLink, Mail, MapPin } from 'lucide-react';
 import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
-import { JsonLd, faqJsonLd } from '@/lib/jsonld';
+import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -21,6 +21,7 @@ export default async function ContactPage({ params }: Props) {
 
   const t = await getTranslations('contact');
   const faq = t.raw('faq.items') as FaqItem[];
+  const nav = await getTranslations('nav');
   const labels: ContactFormLabels = (await getMessages()).contact.form;
 
   return (
@@ -98,6 +99,7 @@ export default async function ContactPage({ params }: Props) {
         </div>
       </div>
       <JsonLd data={faqJsonLd(faq)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('contact'), href: '/contact' }])} />
     </section>
   );
 }

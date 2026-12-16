@@ -34,7 +34,7 @@
     "aboutDescription": "Vi är Saliway och finns i Örebro. Vi hittar uppgifterna i ditt företag som AI kan ta över. Sedan sätter vi upp dem enkelt och rätt.",
     "contactDescription": "Boka ett gratis samtal på 30 minuter om var AI kan spara tid i ditt företag. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "privacyDescription": "Så hanterar Saliway dina personuppgifter från formulär, chatt och kalender. Vad vi sparar, varför, hur länge, vem som behandlar dem och dina rättigheter.",
-    "servicesTitle": "Tjänster: AI-kartläggning, automatisering, utbildning och webbdesign",
+    "servicesTitle": "Våra tjänster: AI-automatisering och webbdesign",
     "aboutTitle": "Om Saliway: AI-automatisering för små företag",
     "contactTitle": "Boka ett gratis samtal om AI i ditt företag"
   },
@@ -132,8 +132,8 @@
           "tryText": "Testa Sali: använd chattknappen längst ned på sidan, eller öppna Sali i <link>Telegram</link>."
         },
         {
-          "title": "AI-assistenten för CCA Institute",
-          "lead": "Det här är ett riktigt kundexempel. CCA Institute är en akademi. Lärare, elever och chefen för akademin använder assistenten i Telegram.",
+          "title": "AI-assistenten för Culture Connect Academy",
+          "lead": "Det här är ett riktigt kundexempel. Lärare, elever och chefen för Culture Connect Academy använder assistenten i Telegram.",
           "task": "Elever och lärare har frågor om kurser, tider och priser.",
           "tools": "Claude (AI), n8n, Telegram och Google Sheets.",
           "before": "Frågorna kom till akademin en i taget, och en person svarade på varje fråga för hand.",
@@ -163,7 +163,7 @@
           "text": "Vår egen AI-assistent. Sali svarar på frågor om våra tjänster här på webbplatsen och i Telegram."
         },
         {
-          "title": "CCA Institute",
+          "title": "Culture Connect Academy",
           "text": "AI-assistent i Telegram för en akademi. Lärare, elever och chefen för akademin använder den."
         }
       ]

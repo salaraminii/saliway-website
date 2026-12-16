@@ -22,7 +22,8 @@ export default function SectionHeading({
       <svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true" focusable="false" className="mx-auto mt-3 h-3 w-24">
         <path d="M3 10 C 35 3, 85 3, 117 8" stroke="var(--color-accent)" strokeWidth="5" strokeLinecap="round" fill="none" />
       </svg>
-      {lead && <p className="type-body-lg mx-auto mt-5 max-w-[60ch]">{lead}</p>}
+      {/* Balanced lines: no single word alone on the last line of a centred lead (audit 2026-12-15, V-03). */}
+      {lead && <p className="type-body-lg mx-auto mt-5 max-w-[60ch] text-balance">{lead}</p>}
     </div>
   );
 }

@@ -27,6 +27,9 @@ export function shareImage(locale: AppLocale) {
   return { url: `/${locale}/opengraph-image/share`, width: 1200, height: 630, alt: `${BRAND} – ${{ sv, en }[locale].common.tagline}` };
 }
 
+/** og:locale of each language (audit 2026-12-15, SEO-03). The English texts use British spelling ("practise"). */
+const OG_LOCALE: Record<AppLocale, string> = { sv: 'sv_SE', en: 'en_GB' };
+
 type PageMetaInput = {
   locale: AppLocale;
   href: AppPathname;
@@ -51,6 +54,8 @@ export function pageMetadata({ locale, href, title, absoluteTitle, description }
       title: fullTitle,
       description,
       url: absoluteUrl(locale, href),
+      locale: OG_LOCALE[locale],
+      alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
       images: [shareImage(locale)],
     },
     twitter: {

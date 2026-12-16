@@ -8,6 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import ServiceArt from '@/components/illustrations/ServiceArt';
 import { SERVICE_TINTS } from '@/components/ServiceCard';
 import FinalCta from '@/components/FinalCta';
+import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -32,6 +33,7 @@ export default async function ServicesPage({ params }: Props) {
   const t = await getTranslations('services');
   const home = await getTranslations('home');
   const common = await getTranslations('common');
+  const nav = await getTranslations('nav');
   const items = t.raw('items') as Service[];
   const compare = t.raw('compare.items') as Compare[];
 
@@ -140,6 +142,7 @@ export default async function ServicesPage({ params }: Props) {
 
       <QuoteBlock text={t('quote')} />
       <FinalCta />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('services'), href: '/services' }])} />
     </>
   );
 }

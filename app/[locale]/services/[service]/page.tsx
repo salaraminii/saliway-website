@@ -18,7 +18,7 @@ import WorkGrid, { type WorkTexts } from '@/components/WorkGrid';
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string; steps: string[]; faq: FaqItem[] };
 
-/** The real examples (Sali, CCA Institute) belong to AI automation; our websites belong to website design. */
+/** The real examples (Sali, Culture Connect Academy) belong to AI automation; our websites belong to website design. */
 const EXAMPLE_SERVICE = '/services/automation';
 const WEBSITE_SERVICE = '/services/website';
 

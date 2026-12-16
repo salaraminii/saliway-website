@@ -7,7 +7,7 @@ import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import FinalCta from '@/components/FinalCta';
 import SectionHeading from '@/components/SectionHeading';
-import { JsonLd, faqJsonLd } from '@/lib/jsonld';
+import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
 
 // "How it works" as its own page (client request 2026-12-12: every menu item leads to its own place).
 // Approved texts only: the three steps, how we work, the free first call and the common questions.
@@ -46,7 +46,7 @@ export default async function HowItWorksPage({ params }: Props) {
               {home('hero.ctaFree')}
               <ArrowRight size={18} strokeWidth={2} aria-hidden />
             </Link>
-            <p className="flex items-center gap-2 text-sm font-medium text-ink">
+            <p className="flex items-center gap-2 text-sm font-medium text-balance text-ink">
               <CircleCheck size={18} strokeWidth={2} className="shrink-0 text-success" aria-hidden />
               {home('hero.note')}
             </p>
@@ -102,6 +102,7 @@ export default async function HowItWorksPage({ params }: Props) {
 
       <FinalCta />
       <JsonLd data={faqJsonLd(faq)} />
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: home('how.title'), href: '/how-it-works' }])} />
     </>
   );
 }

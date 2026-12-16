@@ -26,7 +26,7 @@ export type ExampleTexts = {
   items: ExampleItem[];
 };
 
-/** One icon per example, in the order of home.examples.items: Sali, then the CCA Institute assistant. */
+/** One icon per example, in the order of home.examples.items: Sali, then the Culture Connect Academy assistant. */
 const ICONS = [Bot, GraduationCap];
 
 /** "text <link>Telegram</link> text" -> text with a link to Sali in Telegram. */
@@ -59,7 +59,7 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
 }
 
 /**
- * Real examples, clearly labelled as such (client requests 2026-12-14): Sali and the CCA Institute assistant.
+ * Real examples, clearly labelled as such (client requests 2026-12-14): Sali and the Culture Connect Academy assistant.
  * Per example: the task, the tools, before and after, and where a person takes over. Only facts the client gave;
  * no invented numbers.
  */

@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { BOOKING_PRIVACY_URL, LINKEDIN_URL } from '@/lib/site';
+import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -55,6 +56,7 @@ export default async function PrivacyPage({ params }: Props) {
 
   const t = await getTranslations('privacy');
   const newTab = (await getTranslations('contact'))('form.newTab');
+  const nav = await getTranslations('nav');
   const sections = t.raw('sections') as { title: string; body: string[] }[];
 
   return (
@@ -74,6 +76,7 @@ export default async function PrivacyPage({ params }: Props) {
           ))}
         </div>
       </div>
+      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('privacy'), href: '/privacy' }])} />
     </section>
   );
 }

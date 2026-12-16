@@ -17,7 +17,8 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata({ locale, href: '/about', title: meta('aboutTitle'), description: meta('aboutDescription') });
 }
 
-// "Om oss" speaks as the team (decision 2026-12-11): who we are, how we work, values, then the founder.
+// "Om oss" speaks as the team (decision 2026-12-11). Order (client decision 2026-12-16, audit V-06: the top of the
+// page looked half empty): who we are, the founder, how we work, values.
 // Never invent team members, names, roles or a team size (AGENTS.md, Saliway voice).
 export default async function AboutPage({ params }: Props) {
   const { locale } = await params;
@@ -36,10 +37,44 @@ export default async function AboutPage({ params }: Props) {
   return (
     <>
       <section className="bg-bg">
-        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-24 lg:pb-24">
+        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-24 lg:pb-16">
           <h1 className="type-display text-primary">{t('title')}</h1>
           <p className="type-body-lg mt-6 max-w-[60ch]">{intro[0]}</p>
           <p className="mt-4 max-w-[60ch]">{intro[1]}</p>
+        </div>
+      </section>
+
+      {/* The founder: real photo and real facts only (brief 1) */}
+      <section aria-labelledby="founder-title" className="border-t border-line bg-white">
+        <div className="mx-auto grid max-w-site items-center gap-10 px-5 py-16 md:grid-cols-[minmax(0,280px)_1fr] md:gap-16 lg:px-8 lg:py-24">
+          <Image
+            src="/images/salar-amini.jpg"
+            alt={common('founderName')}
+            width={1024}
+            height={1024}
+            sizes="(min-width: 768px) 280px, 240px"
+            className="w-full max-w-[240px] rounded-card border border-line md:max-w-[280px]"
+          />
+          <div>
+            <p className="type-eyebrow text-secondary">{t('founder.title')}</p>
+            <h2 id="founder-title" className="type-h2 mt-3 text-primary">
+              {common('founderName')}
+            </h2>
+            <p className="mt-2 font-medium text-muted">{t('founder.role')}</p>
+            {/* Salar's own words (client decision 2026-12-12): "I" for him, "we" for Saliway. */}
+            <blockquote className="mt-6 max-w-[60ch] border-l-4 border-secondary pl-5">
+              {founderText.map((line) => (
+                <p key={line} className="type-body-lg mt-3 first:mt-0">
+                  {line}
+                </p>
+              ))}
+            </blockquote>
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link mt-6 inline-flex min-h-11 items-center gap-2">
+              {common('linkedinProfile')}
+              <span className="sr-only"> {newTab}</span>
+              <ExternalLink size={16} strokeWidth={2} aria-hidden />
+            </a>
+          </div>
         </div>
       </section>
 
@@ -77,40 +112,6 @@ export default async function AboutPage({ params }: Props) {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* The founder: real photo and real facts only (brief 1) */}
-      <section aria-labelledby="founder-title" className="border-t border-line bg-white">
-        <div className="mx-auto grid max-w-site items-center gap-10 px-5 py-16 md:grid-cols-[minmax(0,280px)_1fr] md:gap-16 lg:px-8 lg:py-24">
-          <Image
-            src="/images/salar-amini.jpg"
-            alt={common('founderName')}
-            width={1024}
-            height={1024}
-            sizes="(min-width: 768px) 280px, 240px"
-            className="w-full max-w-[240px] rounded-card border border-line md:max-w-[280px]"
-          />
-          <div>
-            <p className="type-eyebrow text-secondary">{t('founder.title')}</p>
-            <h2 id="founder-title" className="type-h2 mt-3 text-primary">
-              {common('founderName')}
-            </h2>
-            <p className="mt-2 font-medium text-muted">{t('founder.role')}</p>
-            {/* Salar's own words (client decision 2026-12-12): "I" for him, "we" for Saliway. */}
-            <blockquote className="mt-6 max-w-[60ch] border-l-4 border-secondary pl-5">
-              {founderText.map((line) => (
-                <p key={line} className="type-body-lg mt-3 first:mt-0">
-                  {line}
-                </p>
-              ))}
-            </blockquote>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link mt-6 inline-flex min-h-11 items-center gap-2">
-              {common('linkedinProfile')}
-              <span className="sr-only"> {newTab}</span>
-              <ExternalLink size={16} strokeWidth={2} aria-hidden />
-            </a>
-          </div>
         </div>
       </section>
 
