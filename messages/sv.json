@@ -56,20 +56,6 @@
           "Högre produktivitet"
         ]
       },
-      "cards": [
-        {
-          "title": "AI-assistenter",
-          "text": "Ge ditt team och dina kunder snabb hjälp med smarta assistenter."
-        },
-        {
-          "title": "Automatiserade arbetsflöden",
-          "text": "Automatisera återkommande uppgifter och koppla ihop dina verktyg."
-        },
-        {
-          "title": "AI-rådgivning",
-          "text": "Hitta rätt AI-lösningar för ditt företags behov."
-        }
-      ],
       "cardMore": "Läs mer"
     },
     "how": {

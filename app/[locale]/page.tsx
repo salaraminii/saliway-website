@@ -1,15 +1,14 @@
 import Image from 'next/image';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import type { ComponentProps } from 'react';
 import {
   ArrowLeftRight,
   ArrowRight,
-  Bot,
   ChartColumn,
   Check,
   CircleCheck,
   ExternalLink,
   FileText,
+  GraduationCap,
   Lightbulb,
   Mail,
   Receipt,
@@ -83,14 +82,11 @@ function HeroBackdrop() {
 
 const TASK_ICONS = [Receipt, Mail, ChartColumn, FileText, ArrowLeftRight];
 
-/** The three hero cards (mock-up 2026-12-14): AI assistants -> the two assistants on the AI automation page,
-    workflow automation -> AI automation, AI consulting -> AI opportunity audit. */
-const HERO_CARD_ICONS = [Bot, Settings, Lightbulb];
-const HERO_CARD_LINKS: ComponentProps<typeof Link>['href'][] = [
-  { pathname: '/services/automation', hash: 'examples' },
-  '/services/automation',
-  '/services/mapping',
-];
+/** The three hero cards (layout: mock-up 2026-12-14) are the three AI services in the order of the method, with
+    the same names and summaries as the service pages (client decision 2026-12-16, audit C-01). Website design,
+    the fourth service, is in the menu, in "Our work" and in the services section further down. */
+const HERO_CARD_ICONS = [Lightbulb, Settings, GraduationCap];
+const HERO_CARD_LINKS = SERVICE_PAGES.slice(0, 3);
 
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
@@ -107,7 +103,7 @@ export default async function HomePage({ params }: Props) {
   const messages = await getMessages();
   const work: WorkTexts = messages.home.work;
   const heroFlow: HeroFlowLabels = messages.home.hero.flow;
-  const heroCards = messages.home.hero.cards as { title: string; text: string }[];
+  const heroCards = serviceItems.slice(0, 3);
   const contact = await getTranslations('contact');
   const faq = contact.raw('faq.items') as FaqItem[];
 
@@ -152,14 +148,15 @@ export default async function HomePage({ params }: Props) {
                   <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
                     <Icon size={30} strokeWidth={2} aria-hidden />
                   </span>
-                  <div>
+                  {/* Fills the card, so "Read more" sits at the bottom of all three cards even when a title wraps. */}
+                  <div className="flex flex-1 flex-col self-stretch">
                     <h2 className="text-lg leading-snug font-bold text-primary">
                       <Link href={HERO_CARD_LINKS[i]} className="after:absolute after:inset-0 after:rounded-[20px] group-hover:text-secondary">
                         {card.title}
                       </Link>
                     </h2>
-                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{card.text}</p>
-                    <span className="link mt-3 inline-flex items-center gap-2" aria-hidden>
+                    <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{card.summary}</p>
+                    <span className="link mt-auto inline-flex items-center gap-2 self-start pt-3" aria-hidden>
                       {t('hero.cardMore')}
                       <ArrowRight size={18} strokeWidth={2} />
                     </span>

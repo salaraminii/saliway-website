@@ -281,6 +281,12 @@ body {
     }
   }
 
+  /* Real chat screenshots in "Our work" (components/WorkGrid.tsx): the top edge fades into the card, so a line
+     cut at the top reads as a conversation that goes on above. */
+  .chat-fade {
+    mask-image: linear-gradient(to bottom, transparent 0, black 16%);
+  }
+
   /* Text links */
   .link {
     color: var(--color-secondary);

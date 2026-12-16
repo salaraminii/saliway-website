@@ -56,20 +56,6 @@
           "Better Productivity"
         ]
       },
-      "cards": [
-        {
-          "title": "AI Assistants",
-          "text": "Give your team and customers instant help with smart assistants."
-        },
-        {
-          "title": "Workflow Automation",
-          "text": "Automate repetitive tasks and connect your tools."
-        },
-        {
-          "title": "AI Consulting",
-          "text": "Find the right AI solutions for your business needs."
-        }
-      ],
       "cardMore": "Learn more"
     },
     "how": {
