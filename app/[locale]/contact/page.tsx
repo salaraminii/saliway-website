@@ -25,8 +25,10 @@ export default async function ContactPage({ params }: Props) {
 
   return (
     <section className="bg-bg">
-      <div className="mx-auto grid max-w-site gap-12 px-5 pt-12 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-12 lg:px-8 lg:pt-24 lg:pb-24">
-        <div>
+      {/* Phones (audit 2026-12-15, UX-01): intro, then the booking calendar and the form, then the contact details
+          and the questions, so the quickest way to book is on the first screen. Desktop: the same two columns as before. */}
+      <div className="mx-auto grid max-w-site gap-12 px-5 pt-12 pb-16 lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr] lg:gap-x-16 lg:gap-y-0 lg:px-8 lg:pt-24 lg:pb-24">
+        <div className="lg:col-start-1 lg:row-start-1">
           <h1 className="type-display text-primary">{t('title')}</h1>
           <p className="type-body-lg mt-6 max-w-[52ch]">{t('lead')}</p>
           <p className="mt-4 max-w-[52ch]">{t('firstCall')}</p>
@@ -39,34 +41,10 @@ export default async function ContactPage({ params }: Props) {
               ),
             })}
           </p>
-
-          {/* Contact details (client request 2026-12-14): email, town and reply time. */}
-          <div className="mt-8">
-            <h2 className="type-h3 text-primary">{t('info.title')}</h2>
-            <ul className="mt-4 space-y-3">
-              {CONTACT_EMAIL && (
-                <li className="flex items-center gap-3">
-                  <Mail size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
-                  <span className="sr-only">{labels.email}: </span>
-                  <a href={`mailto:${CONTACT_EMAIL}`} className="link inline-flex min-h-11 items-center break-all">
-                    {CONTACT_EMAIL}
-                  </a>
-                </li>
-              )}
-              <li className="flex items-center gap-3">
-                <MapPin size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
-                {t('info.location')}
-              </li>
-              <li className="flex items-center gap-3">
-                <Clock size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
-                {t('info.reply')}
-              </li>
-            </ul>
-          </div>
         </div>
 
-        {/* Form first on mobile, right column on desktop */}
-        <div className="card p-6 md:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        {/* Booking and form right after the intro on mobile, right column on desktop */}
+        <div className="card p-6 md:p-8 lg:col-start-2 lg:row-span-3 lg:row-start-1">
           {/* Booking calendar first, the form second (client decision 2026-12-14). Shown once the calendar link exists.
               A plain link that opens the calendar in a new tab: no third-party script on this site. */}
           {BOOKING_URL && (
@@ -89,8 +67,32 @@ export default async function ContactPage({ params }: Props) {
           <ContactForm labels={labels} locale={locale} linkedinUrl={LINKEDIN_URL} replyNote={t('info.reply')} />
         </div>
 
+        {/* Contact details (client request 2026-12-14): email, town and reply time. */}
+        <div className="lg:col-start-1 lg:row-start-2 lg:mt-8">
+          <h2 className="type-h3 text-primary">{t('info.title')}</h2>
+          <ul className="mt-4 space-y-3">
+            {CONTACT_EMAIL && (
+              <li className="flex items-center gap-3">
+                <Mail size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+                <span className="sr-only">{labels.email}: </span>
+                <a href={`mailto:${CONTACT_EMAIL}`} className="link inline-flex min-h-11 items-center break-all">
+                  {CONTACT_EMAIL}
+                </a>
+              </li>
+            )}
+            <li className="flex items-center gap-3">
+              <MapPin size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+              {t('info.location')}
+            </li>
+            <li className="flex items-center gap-3">
+              <Clock size={20} strokeWidth={2} className="shrink-0 text-secondary" aria-hidden />
+              {t('info.reply')}
+            </li>
+          </ul>
+        </div>
+
         {/* Questions next to the form (layout idea: Jiro "Contact Us 02 – Orbit"). */}
-        <div className="card self-start p-6 md:p-8 lg:col-start-1">
+        <div className="card self-start p-6 md:p-8 lg:col-start-1 lg:row-start-3 lg:mt-12">
           <h2 className="type-h3 text-primary">{t('faq.title')}</h2>
           <FaqList items={faq} className="mt-6" />
         </div>

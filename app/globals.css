@@ -256,6 +256,31 @@ body {
     border-color: var(--color-secondary-hover);
   }
 
+  /* Phones (audit 2026-12-15, V-04): the Swedish "Boka ett gratis samtal på 30 minuter" fits on one line
+     from 360 px wide (between 340 and 375 px without the arrow). Same text, weight and height; only the size and the
+     side padding are a little smaller. Where a button still has to wrap (narrow cards, 320 px), no word is
+     left alone on the last line ("pretty", not "balance": balance split "Boka ett gratis / samtal på 30 minuter"). */
+  .btn-primary,
+  .btn-secondary,
+  .btn-blue,
+  .btn-light {
+    text-wrap: pretty;
+  }
+  @media (max-width: 639.98px) {
+    .btn-primary,
+    .btn-blue {
+      font-size: 15px;
+      padding-inline: 16px;
+    }
+  }
+  /* 340-375 px: without the arrow the text fits on one line. At 320 px it wraps anyway, so the arrow stays. */
+  @media (min-width: 340px) and (max-width: 374.98px) {
+    .btn-primary > .lucide-arrow-right,
+    .btn-blue > .lucide-arrow-right {
+      display: none;
+    }
+  }
+
   /* Text links */
   .link {
     color: var(--color-secondary);
