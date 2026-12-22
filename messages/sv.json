@@ -27,9 +27,10 @@
     "howDescription": "Så arbetar vi: ett kort samtal, sedan hittar vi rätt uppgift, sedan bygger, testar och lämnar vi över. Du börjar med en uppgift och äger all data.",
     "serviceDescriptions": [
       "AI-kartläggning: en kort genomgång av ditt företag. Vi visar vilka uppgifter AI kan ta över, och vilka inte. Du får ett tydligt första steg.",
-      "AI-automatisering: vi automatiserar en återkommande uppgift med verktyg utan kod (n8n + AI) och testar den med riktiga data. Alla konton tillhör dig.",
+      "AI-automatisering: vi automatiserar en återkommande uppgift med verktyg utan kod (n8n eller Make + AI) och testar den med riktiga data. Alla konton tillhör dig.",
       "Utbildning och överlämning: din personal lär sig använda och kontrollera automatiseringen. Du får en enkel guide, support efter leveransen och äger allt.",
-      "Webbdesign: vi designar och bygger en tydlig webbplats som fungerar bra i mobilen. Den kan ha kontaktformulär och AI-assistent. Du äger alla konton."
+      "Webbdesign: vi designar och bygger en tydlig webbplats som fungerar bra i mobilen. Den kan ha kontaktformulär och AI-assistent. Du äger alla konton.",
+      "AI-chattbot: vi bygger en chattbot för din webbplats eller Telegram som svarar på kundernas frågor utifrån dina egna uppgifter. Du äger alla konton."
     ],
     "aboutDescription": "Vi är Saliway och finns i Örebro. Vi hittar uppgifterna i ditt företag som AI kan ta över. Sedan sätter vi upp dem enkelt och rätt.",
     "contactDescription": "Boka ett gratis samtal på 30 minuter om var AI kan spara tid i ditt företag. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
@@ -195,7 +196,14 @@
     "forWhomLabel": "För vem",
     "getsLabel": "Det här får du",
     "priceTitle": "Pris",
-    "priceText": "Priset beror på uppgiften, så det finns inget fast pris på webbplatsen. Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag.",
+    "priceText": "Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris.",
+    "prices": [
+      { "short": "Från 995 kr · 3 dagar", "long": "Från 995 kr exkl. moms. Leverans på 3 dagar." },
+      { "short": "Från 2 595 kr · 7 dagar", "long": "Från 2 595 kr exkl. moms. Leverans på 7 dagar." },
+      { "short": "Ingår utan extra kostnad", "long": "Ingår utan extra kostnad i AI-automatisering och AI-chattbot." },
+      { "short": "Från 3 995 kr · 10 dagar", "long": "Från 3 995 kr exkl. moms. Leverans på 10 dagar." },
+      { "short": "Från 2 995 kr · 7 dagar", "long": "Från 2 995 kr exkl. moms. Leverans på 7 dagar." }
+    ],
     "readMore": "Läs mer",
     "otherTitle": "Fler tjänster",
     "items": [
@@ -232,10 +240,10 @@
         "title": "AI-automatisering",
         "summary": "Vi automatiserar en återkommande uppgift och testar den med riktig data.",
         "forWhom": "Du vill lämna över en återkommande uppgift till AI, till exempel fakturor, e-post eller rapporter.",
-        "gets": "En automatisering byggd med verktyg utan kod (n8n + AI). Testad med riktiga data. Alla konton tillhör dig.",
+        "gets": "En automatisering byggd med verktyg utan kod (n8n eller Make + AI). Testad med riktiga data. Alla konton tillhör dig.",
         "steps": [
           "Tillsammans väljer vi en återkommande uppgift.",
-          "Vi bygger automatiseringen med verktyg utan kod (n8n + AI) och testar den med riktiga data.",
+          "Vi bygger automatiseringen med verktyg utan kod (n8n eller Make + AI) och testar den med riktiga data.",
           "Vi lämnar över automatiseringen och alla konton till dig."
         ],
         "faq": [
@@ -308,6 +316,35 @@
           {
             "q": "Har ni byggt den här webbplatsen?",
             "a": "Ja. Vi har designat och byggt den här webbplatsen själva, tillsammans med Sali."
+          }
+        ]
+      },
+      {
+        "title": "AI-chattbot",
+        "summary": "Vi bygger en AI-chattbot för din webbplats eller Telegram, som svarar på dina kunders frågor.",
+        "forWhom": "Dina kunder ställer samma frågor om och om igen, och du vill att de får svar direkt.",
+        "gets": "En AI-chattbot på din webbplats eller i Telegram, som svarar utifrån ditt företags egna uppgifter. När den inte vet svaret gissar den inte, utan hänvisar till en person. Alla konton tillhör dig.",
+        "steps": [
+          "Vi pratar om ditt företag och vilka frågor chattboten ska svara på.",
+          "Vi bygger chattboten med ditt företags egna uppgifter och testar den med riktiga frågor.",
+          "Vi lämnar över chattboten och alla konton till dig, och visar hur den fungerar."
+        ],
+        "faq": [
+          {
+            "q": "Var kan chattboten finnas?",
+            "a": "På din webbplats, i Telegram eller på båda."
+          },
+          {
+            "q": "Vad händer när chattboten inte vet svaret?",
+            "a": "Den gissar inte. Den hänvisar kunden till en person i ditt företag."
+          },
+          {
+            "q": "Har ni byggt chattbotar förut?",
+            "a": "Ja. Vi byggde Sali, vår egen AI-assistent på den här webbplatsen och i Telegram. Vi byggde också en AI-assistent i Telegram för Culture Connect Academy."
+          },
+          {
+            "q": "Vem äger chattboten?",
+            "a": "Det gör du. Alla konton och all data tillhör dig."
           }
         ]
       }

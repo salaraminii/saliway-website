@@ -98,6 +98,7 @@ export default async function HomePage({ params }: Props) {
   const services = await getTranslations('services');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const serviceItems = services.raw('items') as { title: string; summary: string }[];
+  const servicePrices = services.raw('prices') as { short: string }[];
   const principles = t.raw('about.principles') as string[];
   const taskItems = t.raw('tasks.items') as { title: string; text: string; benefit: string }[];
   const messages = await getMessages();
@@ -209,8 +210,9 @@ export default async function HomePage({ params }: Props) {
       <section aria-labelledby="services-title" className="bg-white">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <SectionHeading id="services-title" title={t('services.title')} />
-          {/* Four services (website design added 2026-12-14): 2 + 2 on tablets, one row on desktop. */}
-          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Five services (website design added 2026-12-14, AI chatbot 2026-12-22): 2 columns on tablets; on desktop
+              3 + 2, with the last two in the middle. */}
+          <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-6 lg:*:col-span-2 lg:[&>li:nth-child(4)]:col-start-2">
             {serviceItems.map((item, i) => (
               <ServiceCard
                 key={item.title}
@@ -218,6 +220,7 @@ export default async function HomePage({ params }: Props) {
                 href={SERVICE_PAGES[i]}
                 title={item.title}
                 summary={item.summary}
+                price={servicePrices[i].short}
                 readMore={services('readMore')}
               />
             ))}

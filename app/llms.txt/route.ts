@@ -53,7 +53,10 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
     '',
     `${h} ${m.nav.services}`,
     '',
-    ...m.services.items.map((s, i) => `- [${s.title}](${absoluteUrl(locale, SERVICE_PAGES[i])}): ${s.summary}`),
+    ...m.services.items.map(
+      (s, i) => `- [${s.title}](${absoluteUrl(locale, SERVICE_PAGES[i])}): ${s.summary} ${m.services.prices[i].long}`,
+    ),
+    m.services.priceText,
     '',
     `${h} ${m.home.how.title}`,
     '',

@@ -3,6 +3,7 @@
 // 1 AI automation: an email goes into a gear and comes out as a checklist, saved time and a calendar.
 // 2 Training and handover: two people at a board with a simple flow, an idea and a talk.
 // 3 Website design (added 2026-12-14): a browser window and a phone with the same page, and an AI chat bubble.
+// 4 AI chatbot (added 2026-12-22): a chat window answered by AI, and a person who takes over when the AI does not know.
 import { ArrowHead, C, Calendar, CheckBadge, FONT, Gear, OUTLINE, Sparkle } from './shared';
 
 function Audit() {
@@ -182,7 +183,43 @@ function Website() {
   );
 }
 
-const ART = [Audit, Automation, Training, Website];
+function Chatbot() {
+  return (
+    <>
+      <circle cx="160" cy="90" r="72" fill={C.white} opacity="0.7" />
+
+      {/* Chat window: a customer question, an AI answer, and a second question */}
+      <rect x="56" y="22" width="150" height="136" rx="14" fill={C.white} {...OUTLINE} />
+      <path d="M56 46 H206" stroke={C.ink} strokeWidth="2" />
+      <circle cx="74" cy="34" r="6" fill={C.navy} />
+      <rect x="86" y="30" width="60" height="8" rx="4" fill={C.line} />
+      <rect x="112" y="58" width="80" height="18" rx="9" fill={C.blue} />
+      <rect x="70" y="84" width="96" height="30" rx="10" fill={C.white} stroke={C.lineDark} strokeWidth="2" />
+      <rect x="80" y="93" width="64" height="5" rx="2.5" fill={C.lineDark} />
+      <rect x="80" y="103" width="46" height="5" rx="2.5" fill={C.lineDark} />
+      <rect x="124" y="122" width="68" height="18" rx="9" fill={C.blue} />
+
+      {/* The AI that answers */}
+      <path d="M38 118 L30 130 L48 120 Z" fill={C.navy} />
+      <circle cx="44" cy="104" r="20" fill={C.navy} />
+      <text x="44" y="110" textAnchor="middle" fontSize="15" fontWeight="800" fill={C.white} fontFamily={FONT}>
+        AI
+      </text>
+
+      {/* A person takes over when the AI does not know */}
+      <path d="M210 118 H236" stroke={C.blue} strokeWidth="2.5" strokeDasharray="4 4" strokeLinecap="round" />
+      <ArrowHead x={240} y={118} />
+      <circle cx="262" cy="98" r="11" fill={C.orange} {...OUTLINE} />
+      <path d="M244 136 C244 120 280 120 280 136 Z" fill={C.blueLight} {...OUTLINE} />
+
+      <Sparkle x={228} y={46} size={9} color={C.blue} />
+      <Sparkle x={290} y={70} size={6} color={C.blue} />
+      <Sparkle x={28} y={52} size={5} color={C.blue} />
+    </>
+  );
+}
+
+const ART = [Audit, Automation, Training, Website, Chatbot];
 
 export default function ServiceArt({ index, className = '' }: { index: number; className?: string }) {
   const Art = ART[index] ?? Audit;

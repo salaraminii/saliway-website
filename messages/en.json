@@ -27,9 +27,10 @@
     "howDescription": "How we work: a short call, then we find the right task, then we build, test and hand over. You start with one task and own all data.",
     "serviceDescriptions": [
       "AI opportunity audit: a short review of your business. We show which tasks AI can take over, and which it cannot. You get a clear first step.",
-      "AI automation: we automate one repetitive task with no-code tools (n8n + AI) and test it with real data. All accounts belong to you.",
+      "AI automation: we automate one repetitive task with no-code tools (n8n or Make + AI) and test it with real data. All accounts belong to you.",
       "Training and handover: your staff learn to use and check the automation. You get a simple guide and support after delivery, and you own everything.",
-      "Website design: we design and build a clear website that works well on mobile phones. It can have a contact form and an AI assistant. You own all accounts."
+      "Website design: we design and build a clear website that works well on mobile phones. It can have a contact form and an AI assistant. You own all accounts.",
+      "AI chatbot: we build a chatbot for your website or Telegram that answers customer questions from your own information. You own all accounts."
     ],
     "aboutDescription": "We are Saliway, based in Örebro. We find the tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
     "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
@@ -195,7 +196,14 @@
     "forWhomLabel": "Who it is for",
     "getsLabel": "What you get",
     "priceTitle": "Price",
-    "priceText": "The price depends on the task, so there is no fixed price online. The first call is free and takes 30 minutes. After the call, you get a clear proposal.",
+    "priceText": "The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price.",
+    "prices": [
+      { "short": "From SEK 995 · 3 days", "long": "From SEK 995 excl. VAT. Delivery in 3 days." },
+      { "short": "From SEK 2,595 · 7 days", "long": "From SEK 2,595 excl. VAT. Delivery in 7 days." },
+      { "short": "Included at no extra cost", "long": "Included at no extra cost in AI automation and AI chatbot." },
+      { "short": "From SEK 3,995 · 10 days", "long": "From SEK 3,995 excl. VAT. Delivery in 10 days." },
+      { "short": "From SEK 2,995 · 7 days", "long": "From SEK 2,995 excl. VAT. Delivery in 7 days." }
+    ],
     "readMore": "Read more",
     "otherTitle": "More services",
     "items": [
@@ -232,10 +240,10 @@
         "title": "AI automation",
         "summary": "We automate one repetitive task and test it with real data.",
         "forWhom": "You want to give one repetitive task to AI, for example invoices, emails or reports.",
-        "gets": "One automation built with no-code tools (n8n + AI). Tested with real data. All accounts belong to you.",
+        "gets": "One automation built with no-code tools (n8n or Make + AI). Tested with real data. All accounts belong to you.",
         "steps": [
           "Together, we choose one repetitive task.",
-          "We build the automation with no-code tools (n8n + AI) and test it with real data.",
+          "We build the automation with no-code tools (n8n or Make + AI) and test it with real data.",
           "We hand over the automation and all accounts to you."
         ],
         "faq": [
@@ -308,6 +316,35 @@
           {
             "q": "Did you build this website?",
             "a": "Yes. We designed and built this website ourselves, together with Sali."
+          }
+        ]
+      },
+      {
+        "title": "AI chatbot",
+        "summary": "We build an AI chatbot for your website or Telegram that answers your customers’ questions.",
+        "forWhom": "Your customers ask the same questions again and again, and you want them to get answers right away.",
+        "gets": "An AI chatbot on your website or in Telegram that answers from your business’s own information. When it does not know the answer, it does not guess: it refers the customer to a person. All accounts belong to you.",
+        "steps": [
+          "We talk about your business and which questions the chatbot should answer.",
+          "We build the chatbot with your business’s own information and test it with real questions.",
+          "We hand over the chatbot and all accounts to you, and show you how it works."
+        ],
+        "faq": [
+          {
+            "q": "Where can the chatbot be?",
+            "a": "On your website, in Telegram, or both."
+          },
+          {
+            "q": "What happens when the chatbot does not know the answer?",
+            "a": "It does not guess. It refers the customer to a person in your business."
+          },
+          {
+            "q": "Have you built chatbots before?",
+            "a": "Yes. We built Sali, our own AI assistant on this website and in Telegram. We also built an AI assistant in Telegram for Culture Connect Academy."
+          },
+          {
+            "q": "Who owns the chatbot?",
+            "a": "You do. All accounts and data belong to you."
           }
         ]
       }

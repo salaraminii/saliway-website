@@ -4,20 +4,23 @@ import type { AppPathname } from '@/i18n/routing';
 import ServiceArt from './illustrations/ServiceArt';
 
 /** Pale panel behind each service picture: sky, mist, cream (client mock-up "Services", 2026-12-12), then sky again. */
-export const SERVICE_TINTS = ['tint-sky', 'tint-mist', 'tint-cream', 'tint-sky'];
+export const SERVICE_TINTS = ['tint-sky', 'tint-mist', 'tint-cream', 'tint-sky', 'tint-mist'];
 
-/** Compact service card: picture, name (the link; the whole card is clickable), summary and "Read more". */
+/** Compact service card: picture, name (the link; the whole card is clickable), summary, price line and "Read more". */
 export default function ServiceCard({
   index,
   href,
   title,
   summary,
+  price,
   readMore,
 }: {
   index: number;
   href: AppPathname;
   title: string;
   summary: string;
+  /** Short price line, for example "Från 995 kr · 3 dagar" (client decision 2026-12-22). */
+  price?: string;
   readMore: string;
 }) {
   return (
@@ -32,6 +35,7 @@ export default function ServiceCard({
           </Link>
         </h3>
         <p className="mt-2 flex-1">{summary}</p>
+        {price && <p className="mt-4 font-semibold text-primary">{price}</p>}
         <span className="link mt-5 inline-flex items-center gap-2" aria-hidden>
           {readMore}
           <ArrowRight size={18} strokeWidth={2} />

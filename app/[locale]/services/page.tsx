@@ -35,6 +35,7 @@ export default async function ServicesPage({ params }: Props) {
   const common = await getTranslations('common');
   const nav = await getTranslations('nav');
   const items = t.raw('items') as Service[];
+  const prices = t.raw('prices') as { short: string }[];
   const compare = t.raw('compare.items') as Compare[];
 
   return (
@@ -45,8 +46,9 @@ export default async function ServicesPage({ params }: Props) {
         <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
           <SectionHeading level={1} title={t('title')} lead={t('lead')} />
 
-          {/* Four services (website design added 2026-12-14): 2 + 2 from tablet width. */}
-          <ul className="mt-14 grid gap-6 md:grid-cols-2">
+          {/* Five services (website design added 2026-12-14, AI chatbot 2026-12-22): 2 columns from tablet width,
+              and the fifth card in the middle of the last row. */}
+          <ul className="mt-14 grid gap-6 md:grid-cols-4 md:*:col-span-2 md:[&>li:nth-child(5)]:col-start-2">
             {items.map((item, i) => (
               <li key={item.title} id={`service-${i + 1}`} className="card-soft flex scroll-mt-28 flex-col p-3">
                 <div className={`rounded-[14px] px-4 py-4 ${SERVICE_TINTS[i]}`}>
@@ -59,6 +61,7 @@ export default async function ServicesPage({ params }: Props) {
                     </Link>
                   </h2>
                   <p className="mt-2 font-medium text-primary">{item.summary}</p>
+                  <p className="mt-3 font-semibold text-secondary">{prices[i].short}</p>
                   <dl className="mt-5 flex-1 space-y-5">
                     <div>
                       <dt className="font-semibold text-primary">{t('forWhomLabel')}</dt>

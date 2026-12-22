@@ -21,6 +21,8 @@ export const routing = defineRouting({
     '/services/training': { sv: '/tjanster/utbildning-och-overlamning', en: '/services/training-and-handover' },
     // Fourth service (client request 2026-12-14).
     '/services/website': { sv: '/tjanster/webbdesign', en: '/services/website-design' },
+    // Fifth service (client decision 2026-12-22).
+    '/services/chatbot': { sv: '/tjanster/ai-chattbot', en: '/services/ai-chatbot' },
     // "How it works" has its own page (client request 2026-12-12).
     '/how-it-works': { sv: '/sa-fungerar-det', en: '/how-it-works' },
     '/about': { sv: '/om-oss', en: '/about' },
@@ -33,7 +35,7 @@ export type AppLocale = (typeof routing.locales)[number];
 export type AppPathname = keyof typeof routing.pathnames;
 
 /** The service pages, in the same order as services.items in the messages. */
-export const SERVICE_PAGES = ['/services/mapping', '/services/automation', '/services/training', '/services/website'] as const satisfies readonly AppPathname[];
+export const SERVICE_PAGES = ['/services/mapping', '/services/automation', '/services/training', '/services/website', '/services/chatbot'] as const satisfies readonly AppPathname[];
 export type ServicePage = (typeof SERVICE_PAGES)[number];
 
 export const PAGES: AppPathname[] = ['/', '/services', ...SERVICE_PAGES, '/how-it-works', '/about', '/contact', '/privacy'];

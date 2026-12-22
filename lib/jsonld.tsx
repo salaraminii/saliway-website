@@ -91,8 +91,14 @@ export function founderJsonLd(locale: AppLocale, name: string): Json {
   };
 }
 
-/** One service page. */
-export function serviceJsonLd(locale: AppLocale, href: AppPathname, name: string, description: string): Json {
+/** One service page. `price` is the starting price in SEK excl. VAT (client decision 2026-12-22); none when included. */
+export function serviceJsonLd(
+  locale: AppLocale,
+  href: AppPathname,
+  name: string,
+  description: string,
+  price?: number,
+): Json {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -101,5 +107,17 @@ export function serviceJsonLd(locale: AppLocale, href: AppPathname, name: string
     url: absoluteUrl(locale, href),
     provider: { '@type': 'ProfessionalService', '@id': ORGANIZATION_ID, name: 'Saliway', url: absoluteUrl(locale, '/') },
     areaServed: { '@type': 'Country', name: 'Sweden' },
+    ...(price && {
+      offers: {
+        '@type': 'Offer',
+        url: absoluteUrl(locale, href),
+        priceSpecification: {
+          '@type': 'PriceSpecification',
+          minPrice: price,
+          priceCurrency: 'SEK',
+          valueAddedTaxIncluded: false,
+        },
+      },
+    }),
   };
 }

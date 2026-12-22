@@ -12,14 +12,21 @@ import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
 import WorkGrid, { type WorkTexts } from '@/components/WorkGrid';
 
 // One page per service (client decision 2026-12-12), extended on 2026-12-14 (client request): who it is for,
-// what you get, price and the free first call, the steps, the real examples (AI automation only), the questions,
-// the other services and the call to action. Website design is the fourth service (2026-12-14).
+// what you get, price and the free first call, the steps, the real examples (AI chatbot only), the questions,
+// the other services and the call to action. Website design is the fourth service (2026-12-14), AI chatbot the fifth
+// (2026-12-22).
 
 type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string; steps: string[]; faq: FaqItem[] };
+type Price = { short: string; long: string };
 
-/** The real examples (Sali, Culture Connect Academy) belong to AI automation; our websites belong to website design. */
-const EXAMPLE_SERVICE = '/services/automation';
+/** The real examples (Sali, Culture Connect Academy) are chatbots, so they belong to AI chatbot (client decision
+    2026-12-22); our websites belong to website design. */
+const EXAMPLE_SERVICE = '/services/chatbot';
+/** Starting prices in SEK excl. VAT, in SERVICE_PAGES order, for the JSON-LD (the texts are in services.prices). */
+const SERVICE_PRICES_SEK = [995, 2595, undefined, 3995, 2995];
+/** Training and handover has no price of its own: it is included in AI automation and AI chatbot (2026-12-22). */
+const INCLUDED_SERVICE = '/services/training';
 const WEBSITE_SERVICE = '/services/website';
 
 /** "What you get" is written as short sentences; each one becomes a line with a check. The words stay the same. */
@@ -63,6 +70,7 @@ export default async function ServicePageView({ params }: Props) {
   const examples: ExampleTexts = messages.home.examples;
   const work: WorkTexts = messages.home.work;
   const items = t.raw('items') as Service[];
+  const prices = t.raw('prices') as Price[];
   const item = items[i];
   const others = SERVICE_PAGES.map((href, j) => ({ href, j })).filter(({ j }) => j !== i);
 
@@ -109,7 +117,7 @@ export default async function ServicePageView({ params }: Props) {
               </div>
             </dl>
 
-            {/* Price and the free first call: every service starts here (no prices yet, client 2026-12-14). */}
+            {/* Starting price and delivery time (client decision 2026-12-22), and the free first call. */}
             <div className="card-soft flex flex-col justify-between gap-6 p-6 lg:p-8">
               <div className="flex items-start gap-4">
                 <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
@@ -117,7 +125,8 @@ export default async function ServicePageView({ params }: Props) {
                 </span>
                 <div>
                   <h2 className="type-h3 text-primary">{t('priceTitle')}</h2>
-                  <p className="mt-1">{t('priceText')}</p>
+                  <p className="mt-1 font-semibold text-primary">{prices[i].long}</p>
+                  {SERVICE_PAGES[i] !== INCLUDED_SERVICE && <p className="mt-2">{t('priceText')}</p>}
                 </div>
               </div>
               <Link href="/contact" className="btn-blue self-start" data-cta>
@@ -189,14 +198,22 @@ export default async function ServicePageView({ params }: Props) {
           </h2>
           <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map(({ href, j }) => (
-              <ServiceCard key={href} index={j} href={href} title={items[j].title} summary={items[j].summary} readMore={t('readMore')} />
+              <ServiceCard
+                key={href}
+                index={j}
+                href={href}
+                title={items[j].title}
+                summary={items[j].summary}
+                price={prices[j].short}
+                readMore={t('readMore')}
+              />
             ))}
           </ul>
         </div>
       </section>
 
       <FinalCta />
-      <JsonLd data={serviceJsonLd(locale, SERVICE_PAGES[i], item.title, item.summary)} />
+      <JsonLd data={serviceJsonLd(locale, SERVICE_PAGES[i], item.title, item.summary, SERVICE_PRICES_SEK[i])} />
       <JsonLd data={faqJsonLd(item.faq)} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
