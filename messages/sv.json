@@ -196,13 +196,13 @@
     "forWhomLabel": "För vem",
     "getsLabel": "Det här får du",
     "priceTitle": "Pris",
-    "priceText": "Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris.",
+    "priceText": "Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris och tidsplan.",
     "prices": [
-      { "short": "Från 995 kr · 3 dagar", "long": "Från 995 kr exkl. moms. Leverans på 3 dagar." },
-      { "short": "Från 2 595 kr · 7 dagar", "long": "Från 2 595 kr exkl. moms. Leverans på 7 dagar." },
+      { "short": "Från 995 kr", "long": "Från 995 kr exkl. moms." },
+      { "short": "Från 2 595 kr", "long": "Från 2 595 kr exkl. moms." },
       { "short": "Ingår utan extra kostnad", "long": "Ingår utan extra kostnad i AI-automatisering och AI-chattbot." },
-      { "short": "Från 3 995 kr · 10 dagar", "long": "Från 3 995 kr exkl. moms. Leverans på 10 dagar." },
-      { "short": "Från 2 995 kr · 7 dagar", "long": "Från 2 995 kr exkl. moms. Leverans på 7 dagar." }
+      { "short": "Från 3 995 kr", "long": "Från 3 995 kr exkl. moms." },
+      { "short": "Från 2 995 kr", "long": "Från 2 995 kr exkl. moms." }
     ],
     "readMore": "Läs mer",
     "otherTitle": "Fler tjänster",

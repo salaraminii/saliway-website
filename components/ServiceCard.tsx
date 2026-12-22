@@ -19,7 +19,7 @@ export default function ServiceCard({
   href: AppPathname;
   title: string;
   summary: string;
-  /** Short price line, for example "Från 995 kr · 3 dagar" (client decision 2026-12-22). */
+  /** Short price line, for example "Från 995 kr" (client decision 2026-12-22). */
   price?: string;
   readMore: string;
 }) {

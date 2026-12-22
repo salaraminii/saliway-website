@@ -13,24 +13,24 @@ Status: 0 of 224 items are waiting for approval.
 
 ### `services.priceText` — approved
 
-Why: Client decision 2026-12-22: prices on the website (replaces "no fixed price online"). The note under each price. Client approved the wording on 2026-12-22 (message: "همه چیز رو تایید میکنم").
+Why: Now ends with "pris och tidsplan" / "a price and a timeline". Client decision 2026-12-22: prices on the website (replaces "no fixed price online"). The note under each price. Client approved the wording on 2026-12-22 (message: "همه چیز رو تایید میکنم"). Update 2026-12-22: delivery times removed, because the time depends on the client and the project; client approved (answer: "بله انجامش بدم").
 
-- SV (draft): Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris.
-- EN (draft): The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price.
+- SV (draft): Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris och tidsplan.
+- EN (draft): The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price and a timeline.
 
 ### `services.prices.*.short` — approved
 
-Why: Client decision 2026-12-22: starting prices from the client's own list (USD 95 / 245 / 295 / 395), shown in SEK excl. VAT as the client chose; the client asked Claude to convert at about 10.5 SEK per USD and pick round, attractive numbers: 995, 2 595, 2 995, 3 995 kr. Delivery times from the client's list (3, 7, 7, 10 days). Training and handover is included at no extra cost (client decision 2026-12-22). Client approved the wording on 2026-12-22.
+Why: Client decision 2026-12-22: starting prices from the client's own list (USD 95 / 245 / 295 / 395), shown in SEK excl. VAT as the client chose; the client asked Claude to convert at about 10.5 SEK per USD and pick round, attractive numbers: 995, 2 595, 2 995, 3 995 kr. Delivery times from the client's list (3, 7, 7, 10 days). Training and handover is included at no extra cost (client decision 2026-12-22). Client approved the wording on 2026-12-22. Update 2026-12-22: delivery times removed, because the time depends on the client and the project; client approved (answer: "بله انجامش بدم").
 
 `services.prices.0.short`
 
-- SV (draft): Från 995 kr · 3 dagar
-- EN (draft): From SEK 995 · 3 days
+- SV (draft): Från 995 kr
+- EN (draft): From SEK 995
 
 `services.prices.1.short`
 
-- SV (draft): Från 2 595 kr · 7 dagar
-- EN (draft): From SEK 2,595 · 7 days
+- SV (draft): Från 2 595 kr
+- EN (draft): From SEK 2,595
 
 `services.prices.2.short`
 
@@ -39,27 +39,27 @@ Why: Client decision 2026-12-22: starting prices from the client's own list (USD
 
 `services.prices.3.short`
 
-- SV (draft): Från 3 995 kr · 10 dagar
-- EN (draft): From SEK 3,995 · 10 days
+- SV (draft): Från 3 995 kr
+- EN (draft): From SEK 3,995
 
 `services.prices.4.short`
 
-- SV (draft): Från 2 995 kr · 7 dagar
-- EN (draft): From SEK 2,995 · 7 days
+- SV (draft): Från 2 995 kr
+- EN (draft): From SEK 2,995
 
 ### `services.prices.*.long` — approved
 
-Why: Client decision 2026-12-22: same prices and delivery times as services.prices.*.short, with excl. VAT. Client approved the wording on 2026-12-22.
+Why: Client decision 2026-12-22: same prices and delivery times as services.prices.*.short, with excl. VAT. Client approved the wording on 2026-12-22. Update 2026-12-22: delivery times removed, because the time depends on the client and the project; client approved (answer: "بله انجامش بدم").
 
 `services.prices.0.long`
 
-- SV (draft): Från 995 kr exkl. moms. Leverans på 3 dagar.
-- EN (draft): From SEK 995 excl. VAT. Delivery in 3 days.
+- SV (draft): Från 995 kr exkl. moms.
+- EN (draft): From SEK 995 excl. VAT.
 
 `services.prices.1.long`
 
-- SV (draft): Från 2 595 kr exkl. moms. Leverans på 7 dagar.
-- EN (draft): From SEK 2,595 excl. VAT. Delivery in 7 days.
+- SV (draft): Från 2 595 kr exkl. moms.
+- EN (draft): From SEK 2,595 excl. VAT.
 
 `services.prices.2.long`
 
@@ -68,13 +68,13 @@ Why: Client decision 2026-12-22: same prices and delivery times as services.pric
 
 `services.prices.3.long`
 
-- SV (draft): Från 3 995 kr exkl. moms. Leverans på 10 dagar.
-- EN (draft): From SEK 3,995 excl. VAT. Delivery in 10 days.
+- SV (draft): Från 3 995 kr exkl. moms.
+- EN (draft): From SEK 3,995 excl. VAT.
 
 `services.prices.4.long`
 
-- SV (draft): Från 2 995 kr exkl. moms. Leverans på 7 dagar.
-- EN (draft): From SEK 2,995 excl. VAT. Delivery in 7 days.
+- SV (draft): Från 2 995 kr exkl. moms.
+- EN (draft): From SEK 2,995 excl. VAT.
 
 ### `services.items.4.gets` — approved
 
@@ -826,8 +826,8 @@ Why: Client request 2026-12-14 (UX/SEO task, Phase 3): price section on each ser
 
 Why: Client request 2026-12-14 (UX/SEO task, Phase 3): no fixed price online because it depends on the task (Sali brief, client 2026-12-10), first call 30 min free (decided), clear proposal (approved contact.firstCall). Client approved the wording on 2026-12-14.
 
-- SV (draft): Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris.
-- EN (draft): The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price.
+- SV (draft): Det första samtalet är gratis och tar 30 minuter. Efter samtalet får du ett tydligt förslag med pris och tidsplan.
+- EN (draft): The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price and a timeline.
 
 ### `services.items.*.steps.*` — approved
 

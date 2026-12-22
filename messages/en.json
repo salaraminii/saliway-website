@@ -196,13 +196,13 @@
     "forWhomLabel": "Who it is for",
     "getsLabel": "What you get",
     "priceTitle": "Price",
-    "priceText": "The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price.",
+    "priceText": "The first call is free and takes 30 minutes. After the call, you get a clear proposal with a price and a timeline.",
     "prices": [
-      { "short": "From SEK 995 · 3 days", "long": "From SEK 995 excl. VAT. Delivery in 3 days." },
-      { "short": "From SEK 2,595 · 7 days", "long": "From SEK 2,595 excl. VAT. Delivery in 7 days." },
+      { "short": "From SEK 995", "long": "From SEK 995 excl. VAT." },
+      { "short": "From SEK 2,595", "long": "From SEK 2,595 excl. VAT." },
       { "short": "Included at no extra cost", "long": "Included at no extra cost in AI automation and AI chatbot." },
-      { "short": "From SEK 3,995 · 10 days", "long": "From SEK 3,995 excl. VAT. Delivery in 10 days." },
-      { "short": "From SEK 2,995 · 7 days", "long": "From SEK 2,995 excl. VAT. Delivery in 7 days." }
+      { "short": "From SEK 3,995", "long": "From SEK 3,995 excl. VAT." },
+      { "short": "From SEK 2,995", "long": "From SEK 2,995 excl. VAT." }
     ],
     "readMore": "Read more",
     "otherTitle": "More services",
