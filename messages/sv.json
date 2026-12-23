@@ -57,7 +57,8 @@
           "Högre produktivitet"
         ]
       },
-      "cardMore": "Läs mer"
+      "cardMore": "Läs mer",
+      "intro": "Din väg in i AI börjar med en uppgift. Välj din och se vad AI gör."
     },
     "how": {
       "title": "Så fungerar det",
@@ -65,9 +66,14 @@
     },
     "services": {
       "title": "Tjänster",
-      "more": "Se alla tjänster"
+      "more": "Se alla tjänster",
+      "pricesTitle": "Tjänster och priser",
+      "note": "Priserna är exklusive moms. Du får ett tydligt förslag efter det första samtalet."
     },
     "quote": "Om AI inte är lösningen på ditt problem säger vi det ärligt.",
+    "cta": {
+      "text": "Det första samtalet är gratis och tar 30 minuter. Det binder dig inte till något."
+    },
     "about": {
       "eyebrow": "Om oss",
       "title": "Vi börjar alltid med ditt företag",
@@ -825,5 +831,131 @@
         }
       ]
     }
+  },
+  "demo": {
+    "tasks": {
+      "groupLabel": "Välj en uppgift",
+      "other": "En annan uppgift?",
+      "otherLink": "Berätta om den",
+      "example": "Exempel",
+      "approve": "Godkänn",
+      "approveNote": "Inget händer innan du godkänner.",
+      "approved": "Godkänt. Nu gör AI klart uppgiften.",
+      "approvedLink": "Gör så med din egen uppgift",
+      "ctaDefault": "Berätta om din uppgift",
+      "items": [
+        {
+          "name": "E-post",
+          "cta": "Berätta om din e-post",
+          "from": "Mejl från en kund",
+          "input": "Hej! Kan ni komma nästa vecka och titta på taket? Vi är hemma efter klockan 16.",
+          "does": "AI skriver ett svarsutkast",
+          "rows": [
+            {
+              "label": "Ämne",
+              "text": "Besök nästa vecka"
+            },
+            {
+              "label": "Svar",
+              "text": "Tack för ditt mejl. Vi kan komma nästa vecka. Passar tisdag klockan 16.30?"
+            }
+          ]
+        },
+        {
+          "name": "Fakturor",
+          "cta": "Berätta om dina fakturor",
+          "from": "Ny faktura, PDF",
+          "input": "Två sidor. Beloppet och förfallodagen står i det finstilta.",
+          "does": "AI läser och sorterar fakturan",
+          "rows": [
+            {
+              "label": "Leverantör",
+              "text": "Bygghandeln"
+            },
+            {
+              "label": "Belopp",
+              "text": "4 280 kr"
+            },
+            {
+              "label": "Förfallodag",
+              "text": "15 januari"
+            }
+          ]
+        },
+        {
+          "name": "Rapporter",
+          "cta": "Berätta om dina rapporter",
+          "from": "Veckans siffror",
+          "input": "Timmar, kostnader och klara jobb, i tre olika filer.",
+          "does": "AI skriver en kort rapport",
+          "rows": [
+            {
+              "label": "Klart",
+              "text": "Sex jobb. Två fortsätter nästa vecka."
+            },
+            {
+              "label": "Kostnader",
+              "text": "Materialet kostade mer än förra veckan."
+            },
+            {
+              "label": "Kontrollera",
+              "text": "Ett jobb saknar rapporterade timmar."
+            }
+          ]
+        },
+        {
+          "name": "Offerter",
+          "cta": "Berätta om dina offerter",
+          "from": "Dina anteckningar efter ett besök",
+          "input": "Badrum, 6 kvadratmeter. Nytt golv och nytt kakel. Start i mars.",
+          "does": "AI gör ett första utkast till offerten",
+          "rows": [
+            {
+              "label": "Arbete",
+              "text": "Ta bort gammalt golv och kakel. Lägg nytt."
+            },
+            {
+              "label": "Start",
+              "text": "Mars"
+            },
+            {
+              "label": "Pris",
+              "text": "Du fyller i det"
+            }
+          ]
+        },
+        {
+          "name": "Datainmatning",
+          "cta": "Berätta om din datainmatning",
+          "from": "Formulär från din webbplats",
+          "input": "En ny kund lämnar namn, telefonnummer och en fråga.",
+          "does": "AI flyttar uppgifterna till dina system",
+          "rows": [
+            {
+              "label": "Kundlista",
+              "text": "En ny rad"
+            },
+            {
+              "label": "Kalender",
+              "text": "Ring upp i morgon klockan 10.00"
+            },
+            {
+              "label": "Du skriver in",
+              "text": "Ingenting"
+            }
+          ]
+        }
+      ]
+    },
+    "chats": [
+      {
+        "question": "What courses do you have and how much do they cost?",
+        "answer": "Culture Connect Academy (CCA) offers English (ESL, including Business English and Survival English), exam preparation (CELPIP, IELTS, TOEFL and mock tests), French, Farsi and Accounting (QuickBooks)."
+      },
+      {
+        "question": "Sometimes we waste a lot of time searching through folders for the right information before we can even start writing a report.",
+        "answer": "A good first task could be drafting the measurement report from the project numbers you already have. This is a suggestion for our first call, not a promise."
+      }
+    ]
   }
 }

@@ -84,6 +84,10 @@ body {
     outline-color: var(--color-secondary-light);
   }
 
+  .on-blue :focus-visible {
+    outline-color: var(--color-white);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -132,6 +136,13 @@ body {
   .type-hero {
     font-size: 2.75rem;
     line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  /* Section titles on the home page (design of 2026-12-23): between type-hero and type-h2. */
+  .type-section {
+    font-size: clamp(2rem, 3.34vw, 3rem);
+    line-height: 1.12;
     font-weight: 800;
     letter-spacing: -0.03em;
   }
@@ -409,30 +420,19 @@ body {
   }
 }
 
-/* Chat button (components/ChatWidget.tsx). On mobile it moves up while the sticky
-   "Book a call" bar (components/StickyCta.tsx) is shown, so the two never overlap. */
+/* Chat button (components/ChatWidget.tsx). */
 .chat-fab {
   bottom: calc(16px + env(safe-area-inset-bottom));
-  transition: bottom 200ms;
-}
-html[data-sticky-bar="shown"] .chat-fab {
-  bottom: calc(88px + env(safe-area-inset-bottom));
 }
 /* Back-to-top button: 12 px above the 56 px chat button (components/BackToTop.tsx). */
 .back-to-top {
   bottom: calc(84px + env(safe-area-inset-bottom));
-  transition: bottom 200ms;
-}
-html[data-sticky-bar="shown"] .back-to-top {
-  bottom: calc(156px + env(safe-area-inset-bottom));
 }
 @media (min-width: 1024px) {
-  .chat-fab,
-  html[data-sticky-bar="shown"] .chat-fab {
+  .chat-fab {
     bottom: 24px;
   }
-  .back-to-top,
-  html[data-sticky-bar="shown"] .back-to-top {
+  .back-to-top {
     bottom: 92px;
   }
 }

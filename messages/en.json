@@ -57,7 +57,8 @@
           "Better Productivity"
         ]
       },
-      "cardMore": "Learn more"
+      "cardMore": "Learn more",
+      "intro": "Your way into AI starts with one task. Choose yours and see what AI does."
     },
     "how": {
       "title": "How it works",
@@ -65,9 +66,14 @@
     },
     "services": {
       "title": "Services",
-      "more": "See all services"
+      "more": "See all services",
+      "pricesTitle": "Services and prices",
+      "note": "Prices exclude VAT. You get a clear proposal after the first call."
     },
     "quote": "If AI is not the solution to your problem, we will tell you honestly.",
+    "cta": {
+      "text": "The first call is free and takes 30 minutes. It does not commit you to anything."
+    },
     "about": {
       "eyebrow": "About us",
       "title": "We always start with your business",
@@ -825,5 +831,131 @@
         }
       ]
     }
+  },
+  "demo": {
+    "tasks": {
+      "groupLabel": "Choose a task",
+      "other": "Another task?",
+      "otherLink": "Tell us about it",
+      "example": "Example",
+      "approve": "Approve",
+      "approveNote": "Nothing happens before you approve.",
+      "approved": "Approved. Now AI finishes the task.",
+      "approvedLink": "Do this with your own task",
+      "ctaDefault": "Tell us about your task",
+      "items": [
+        {
+          "name": "Emails",
+          "cta": "Tell us about your emails",
+          "from": "Email from a customer",
+          "input": "Hi! Can you visit us next week and look at the roof? We are at home after 4 pm.",
+          "does": "AI writes a draft reply",
+          "rows": [
+            {
+              "label": "Subject",
+              "text": "Visit next week"
+            },
+            {
+              "label": "Reply",
+              "text": "Thank you for your email. We can visit you next week. Does Tuesday at 16:30 work for you?"
+            }
+          ]
+        },
+        {
+          "name": "Invoices",
+          "cta": "Tell us about your invoices",
+          "from": "New invoice, PDF",
+          "input": "Two pages. The amount and the due date are in the small print.",
+          "does": "AI reads and sorts the invoice",
+          "rows": [
+            {
+              "label": "Supplier",
+              "text": "Building materials store"
+            },
+            {
+              "label": "Amount",
+              "text": "SEK 4,280"
+            },
+            {
+              "label": "Due date",
+              "text": "15 January"
+            }
+          ]
+        },
+        {
+          "name": "Reports",
+          "cta": "Tell us about your reports",
+          "from": "Numbers from the week",
+          "input": "Hours, costs and finished jobs, in three different files.",
+          "does": "AI writes a short report",
+          "rows": [
+            {
+              "label": "Finished",
+              "text": "Six jobs. Two continue next week."
+            },
+            {
+              "label": "Costs",
+              "text": "Materials cost more than last week."
+            },
+            {
+              "label": "Please check",
+              "text": "One job has no reported hours."
+            }
+          ]
+        },
+        {
+          "name": "Quotes",
+          "cta": "Tell us about your quotes",
+          "from": "Your notes after a visit",
+          "input": "Bathroom, 6 square metres. New floor and new tiles. Start in March.",
+          "does": "AI makes a first draft of the quote",
+          "rows": [
+            {
+              "label": "Work",
+              "text": "Remove the old floor and tiles. Install the new ones."
+            },
+            {
+              "label": "Start",
+              "text": "March"
+            },
+            {
+              "label": "Price",
+              "text": "You add it"
+            }
+          ]
+        },
+        {
+          "name": "Data entry",
+          "cta": "Tell us about your data entry",
+          "from": "Form from your website",
+          "input": "A new customer leaves a name, a phone number and a question.",
+          "does": "AI moves the data to your systems",
+          "rows": [
+            {
+              "label": "Customer list",
+              "text": "One new row"
+            },
+            {
+              "label": "Calendar",
+              "text": "Call back tomorrow at 10:00"
+            },
+            {
+              "label": "Your typing",
+              "text": "None"
+            }
+          ]
+        }
+      ]
+    },
+    "chats": [
+      {
+        "question": "What courses do you have and how much do they cost?",
+        "answer": "Culture Connect Academy (CCA) offers English (ESL, including Business English and Survival English), exam preparation (CELPIP, IELTS, TOEFL and mock tests), French, Farsi and Accounting (QuickBooks)."
+      },
+      {
+        "question": "Sometimes we waste a lot of time searching through folders for the right information before we can even start writing a report.",
+        "answer": "A good first task could be drafting the measurement report from the project numbers you already have. This is a suggestion for our first call, not a promise."
+      }
+    ]
   }
 }

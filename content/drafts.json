@@ -1,5 +1,13 @@
 {
   "about": "Register of every website text that is NOT copied word for word from assets/client-brief.md or assets/saliway-brand-guide.md. Each entry needs the client's approval before launch. '*' matches one key segment. Run `npm run drafts` to rebuild content/drafts-for-approval.md.",  "items": [
+    { "key": "home.hero.intro", "langs": ["sv", "en"], "basis": "Home page design \"start with a task\" (client chose it on 2026-12-23). New wording, waiting for the client's approval.", "approved": false },
+    { "key": "home.services.pricesTitle", "langs": ["sv", "en"], "basis": "Home page design \"start with a task\" (client chose it on 2026-12-23). New wording, waiting for the client's approval.", "approved": false },
+    { "key": "home.services.note", "langs": ["sv", "en"], "basis": "Home page design \"start with a task\" (client chose it on 2026-12-23). New wording, waiting for the client's approval.", "approved": false },
+    { "key": "home.cta.text", "langs": ["sv", "en"], "basis": "Home page design \"start with a task\" (client chose it on 2026-12-23). New wording, waiting for the client's approval.", "approved": false },
+    { "key": "demo.tasks.*", "langs": ["sv", "en"], "basis": "Home page design \"start with a task\" (client chose it on 2026-12-23). New wording, waiting for the client's approval.", "approved": false },
+    { "key": "demo.tasks.items.*.*", "langs": ["sv", "en"], "basis": "Sample data in the hero demo of the home page (client chose the design on 2026-12-23). Labelled Example on the page, not a real customer. Waiting for the client's approval.", "approved": false },
+    { "key": "demo.tasks.items.*.rows.*.*", "langs": ["sv", "en"], "basis": "Sample data in the hero demo of the home page (client chose the design on 2026-12-23). Labelled Example on the page, not a real customer. Waiting for the client's approval.", "approved": false },
+    { "key": "demo.chats.*.*", "langs": ["sv", "en"], "basis": "Real answers from the client's own Telegram screenshots (public/images/work/cca-telegram.png and sali-telegram.png), word for word, in English in both languages. Waiting for the client's approval.", "approved": false },
     { "key": "services.priceText", "langs": ["sv", "en"], "basis": "Now ends with \"pris och tidsplan\" / \"a price and a timeline\". Client decision 2026-12-22: prices on the website (replaces \"no fixed price online\"). The note under each price. Client approved the wording on 2026-12-22 (message: \"همه چیز رو تایید میکنم\"). Update 2026-12-22: delivery times removed, because the time depends on the client and the project; client approved (answer: \"بله انجامش بدم\").", "approved": true },
     { "key": "services.prices.*.short", "langs": ["sv", "en"], "basis": "Client decision 2026-12-22: starting prices from the client's own list (USD 95 / 245 / 295 / 395), shown in SEK excl. VAT as the client chose; the client asked Claude to convert at about 10.5 SEK per USD and pick round, attractive numbers: 995, 2 595, 2 995, 3 995 kr. Delivery times from the client's list (3, 7, 7, 10 days). Training and handover is included at no extra cost (client decision 2026-12-22). Client approved the wording on 2026-12-22. Update 2026-12-22: delivery times removed, because the time depends on the client and the project; client approved (answer: \"بله انجامش بدم\").", "approved": true },
     { "key": "services.prices.*.long", "langs": ["sv", "en"], "basis": "Client decision 2026-12-22: same prices and delivery times as services.prices.*.short, with excl. VAT. Client approved the wording on 2026-12-22. Update 2026-12-22: delivery times removed, because the time depends on the client and the project; client approved (answer: \"بله انجامش بدم\").", "approved": true },
@@ -283,6 +291,7 @@
     { "key": "notFound.home", "langs": ["sv", "en"], "basis": "404 page. No source text.", "approved": true }
   ],
   "lengthExceptions": [
+    { "key": "demo.chats.*.*", "basis": "Real chat answers, copied word for word." },
     { "key": "home.hero.lead", "basis": "Approved by the client on 2026-11-14: 21/22 words is OK for the hero text." },
     { "key": "meta.homeDescription", "basis": "Same text as home.hero.lead." }
   ]

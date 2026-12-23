@@ -2,7 +2,7 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { ArrowRight, ChevronDown, Globe, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
 import { rememberScroll } from './LanguageScroll';
 import { SERVICE_PAGES, type AppPathname } from '@/i18n/routing';
@@ -226,9 +226,8 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             // Same page, same place on it (components/LanguageScroll.tsx).
             scroll={false}
             onClick={rememberScroll}
-            className="inline-flex min-h-11 items-center gap-2 rounded-control border border-line bg-white px-3 text-sm font-medium text-muted transition-colors hover:border-secondary hover:text-secondary"
+            className="inline-flex min-h-11 items-center rounded-control px-3 text-[15px] font-medium text-ink transition-colors hover:text-secondary"
           >
-            <Globe size={16} strokeWidth={2} aria-hidden />
             {/* The name a screen reader or voice control hears starts with the visible "SV / EN",
                 then the other language's name (WCAG 2.5.3 Label in Name, audit 2026-12-15, A-01). */}
             <span>
@@ -242,14 +241,16 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
           </Link>
           <Link href="/contact" className="btn-blue">
             {labels.cta}
-            <ArrowRight size={18} strokeWidth={2} aria-hidden />
           </Link>
         </div>
       </nav>
 
-      {/* Mobile */}
-      <div className="flex items-center gap-2 lg:hidden">
-        {languageLink('inline-flex min-h-11 items-center px-2 font-medium text-ink')}
+      {/* Mobile: the blue button is always in reach here, so there is no second bar at the bottom of the screen.
+          The language switch is the last link in the menu. */}
+      <div className="flex items-center gap-1 lg:hidden">
+        <Link href="/contact" className="btn-blue whitespace-nowrap max-[339px]:hidden">
+          {labels.cta}
+        </Link>
         <button
           ref={buttonRef}
           type="button"
@@ -267,7 +268,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
         id="mobile-menu"
         ref={panelRef}
         hidden={!open}
-        className="fixed inset-x-0 top-[68px] bottom-0 z-30 overflow-y-auto overscroll-contain bg-white lg:hidden"
+        className="fixed inset-x-0 top-[77px] bottom-0 z-30 overflow-y-auto overscroll-contain bg-white lg:hidden"
       >
         <nav aria-label={labels.nav} className="px-5 pt-4 pb-10">
           <ul>
@@ -310,11 +311,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                 )}
               </Fragment>
             ))}
-            <li className="pt-8">
-              <Link href="/contact" onClick={close} className="btn-primary w-full">
-                {labels.cta}
-              </Link>
-            </li>
+            <li>{languageLink('type-h3 flex min-h-14 items-center text-primary')}</li>
           </ul>
         </nav>
       </div>

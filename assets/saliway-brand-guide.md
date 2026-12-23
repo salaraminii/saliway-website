@@ -196,6 +196,7 @@ Use these only for the stated purpose.
 |---|---|---|---|---|
 | `display` (hero H1) | 36 px | 56 px | 700 | 1.1 |
 | `h2` | 28 px | 40 px | 700 | 1.2 |
+| `section` (section titles on the home page) **[changed 2026-12-23]** | 32 px | 48 px | 800 | 1.12 |
 | `h3` | 20 px | 24 px | 600 | 1.3 |
 | `body-lg` (lead text) | 18 px | 20 px | 400 | 1.6 |
 | `body` | 16 px | 17 px | 400 | 1.65 |
@@ -354,7 +355,8 @@ Use as section headings, banners and social posts.
 - White background, 1 px `line` bottom border, sticky on scroll.
 - Left: logo (`saliway-logo-small-color.svg`, height 28–32 px), link to the home page.
 - Right: nav links (`ink`, weight 500, hover `secondary`), language switch, CTA button (desktop).
-- Mobile: menu button (minimum 44 × 44 px) opens a full-width panel. The CTA is the last item in the panel.
+- Mobile: menu button (minimum 44 × 44 px) opens a full-width panel.
+- **[changed 2026-12-23]** One flat white bar on all screens, 76 px high, with a 1 px `line` border. Logo 50 px high (with its empty space). On mobile the CTA is in the bar and the language switch is the last item in the panel.
 
 ### 9.2 Hero
 - Eyebrow (optional): "AI automation for small and medium businesses" / "AI-automatisering för små och medelstora företag".

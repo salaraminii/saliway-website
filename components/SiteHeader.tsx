@@ -15,12 +15,13 @@ export default async function SiteHeader() {
   const promo = (await getMessages()).jobs.promo;
 
   return (
-    // Mobile: full width with the orange top line. Desktop: a floating white card (client mock-up 3, 2026-12-12).
-    <header className="sticky top-0 z-40 border-t-4 border-b border-t-accent border-b-line bg-white lg:border-0 lg:bg-transparent lg:px-6 lg:pt-4">
-      <div className="mx-auto flex h-16 max-w-site items-center justify-between gap-4 px-5 lg:h-[76px] lg:rounded-2xl lg:border lg:border-line lg:bg-white lg:px-6 lg:shadow-lg">
-        {/* Logo only, no extra "Saliway" text (brand guide 3.3, rule 8). 38 px high. */}
+    // One flat white bar on all screens, 76 px high, with a thin line under it (design of 2026-12-23).
+    <header className="sticky top-0 z-40 border-b border-line bg-white">
+      <div className="mx-auto flex h-[76px] max-w-site items-center justify-between gap-3 px-5 lg:px-8">
+        {/* Logo only, no extra "Saliway" text (brand guide 3.3, rule 8). The SVG has empty space on its left side:
+            the negative margin lines the "S" up with the text below. */}
         {/* On the home page a click scrolls back to the top (components/SamePageScroll.tsx). */}
-        <Link href="/" aria-label={common('brand')} className="shrink-0 rounded-control">
+        <Link href="/" aria-label={common('brand')} className="-ml-[19px] shrink-0 rounded-control">
           <Image
             src="/brand/saliway-logo-small-color.svg"
             alt={common('brand')}
@@ -28,7 +29,7 @@ export default async function SiteHeader() {
             height={32}
             loading="eager"
             unoptimized
-            className="h-[38px] w-[114px]"
+            className="h-[50px] w-[150px]"
           />
         </Link>
         <HeaderNav

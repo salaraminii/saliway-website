@@ -8,7 +8,6 @@ import { routing } from '@/i18n/routing';
 import { getSiteUrl, isIndexable } from '@/lib/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
-import StickyCta from '@/components/StickyCta';
 import ChatWidget from '@/components/ChatWidget';
 import BackToTop from '@/components/BackToTop';
 import SamePageScroll from '@/components/SamePageScroll';
@@ -88,7 +87,6 @@ export default async function LocaleLayout({ children, params }: Props) {
             {children}
           </main>
           <SiteFooter />
-          <StickyCta label={common('ctaPrimary')} />
           <BackToTop label={common('backToTop')} />
           <SamePageScroll />
           <LanguageScroll />
