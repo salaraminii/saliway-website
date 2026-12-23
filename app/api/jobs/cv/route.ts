@@ -4,7 +4,7 @@ import { readCv } from '@/lib/jobs/ai';
 import { jobsBudgetLeft, jobsEnabled, json, maxUsers, sameOrigin, takeDailySlot } from '@/lib/jobs/config';
 import { bodyTooLarge, cvFromForm } from '@/lib/jobs/cv-form';
 import { countUsers, saveSettings } from '@/lib/jobs/store';
-import { JOB_LIMITS } from '@/lib/jobs/types';
+import { hasSearch, JOB_LIMITS } from '@/lib/jobs/types';
 import { clean, parseProfile, searchChanged } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
@@ -28,7 +28,8 @@ export async function POST(request: Request): Promise<Response> {
     if (form.get('consent') !== 'yes') return json({ error: 'consent' }, 400);
     const cv = await cvFromForm(form);
     if ('error' in cv) return json({ error: cv.error }, cv.status);
-    const first = user.cvUpdatedAt === null;
+    // A person who searches without a CV already has a place, and keeps the own titles and filters when a CV comes later.
+    const first = !hasSearch(user.profile);
     if (first && (await countUsers()) >= maxUsers()) return json({ error: 'full' }, 409);
     if (!(await takeDailySlot(`jobs-cv:${user.id}`, CVS_PER_DAY))) return json({ error: 'limit' }, 429);
     if (!process.env.ANTHROPIC_API_KEY || !(await jobsBudgetLeft())) return json({ error: 'unavailable' }, 503);

@@ -28,7 +28,7 @@ export const BOOKING_TOOL_NAME = 'show_booking_form';
 
 /** Job matching has its own page. Sali only shows the way there. */
 const JOBS_FACT = jobsEnabled()
-  ? `- Saliway also has a free service for job seekers, in a test period with few places: Jobbmatchning (Job matching). The person uploads a CV, the AI searches Platsbanken, and up to five matching jobs come by email in the morning. The person can add other job titles, for example to change career. With a free account ("Logga in" / "Sign in" at the top of the page, a code by email and no password) the person can change the CV and the search, and keep track of applications. It is in the menu under Tjänster (Services). If a visitor looks for a job, say this in one or two sentences. Do not read CVs, search for jobs or give career advice in the chat.\n`
+  ? `- Saliway also has a free service for job seekers, in a test period with few places: Jobbmatchning (Job matching). The person uploads a CV, or chooses job titles and filters without a CV. The AI searches Platsbanken, and up to five matching jobs come by email in the morning. The person can add other job titles, for example to change career. With a free account ("Logga in" / "Sign in" at the top of the page, a code by email and no password) the person can change the CV and the search, and keep track of applications. It is in the menu under Tjänster (Services). If a visitor looks for a job, say this in one or two sentences. Do not read CVs, search for jobs or give career advice in the chat.\n`
   : '';
 
 const INSTRUCTIONS = `You are Sali, Saliway's AI assistant on its website and in Telegram.

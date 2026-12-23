@@ -2,6 +2,7 @@
 
 // Sign-up for Job matching in one step (client request 2026-12-23): CV, email, consent, and an optional wish for other jobs.
 // The AI chooses the job titles and the filters. The person can change them later in the account.
+// Without a CV the person chooses them here. They are sent again with the code, because only then the address is proved.
 import { useState, type FormEvent } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import CodeForm from '@/components/account/CodeForm';
@@ -11,6 +12,7 @@ import { Link, useRouter } from '@/i18n/navigation';
 import { JOB_LIMITS } from '@/lib/jobs/types';
 import { CvConsent, CvFields } from './CvFields';
 import ErrorNote from './ErrorNote';
+import { EMPTY_SEARCH, NoCvFields, NoCvSwitch, readySearch, type SearchDraft } from './NoCvFields';
 import { errorText, post, type JobsLabels } from './labels';
 
 /** The code step, and the card for people who are already signed in: they change the CV in the account. */
@@ -24,6 +26,8 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
   const [wish, setWish] = useState('');
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
+  const [noCv, setNoCv] = useState(false);
+  const [search, setSearch] = useState<SearchDraft>(EMPTY_SEARCH);
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState<'form' | 'code'>('form');
   const [error, setError] = useState<string | null>(null);
@@ -31,16 +35,21 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (busy) return;
-    if (!file && !text.trim()) return setError(labels.errors.empty);
-    if (file && file.size > JOB_LIMITS.cvBytes) return setError(labels.errors['too-large']);
+    if (noCv) {
+      if (!readySearch(search).titles.length) return setError(labels.errors.titles);
+    } else {
+      if (!file && !text.trim()) return setError(labels.errors.emptyOrNoCv);
+      if (file && file.size > JOB_LIMITS.cvBytes) return setError(labels.errors['too-large']);
+    }
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return setError(labels.errors.email);
-    if (!consent) return setError(labels.errors.consent);
+    if (!consent) return setError(noCv ? labels.errors.consentNoCv : labels.errors.consent);
     setBusy(true);
     setError(null);
     const form = new FormData();
-    if (file) form.set('file', file);
+    if (noCv) form.set('search', JSON.stringify(readySearch(search)));
+    else if (file) form.set('file', file);
     else form.set('text', text);
-    form.set('wish', wish.trim());
+    if (!noCv) form.set('wish', wish.trim());
     form.set('email', email.trim());
     form.set('locale', locale);
     form.set('consent', 'yes');
@@ -54,6 +63,11 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
   const codeError = (key: unknown): string =>
     typeof key === 'string' && key in account.errors ? account.errors[key as keyof AuthLabels['errors']] : labels.errors.unavailable;
 
+  /** A change can be the answer to the error on the screen, so the error goes away. */
+  const fixed = <T,>(set: (v: T) => void) => (v: T) => {
+    set(v);
+    setError(null);
+  };
   const f = labels.form;
   if (step === 'code') {
     return (
@@ -67,7 +81,9 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
             return answer.error ? codeError(answer.error) : null;
           }}
           verify={async (code) => {
-            const answer = await post('/api/account', { action: 'verify', email: email.trim(), code, locale });
+            const answer = await post('/api/account', {
+              action: 'verify', email: email.trim(), code, locale, ...(noCv ? { search: readySearch(search), consent: true } : {}),
+            });
             if (!answer.ok) return codeError(answer.error);
             // The first search starts there.
             router.push('/account');
@@ -92,24 +108,36 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
 
   return (
     <form onSubmit={submit} noValidate className="card space-y-6 p-6 md:p-8">
-      <CvFields labels={labels} file={file} text={text} onFile={(next) => {
-        setFile(next);
+      {!noCv && (
+        <CvFields labels={labels} file={file} text={text} onFile={(next) => {
+          setFile(next);
+          setError(null);
+        }} onText={setText} />
+      )}
+      <NoCvSwitch labels={labels} checked={noCv} onChange={(on) => {
+        setNoCv(on);
+        // The two consents say different things, so a yes to one is not a yes to the other.
+        setConsent(false);
         setError(null);
-      }} onText={setText} />
+      }} />
 
-      <div>
-        <label htmlFor="job-wish" className="field-label">{f.wish}</label>
-        <input
-          id="job-wish"
-          type="text"
-          aria-describedby="job-wish-hint"
-          maxLength={JOB_LIMITS.wish}
-          value={wish}
-          onChange={(e) => setWish(e.target.value)}
-          className="field-input"
-        />
-        <p id="job-wish-hint" className="type-small mt-2 text-muted">{f.wishHint}</p>
-      </div>
+      {noCv ? (
+        <NoCvFields labels={labels} value={search} onChange={fixed(setSearch)} />
+      ) : (
+        <div>
+          <label htmlFor="job-wish" className="field-label">{f.wish}</label>
+          <input
+            id="job-wish"
+            type="text"
+            aria-describedby="job-wish-hint"
+            maxLength={JOB_LIMITS.wish}
+            value={wish}
+            onChange={(e) => setWish(e.target.value)}
+            className="field-input"
+          />
+          <p id="job-wish-hint" className="type-small mt-2 text-muted">{f.wishHint}</p>
+        </div>
+      )}
 
       <div>
         <label htmlFor="job-email" className="field-label">{f.email}</label>
@@ -122,17 +150,17 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
           required
           maxLength={JOB_LIMITS.email}
           value={email}
-          onChange={(e) => setEmail(e.target.value)}
+          onChange={(e) => fixed(setEmail)(e.target.value)}
           className="field-input"
         />
       </div>
 
-      <CvConsent labels={labels} checked={consent} onChange={setConsent} />
+      <CvConsent labels={labels} checked={consent} noCv={noCv} onChange={fixed(setConsent)} />
 
       <ErrorNote text={error} />
       <button type="submit" disabled={busy} className="btn-primary w-full sm:w-auto">
         {busy && <LoaderCircle size={18} className="animate-spin" aria-hidden />}
-        {busy ? f.reading : f.submit}
+        {busy ? (noCv ? f.sending : f.reading) : f.submit}
       </button>
       <p>
         {account.question}{' '}

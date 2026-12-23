@@ -4,12 +4,12 @@ import { after } from 'next/server';
 import { makeTicket, readTicket, tryCode } from '@/lib/account/codes';
 import { sendCode } from '@/lib/account/send-code';
 import { endSession, startSession } from '@/lib/account/session';
-import { jobsEnabled, json, sameOrigin, takeJobsSlot } from '@/lib/jobs/config';
+import { jobsEnabled, json, maxUsers, sameOrigin, takeJobsSlot } from '@/lib/jobs/config';
 import { readCode } from '@/lib/jobs/links';
 import { sendWelcomeMail } from '@/lib/jobs/mail';
-import { confirmUser, countAccounts, createAccount, userByEmail, userById, type JobUser } from '@/lib/jobs/store';
-import { JOB_LIMITS } from '@/lib/jobs/types';
-import { clean, parseEmail } from '@/lib/jobs/validate';
+import { applyOwnSearch, confirmUser, countAccounts, countUsers, createAccount, userByEmail, userById, type JobUser } from '@/lib/jobs/store';
+import { hasSearch, JOB_LIMITS, type OwnSearch } from '@/lib/jobs/types';
+import { clean, parseEmail, parseOwnSearch } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
@@ -34,9 +34,12 @@ export async function POST(request: Request): Promise<Response> {
   }
   const locale = body?.locale === 'en' ? ('en' as const) : ('sv' as const);
 
-  const create = async (email: string) => {
+  /** A new search takes a place in the test. If the last place went in the meantime, the account opens without a search. */
+  const placeFor = async (search: OwnSearch | null) => (search && (await countUsers()) < maxUsers() ? search : null);
+
+  const create = async (email: string, search: OwnSearch | null = null) => {
     if ((await countAccounts()) >= MAX_ACCOUNTS) return json({ error: 'full' }, 409);
-    const made = await createAccount(email, clean(body.name, JOB_LIMITS.name), locale);
+    const made = await createAccount(email, clean(body.name, JOB_LIMITS.name), locale, await placeFor(search));
     const user = made ?? (await userByEmail(email));
     if (!user) return json({ error: 'unavailable' }, 502);
     await startSession(user.id);
@@ -58,15 +61,19 @@ export async function POST(request: Request): Promise<Response> {
         if (!email) return json({ error: 'email' }, 400);
         if (!(await takeJobsSlot(request, 'account-verify', 60))) return json({ error: 'limit' }, 429);
         if (!(await tryCode(email, body.code))) return json({ error: 'code' }, 400);
+        // Only from the sign-up without a CV: the job titles and filters that the person chose there.
+        const search = body.consent === true ? parseOwnSearch(body.search) : null;
         const user = await userByEmail(email);
         if (user) {
+          const allowed = hasSearch(user.profile) ? search : await placeFor(search);
+          if (allowed) await applyOwnSearch(user, allowed, locale);
           const firstTime = await confirmUser(user.id);
           await startSession(user.id);
-          if (firstTime) welcome(user);
+          if (firstTime) welcome((await userByEmail(email)) ?? user);
           return json({ ok: true });
         }
         // No account yet. The person says yes to one first, unless the sign-up form already asked.
-        return body.consent === true ? create(email) : json({ ticket: makeTicket(email) });
+        return body.consent === true ? create(email, search) : json({ ticket: makeTicket(email) });
       }
       case 'create': {
         const email = readTicket(body.ticket);

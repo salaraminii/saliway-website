@@ -8,7 +8,7 @@ import ErrorNote from '@/components/jobs/ErrorNote';
 import { post } from '@/components/jobs/labels';
 import type { Settings } from '@/components/jobs/ProfileFields';
 import { Link, useRouter } from '@/i18n/navigation';
-import type { JobMatch } from '@/lib/jobs/types';
+import { hasSearch, type JobMatch } from '@/lib/jobs/types';
 import JobsTab from './JobsTab';
 import { panelError, type PanelLabels } from './labels';
 import Overview from './Overview';
@@ -64,7 +64,7 @@ export default function AccountPanel({ labels: t, locale }: { labels: PanelLabel
     accept(loaded);
     // The hint cookie may be gone while the session is still open.
     accountChanged();
-    if (!loaded.cvUpdatedAt || loaded.started || !loaded.active) return;
+    if (!hasSearch(loaded.profile) || loaded.started || !loaded.active) return;
     // The first search starts by itself, so the person has nothing more to do.
     setBusy('start');
     const first = await post('/api/jobs/me', { action: 'start' });
@@ -194,12 +194,13 @@ export default function AccountPanel({ labels: t, locale }: { labels: PanelLabel
     setSaved(false);
   };
   const save = async () => {
-    if (!draft.profile.titles.length && !draft.profile.ownTitles.length) return setError(t.jobs.errors.titles);
+    if (!hasSearch(draft.profile)) return setError(t.jobs.errors.titles);
     if (await act('save', draft)) setSaved(true);
   };
-  const status = !me.cvUpdatedAt ? t.state.noCv : me.active ? t.state[me.mailEvery] : t.state.paused;
-  // Without a CV there is nothing to search with and no profile yet.
-  const tabs = TABS.filter((x) => me.cvUpdatedAt || (x !== 'search' && x !== 'profile'));
+  const ready = hasSearch(me.profile);
+  const status = !ready ? t.state.noCv : me.active ? t.state[me.mailEvery] : t.state.paused;
+  // Without a CV or a job title there is nothing to change yet.
+  const tabs = TABS.filter((x) => ready || (x !== 'search' && x !== 'profile'));
   const open = tabs.includes(tab) ? tab : 'overview';
 
   return (

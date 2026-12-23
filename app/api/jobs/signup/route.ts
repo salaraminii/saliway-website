@@ -1,5 +1,7 @@
 // Job matching, sign-up in one step: the AI reads the CV and chooses the profile and the filters, then a code is
-// sent to the email address. The CV itself is never stored. The answer never says if an address is already registered.
+// sent to the email address. Without a CV the person chooses job titles and filters, and no AI is needed here: the browser
+// sends the choices again together with the code (/api/account), so nothing is stored before the address is proved.
+// The CV itself is never stored. The answer never says if an address is already registered.
 // Nothing runs until the person has given the code, so nobody can sign up somebody else for the daily emails.
 import { sendCode } from '@/lib/account/send-code';
 import { readCv } from '@/lib/jobs/ai';
@@ -7,10 +9,18 @@ import { jobsBudgetLeft, jobsEnabled, json, maxUsers, sameOrigin, takeJobsSlot }
 import { bodyTooLarge, cvFromForm } from '@/lib/jobs/cv-form';
 import { countUsers, createUser, saveSettings, userByEmail } from '@/lib/jobs/store';
 import { JOB_LIMITS } from '@/lib/jobs/types';
-import { clean, parseEmail } from '@/lib/jobs/validate';
+import { clean, parseEmail, parseOwnSearch } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
+
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
 
 export async function POST(request: Request): Promise<Response> {
   if (!jobsEnabled()) return json({ error: 'closed' }, 404);
@@ -28,17 +38,19 @@ export async function POST(request: Request): Promise<Response> {
   if (!email) return json({ error: 'email' }, 400);
   const locale = form.get('locale') === 'en' ? ('en' as const) : ('sv' as const);
 
-  const cv = await cvFromForm(form);
-  if ('error' in cv) return json({ error: cv.error }, cv.status);
+  const search = form.get('search');
+  if (typeof search === 'string' && !parseOwnSearch(parseJson(search))) return json({ error: 'titles' }, 400);
+  const cv = search === null ? await cvFromForm(form) : null;
+  if (cv && 'error' in cv) return json({ error: cv.error }, cv.status);
 
-  if (!(await takeJobsSlot(request, 'jobs-signup', 5))) return json({ error: 'limit' }, 429);
+  if (cv && !(await takeJobsSlot(request, 'jobs-signup', 5))) return json({ error: 'limit' }, 429);
 
   try {
     // The same answer for everybody when the test is full, so nobody can find out who has an account.
     if ((await countUsers()) >= maxUsers()) return json({ error: 'full' }, 409);
-    const user = await userByEmail(email);
+    const user = cv && (await userByEmail(email));
     // A confirmed person only gets a code: a stranger must not be able to change somebody's profile.
-    if (!user?.confirmed) {
+    if (cv && !user?.confirmed) {
       if (!process.env.ANTHROPIC_API_KEY || !(await jobsBudgetLeft())) return json({ error: 'unavailable' }, 503);
       const read = await readCv(cv, clean(form.get('wish'), JOB_LIMITS.wish));
       if (!read) return json({ error: 'not-cv' }, 422);

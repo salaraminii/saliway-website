@@ -3,7 +3,7 @@
 // The first page of the account: one clear next step, the way from a new job to an interview, and what is new.
 import { ArrowRight, LoaderCircle } from 'lucide-react';
 import ErrorNote from '@/components/jobs/ErrorNote';
-import { REGIONS, type JobMatch } from '@/lib/jobs/types';
+import { hasSearch, REGIONS, type JobMatch } from '@/lib/jobs/types';
 import CvForm from './CvForm';
 import { longDay, type PanelLabels } from './labels';
 import PathLine from './PathLine';
@@ -84,7 +84,7 @@ export default function Overview(props: Props) {
     </section>
   );
 
-  if (!me.cvUpdatedAt) {
+  if (!hasSearch(me.profile)) {
     return (
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-8">
         <section aria-labelledby="cv-first" className="card p-6 md:p-8">

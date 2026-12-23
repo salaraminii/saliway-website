@@ -1,12 +1,12 @@
 // The account: everything that a signed-in person can see and change. The session cookie is the key (lib/account/session.ts).
 import { currentUser, endAllSessions } from '@/lib/account/session';
-import { jobsEnabled, json, sameOrigin } from '@/lib/jobs/config';
+import { jobsEnabled, json, maxUsers, sameOrigin } from '@/lib/jobs/config';
 import { canSearchNow, runFor } from '@/lib/jobs/run';
 import {
-  addOwnJob, deleteUser, matchesOf, removeOwnJob, renewLink, saveAccount, saveSettings, setActive, touch, trackJob, userByIdOnly,
+  addOwnJob, countUsers, deleteUser, matchesOf, removeOwnJob, renewLink, saveAccount, saveSettings, setActive, touch, trackJob, userByIdOnly,
   type JobUser,
 } from '@/lib/jobs/store';
-import { JOB_LIMITS, JOB_STATUSES, MAIL_EVERY } from '@/lib/jobs/types';
+import { hasSearch, JOB_LIMITS, JOB_STATUSES, MAIL_EVERY } from '@/lib/jobs/types';
 import { clean, cleanText, parseDay, parseFilters, parseProfile, searchChanged } from '@/lib/jobs/validate';
 import { swedishDay } from '@/lib/sali/db';
 
@@ -63,7 +63,7 @@ export async function POST(request: Request): Promise<Response> {
       case 'start':
       case 'search-now': {
         const first = body.action === 'start';
-        if (!user.cvUpdatedAt) return json({ error: 'empty' }, 400);
+        if (!hasSearch(user.profile)) return json({ error: 'titles' }, 400);
         if (first ? user.lastSuccessAt : !canSearchNow(user, swedishDay())) return reload();
         const result = await runFor(user, first ? 'first' : 'extra');
         if (result.state !== 'done') return json({ error: result.state === 'busy' ? 'busy' : 'unavailable' }, 503);
@@ -97,8 +97,9 @@ export async function POST(request: Request): Promise<Response> {
       case 'save': {
         const profile = parseProfile(body.profile);
         const filters = parseFilters(body.filters);
-        if (!user.cvUpdatedAt) return json({ error: 'empty' }, 400);
-        if (!profile.titles.length && !profile.ownTitles.length) return json({ error: 'titles' }, 400);
+        if (!hasSearch(profile)) return json({ error: 'titles' }, 400);
+        // The first search without a CV: it takes a place in the test, as a first CV does.
+        if (!hasSearch(user.profile) && (await countUsers()) >= maxUsers()) return json({ error: 'full' }, 409);
         // Set here, never by the browser: the next run also looks for older ads when the search is new.
         profile.changedAt = searchChanged(user, { profile, filters }) ? new Date().toISOString() : user.profile.changedAt;
         await saveSettings(user.id, { profile, filters });

@@ -12,7 +12,7 @@ import sv from '@/messages/sv.json';
 import type { Scored } from './ai';
 import { pageLink, stopLink } from './links';
 import { markMailed, newMatchesSince, type JobUser } from './store';
-import type { JobMatch } from './types';
+import { hasSearch, type JobMatch } from './types';
 
 const TEXTS = { sv: sv.jobs.mail, en: en.jobs.mail };
 const PAGE = { sv: sv.jobs.page, en: en.jobs.page };
@@ -43,16 +43,17 @@ export function sendCodeMail(to: string, code: string, locale: AppLocale): Promi
   return sendMail({ to, ...layout(locale, mail.subject.replace('{code}', code), parts, [mailFooter.who]) });
 }
 
-export function sendWelcomeMail(user: Pick<JobUser, 'email' | 'name' | 'locale' | 'cvUpdatedAt'>): Promise<MailResult> {
+export function sendWelcomeMail(user: Pick<JobUser, 'email' | 'name' | 'locale' | 'profile'>): Promise<MailResult> {
   const { welcome: t, mailFooter } = ACCOUNT[user.locale];
-  const hasCv = user.cvUpdatedAt !== null;
+  // Ready = we can already search: with a CV, or with the job titles that the person chose.
+  const ready = hasSearch(user.profile);
   const address = senderAddress();
   const parts = [
     title(user.name ? t.title.replace('{name}', () => user.name) : t.titlePlain),
-    paragraph(hasCv ? t.intro : t.introNoCv),
+    paragraph(ready ? t.intro : t.introNoCv),
     heading(t.stepsTitle),
-    steps([...(hasCv ? [] : [t.steps.cv]), t.steps.search, t.steps.mail, t.steps.account]),
-    button(hasCv ? t.button : t.buttonCv, siteHref(getPathname({ locale: user.locale, href: '/account' }))),
+    steps([...(ready ? [] : [t.steps.cv]), t.steps.search, t.steps.mail, t.steps.account]),
+    button(ready ? t.button : t.buttonCv, siteHref(getPathname({ locale: user.locale, href: '/account' }))),
     ...(address ? [small(t.tip.replace('{address}', address))] : []),
     small(t.help),
     lines(t.regards, 'Saliway'),
@@ -99,7 +100,7 @@ export function sendDailyMail(user: JobUser, matches: Scored[]): Promise<MailRes
   const subject = matches.length === 1 ? t.dailySubjectOne : t.dailySubject.replace('{count}', String(matches.length));
   const parts = [
     title(subject),
-    paragraph(t.dailyIntro),
+    paragraph(user.cvUpdatedAt ? t.dailyIntro : t.dailyIntroNoCv),
     ...matches.map((m) => jobPart(m, user.locale)),
     button(t.dailyButton, pageLink(user.locale, user.id, user.linkVersion)),
   ];

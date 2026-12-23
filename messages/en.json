@@ -622,7 +622,7 @@
   "jobs": {
     "title": "Jobs that fit your CV",
     "metaDescription": "Upload your CV and get jobs from Platsbanken that fit you. Free during the test period.",
-    "lead": "Upload your CV, and our AI chooses the right search words and filters in Platsbanken. Every morning you get at most five jobs that fit.",
+    "lead": "Upload your CV, and our AI chooses the right search words and filters in Platsbanken. Without a CV you choose them yourself. Every morning you get at most five jobs that fit.",
     "free": "Free during the test period. We are not part of Arbetsförmedlingen.",
     "form": {
       "fileLabel": "Upload your CV",
@@ -638,7 +638,22 @@
       "email": "Your email",
       "submit": "Find jobs that fit",
       "wish": "Do you want to search for other jobs too? (optional)",
-      "wishHint": "For example if you want to change career. Write freely, and our AI finds the job titles."
+      "wishHint": "For example if you want to change career. Write freely, and our AI finds the job titles.",
+      "noCv": "Continue without a CV",
+      "noCvHint": "Choose job titles and filters yourself instead.",
+      "consentNoCv": "I agree that Saliway saves my choices and that AI uses them to find jobs.",
+      "sending": "One moment…",
+      "suggestionsTitle": "Common job titles",
+      "suggestions": [
+        { "title": "Lagerarbetare", "label": "Lagerarbetare (warehouse)" },
+        { "title": "Undersköterska", "label": "Undersköterska (assistant nurse)" },
+        { "title": "Lokalvårdare", "label": "Lokalvårdare (cleaner)" },
+        { "title": "Butikssäljare", "label": "Butikssäljare (shop assistant)" },
+        { "title": "Kundtjänstmedarbetare", "label": "Kundtjänstmedarbetare (customer service)" },
+        { "title": "IT-tekniker", "label": "IT-tekniker (IT technician)" },
+        { "title": "Lastbilschaufför", "label": "Lastbilschaufför (truck driver)" },
+        { "title": "Kock", "label": "Kock (chef)" }
+      ]
     },
     "profile": {
       "titles": "Chosen from your CV",
@@ -668,7 +683,11 @@
       "remove": "Remove {title}",
       "own": "Your own choices",
       "ownHint": "Do you want to change career or try something new? Add up to four job titles in Swedish.",
-      "ownLabel": "New job title"
+      "ownLabel": "New job title",
+      "addCounty": "Add another county",
+      "wholeCountry": "All of Sweden",
+      "licenceHint": "Without a licence we do not show jobs that require one.",
+      "searchHint": "Write up to four job titles in Swedish."
     },
     "page": {
       "startTitle": "We are looking for jobs for you",
@@ -722,14 +741,17 @@
       "full": "The test is full right now. If you already have an account, you can sign in as usual.",
       "busy": "A search is already running. Reload the page in a few minutes.",
       "link": "The link does not work. Sign in with your email instead.",
-      "unavailable": "Something went wrong. Try again in a moment."
+      "unavailable": "Something went wrong. Try again in a moment.",
+      "emptyOrNoCv": "Choose a PDF, paste the text or tick “Continue without a CV”.",
+      "consentNoCv": "We need your consent to search for you."
     },
     "mail": {
       "dailySubjectOne": "1 new job that fits you",
       "dailySubject": "{count} new jobs that fit you",
       "dailyIntro": "We found new jobs that fit your CV.",
       "dailyButton": "Open your account and mark what you applied for",
-      "dailyFooter": "In your account you can add job titles, pause the search or delete everything."
+      "dailyFooter": "In your account you can add job titles, pause the search or delete everything.",
+      "dailyIntroNoCv": "We found new jobs that match what you are looking for."
     },
     "privacy": {
       "title": "Job matching",
@@ -737,6 +759,7 @@
         "Job matching is a separate service. Here we make a profile from your CV, unlike in the contact form.",
         "Your CV is sent to Anthropic, whose AI reads it. We do not save the CV itself.",
         "The AI chooses search words and filters based on your CV, for example your county. You can change them and add your own.",
+        "You can search without a CV. Then we save the job titles and filters you choose, and AI compares only those with the ads.",
         "We save your email, your profile, your filters and the jobs we find. Everything is in our database in the EU.",
         "Every day, AI compares your profile with job ads and gives them a score. The AI does not get your email address.",
         "The score is only a suggestion for you. Employers do not see it, and you decide what to apply for.",
@@ -754,7 +777,7 @@
       "title": "Jobs that fit you, straight to your inbox",
       "text": "Upload your CV once. Our AI searches Platsbanken and emails you the jobs that fit best, at most five a day.",
       "points": [
-        "A CV and an email address are enough.",
+        "Upload a CV or choose job titles yourself.",
         "You see why each job fits you.",
         "Add other jobs if you want to change career."
       ],
@@ -765,7 +788,7 @@
       "steps": [
         {
           "title": "Upload your CV",
-          "text": "Our AI reads it and chooses job titles, county and filters."
+          "text": "Our AI reads it and chooses job titles, county and filters. Without a CV you choose them yourself."
         },
         {
           "title": "Add your own choices",
@@ -789,6 +812,10 @@
         {
           "q": "What does it cost?",
           "a": "It is free during the test period. The number of places is limited."
+        },
+        {
+          "q": "Is a CV needed?",
+          "a": "No. You can choose job titles and filters yourself. With a CV the suggestions are better, because our AI also compares your experience with the requirements."
         },
         {
           "q": "Is the CV saved?",
@@ -1013,7 +1040,7 @@
         "week": "The search is on. You get one email a week with the best jobs.",
         "never": "The search is on. New jobs appear here after nine in the morning.",
         "paused": "The search is paused.",
-        "noCv": "We start searching when you have uploaded your CV."
+        "noCv": "We start to search when you have added a CV or chosen job titles."
       },
       "pathTitle": "Your way to a new job",
       "groups": {
@@ -1038,8 +1065,8 @@
       "next": {
         "label": "Next step",
         "cv": {
-          "title": "Upload your CV",
-          "text": "Our AI reads it and chooses search words. The first search starts at once.",
+          "title": "Upload your CV or search without one",
+          "text": "Our AI reads your CV and chooses search words. You can also choose them yourself. The first search starts right away.",
           "button": "Choose CV"
         },
         "deadline": {
@@ -1147,11 +1174,15 @@
         "replace": "Change CV",
         "replaceText": "Upload a new CV when something has changed. Your own job titles, places and filters stay.",
         "submit": "Upload the CV",
-        "done": "Done. Look through the profile and correct anything that is wrong."
+        "done": "Done. Look through the profile and correct anything that is wrong.",
+        "none": "You search without a CV.",
+        "add": "Add a CV",
+        "addText": "With a CV the suggestions are better. Your job titles, places and filters stay."
       },
       "profile": {
         "title": "Your profile",
-        "text": "Our AI read this in your CV. We compare it with the ads."
+        "text": "Our AI read this in your CV. We compare it with the ads.",
+        "textNoCv": "Fill this in if you like. Then we compare it with the ads too."
       },
       "settings": {
         "name": "Your name",
@@ -1210,7 +1241,7 @@
       "steps": {
         "cv": {
           "title": "Upload your CV",
-          "text": "Our AI reads it once and chooses job titles and filters. The file itself is not saved."
+          "text": "Our AI reads it once, and the file is not saved. You can also choose job titles and filters yourself, without a CV."
         },
         "search": {
           "title": "We search every day",

@@ -48,7 +48,7 @@ export async function runFor(user: JobUser, kind: 'first' | 'daily' | 'extra'): 
       fresh.push(ad);
       if (fresh.length === MAX_ADS_FOR_AI) break;
     }
-    const matches = await scoreAds(user.profile, user.filters.licence, user.locale, fresh);
+    const matches = await scoreAds(user.profile, user.filters.licence, user.locale, fresh, user.cvUpdatedAt !== null);
     // Matches first: if saving stops half-way, the ads are compared again instead of being lost.
     await addMatches(user.id, day, matches);
     await addSeen(user.id, fresh.map((ad) => ad.id));

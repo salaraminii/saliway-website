@@ -19,6 +19,9 @@ export type JobProfile = {
   experienceYears: number;
 };
 
+/** At least one job title: then there is something to search for, with or without a CV. Same rule as the column has_search. */
+export const hasSearch = (p: Pick<JobProfile, 'titles' | 'ownTitles'>) => p.titles.length + p.ownTitles.length > 0;
+
 export type JobFilters = {
   /** County codes, see REGIONS. Empty = all of Sweden. */
   regions: string[];
@@ -32,6 +35,11 @@ export type JobFilters = {
   /** Only ads that do not require experience. */
   noExperience: boolean;
 };
+
+export const NO_FILTERS: JobFilters = { regions: [], towns: [], remote: false, worktime: 'any', licence: false, noExperience: false };
+
+/** What a person without a CV chooses in the sign-up. */
+export type OwnSearch = { titles: string[]; filters: JobFilters };
 
 /** The steps of a job in the account, in order. */
 export const JOB_STATUSES = ['new', 'saved', 'applied', 'interview', 'offer', 'rejected', 'not_relevant'] as const;

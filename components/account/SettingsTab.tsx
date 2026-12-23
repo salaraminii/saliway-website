@@ -3,7 +3,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ChevronDown, LoaderCircle } from 'lucide-react';
 import ErrorNote from '@/components/jobs/ErrorNote';
-import { JOB_LIMITS, MAIL_EVERY } from '@/lib/jobs/types';
+import { hasSearch, JOB_LIMITS, MAIL_EVERY } from '@/lib/jobs/types';
 import { download } from './files';
 import type { PanelLabels } from './labels';
 import type { Act, Me } from './types';
@@ -73,7 +73,7 @@ export default function SettingsTab({ t, me, busy, error, act }: { t: PanelLabel
         </div>
       </form>
 
-      {me.cvUpdatedAt && (
+      {hasSearch(me.profile) && (
         <Row title={me.active ? s.searchTitle : t.next.paused.title} text={me.active ? s.searchText : t.next.paused.text}>
           <button type="button" disabled={busy !== null} onClick={() => void act(me.active ? 'pause' : 'resume')} className="btn-light cursor-pointer">
             {me.active ? t.jobs.page.pause : t.next.paused.button}

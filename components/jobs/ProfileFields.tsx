@@ -6,6 +6,7 @@ import { useId, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { JOB_LIMITS, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type Worktime } from '@/lib/jobs/types';
 import { type JobsLabels } from './labels';
+import { Chips } from './SearchTitles';
 
 export type Settings = { profile: JobProfile; filters: JobFilters };
 
@@ -29,7 +30,7 @@ function ListInput({ id, value, onChange, describedBy, max }: {
   );
 }
 
-function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
+export function Check({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: ReactNode }) {
   return (
     <label className="flex min-h-11 items-center gap-3">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="h-6 w-6 shrink-0 accent-secondary" />
@@ -39,6 +40,88 @@ function Check({ checked, onChange, children }: { checked: boolean; onChange: (v
 }
 
 type Props = { labels: JobsLabels; value: Settings; onChange: (v: Settings) => void };
+
+function Select({ id, value, onChange, options }: {
+  id: string; value: string; onChange: (v: string) => void; options: (readonly [value: string, label: string])[];
+}) {
+  return (
+    <div className="relative">
+      <select id={id} className="field-input pr-12" value={value} onChange={(e) => onChange(e.target.value)}>
+        {options.map(([v, label]) => <option key={v} value={v}>{label}</option>)}
+      </select>
+      <ChevronDown size={20} strokeWidth={2} aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink" />
+    </div>
+  );
+}
+
+function Towns({ labels, towns, onChange }: { labels: JobsLabels; towns: string[]; onChange: (v: string[]) => void }) {
+  const t = labels.profile;
+  const id = useId();
+  return (
+    <div>
+      <label htmlFor={id} className="field-label">{t.towns}</label>
+      <ListInput id={id} value={towns} max={JOB_LIMITS.towns} describedBy={`${id}-hint`} onChange={onChange} />
+      <p id={`${id}-hint`} className="type-small mt-2 text-muted">{t.townsHint}</p>
+    </div>
+  );
+}
+
+function WorktimeField({ labels, value, onChange }: { labels: JobsLabels; value: Worktime; onChange: (v: Worktime) => void }) {
+  const t = labels.profile;
+  const id = useId();
+  return (
+    <div className="max-w-xs">
+      <label htmlFor={id} className="field-label">{t.worktime}</label>
+      <Select id={id} value={value} onChange={(v) => onChange(v as Worktime)} options={WORKTIMES.map((w) => [w, t.worktimes[w]] as const)} />
+    </div>
+  );
+}
+
+function FilterChecks({ labels, filters, onChange }: { labels: JobsLabels; filters: JobFilters; onChange: (f: JobFilters) => void }) {
+  const t = labels.profile;
+  return (
+    <div>
+      <Check checked={filters.remote} onChange={(remote) => onChange({ ...filters, remote })}>{t.remote}</Check>
+      <Check checked={filters.noExperience} onChange={(noExperience) => onChange({ ...filters, noExperience })}>{t.noExperience}</Check>
+      <Check checked={filters.licence} onChange={(licence) => onChange({ ...filters, licence })}>{t.licence}</Check>
+      <p className="type-small text-muted">{t.licenceHint}</p>
+    </div>
+  );
+}
+
+const countyName = (code: string) => REGIONS.find(([c]) => c === code)?.[1] ?? code;
+
+/** The filters in the sign-up without a CV: the same ones, but the counties are a list to open, so the form stays short on a phone. */
+export function ShortFilterFields({ labels, filters, onChange }: { labels: JobsLabels; filters: JobFilters; onChange: (f: JobFilters) => void }) {
+  const t = labels.profile;
+  const id = useId();
+  const { regions } = filters;
+  return (
+    <div className="space-y-6">
+      <div>
+        <label htmlFor={`${id}-county`} className="field-label">{t.where}</label>
+        <Select
+          id={`${id}-county`}
+          value=""
+          onChange={(code) => code && onChange({ ...filters, regions: [...regions, code] })}
+          options={[['', regions.length ? t.addCounty : t.wholeCountry], ...REGIONS.filter(([code]) => !regions.includes(code))]}
+        />
+        <Chips
+          titles={regions.map(countyName)}
+          remove={t.remove}
+          onRemove={(name) => {
+            const next = regions.filter((code) => countyName(code) !== name);
+            // The towns belong to the counties: without a county the field is not shown, so it must not work in secret.
+            onChange({ ...filters, regions: next, towns: next.length ? filters.towns : [] });
+          }}
+        />
+      </div>
+      {regions.length > 0 && <Towns labels={labels} towns={filters.towns} onChange={(towns) => onChange({ ...filters, towns })} />}
+      <WorktimeField labels={labels} value={filters.worktime} onChange={(worktime) => onChange({ ...filters, worktime })} />
+      <FilterChecks labels={labels} filters={filters} onChange={onChange} />
+    </div>
+  );
+}
 
 export function FilterFields({ labels, value, onChange }: Props) {
   const t = labels.profile;
@@ -79,29 +162,9 @@ export function FilterFields({ labels, value, onChange }: Props) {
         </div>
       </fieldset>
 
-      <div>
-        <label htmlFor={`${id}-towns`} className="field-label">{t.towns}</label>
-        <ListInput id={`${id}-towns`} value={filters.towns} max={JOB_LIMITS.towns} describedBy={`${id}-towns-hint`} onChange={(towns) => setFilters({ towns })} />
-        <p id={`${id}-towns-hint`} className="type-small mt-2 text-muted">{t.townsHint}</p>
-      </div>
-
-      <div>
-        <Check checked={filters.remote} onChange={(remote) => setFilters({ remote })}>{t.remote}</Check>
-        <Check checked={filters.noExperience} onChange={(noExperience) => setFilters({ noExperience })}>{t.noExperience}</Check>
-        <Check checked={filters.licence} onChange={(licence) => setFilters({ licence })}>{t.licence}</Check>
-      </div>
-
-      <div className="max-w-xs">
-        <div>
-          <label htmlFor={`${id}-worktime`} className="field-label">{t.worktime}</label>
-          <div className="relative">
-            <select id={`${id}-worktime`} className="field-input" value={filters.worktime} onChange={(e) => setFilters({ worktime: e.target.value as Worktime })}>
-              {WORKTIMES.map((w) => <option key={w} value={w}>{t.worktimes[w]}</option>)}
-            </select>
-            <ChevronDown size={20} strokeWidth={2} aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink" />
-          </div>
-        </div>
-      </div>
+      <Towns labels={labels} towns={filters.towns} onChange={(towns) => setFilters({ towns })} />
+      <FilterChecks labels={labels} filters={filters} onChange={(next) => setFilters(next)} />
+      <WorktimeField labels={labels} value={filters.worktime} onChange={(worktime) => setFilters({ worktime })} />
     </div>
   );
 }

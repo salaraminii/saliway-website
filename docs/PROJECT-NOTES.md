@@ -89,6 +89,11 @@ Free test service (client request 2026-12-23): a person uploads a CV and gets at
 - Pages: `/sv/jobbmatchning` (sign-up) and the account (see "Accounts"). `/sv/jobbmatchning/din-sida` only opens the personal links in the emails. Linked from the Services menu, the footer, the home page and the Services page (client request 2026-12-23, `components/jobs/JobsPromo.tsx`). Still `noindex` and not in the sitemap during the test. All links disappear when `JOBS_ENABLED` is not 1 (after a new deployment). Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
 - **Closed in production until `JOBS_ENABLED=1`.** The pages are static, so deploy again after you change it.
 - Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> a code by email, written on the same page -> the account opens and the first search (14 days back) starts -> one search each morning. Changing the filters in the account is optional.
+- **Without a CV** (client request 2026-12-23): the checkbox "Continue without a CV" under the CV field shows job titles (at most 4, with eight common ones to tap) and filters instead (`components/jobs/NoCvFields.tsx`). An account without a search shows the same checkbox. How it works:
+  - The titles are `ownTitles`; `cv_updated_at` stays empty. "Can we search?" is `hasSearch()` in the code and the column `has_search` in the database (worked out by the database itself): at least one job title.
+  - Nothing is stored before the address is proved: the browser sends the choices together with the code to `/api/account`. A person who already has an account keeps the CV profile and gets the new titles and filters.
+  - The AI has other instructions (`searchSystem` in `lib/jobs/ai.ts`): it can't check requirements, so it does not lower the score for them, and "Keep in mind" names the most important ones.
+  - A CV can be added later. Then the own titles, places and filters stay.
 - Two groups of job titles (client request 2026-12-23): `titles` (the AI chose them from the CV) and `ownTitles` (the person added them, in the sign-up as a free wish or in the account, at most 4). Both are searched and take turns. After a change of the search, the next run looks back 14 days again (`changedAt`).
 - Languages: only Swedish and English. The explanations have the language of the page where the person signed up.
 - Ads: the open JobSearch API of Arbetsförmedlingen (no key). One search per job title. Hard rules (deadline, driving licence, experience, hours, town) run before the AI. At most 40 ads per person and run go to the AI.
@@ -112,7 +117,7 @@ Client request 2026-12-23: a person can sign up, sign in, and has an own page. O
 - The account has five parts: overview (one next step), jobs (status, note, day of the application, own jobs, calendar file, list for the activity report), search, CV and profile, settings.
 - A new CV replaces what the AI read in the old one. The person's own titles, wish, places and filters stay. At most 5 CVs a day.
 - "Search now" is shown only after a changed search, once a day, because each search costs money.
-- Only people with a CV take one of the places in the test (`JOBS_MAX_USERS`).
+- Only people with a search (a CV or own job titles) take one of the places in the test (`JOBS_MAX_USERS`).
 
 ### Emails
 

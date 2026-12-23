@@ -622,7 +622,7 @@
   "jobs": {
     "title": "Jobb som passar ditt CV",
     "metaDescription": "Ladda upp ditt CV och få jobb från Platsbanken som passar dig. Gratis under testperioden.",
-    "lead": "Ladda upp ditt CV, så väljer vår AI rätt sökord och filter i Platsbanken. Varje morgon får du högst fem jobb som passar.",
+    "lead": "Ladda upp ditt CV, så väljer vår AI rätt sökord och filter i Platsbanken. Utan CV väljer du dem själv. Varje morgon får du högst fem jobb som passar.",
     "free": "Gratis under testperioden. Vi är inte en del av Arbetsförmedlingen.",
     "form": {
       "fileLabel": "Ladda upp ditt CV",
@@ -638,7 +638,22 @@
       "email": "Din e-post",
       "submit": "Hitta jobb som passar",
       "wish": "Vill du söka andra jobb också? (frivilligt)",
-      "wishHint": "Till exempel om du vill byta yrke. Skriv fritt, så hittar vår AI jobbtitlarna."
+      "wishHint": "Till exempel om du vill byta yrke. Skriv fritt, så hittar vår AI jobbtitlarna.",
+      "noCv": "Fortsätt utan CV",
+      "noCvHint": "Välj jobbtitlar och filter själv i stället.",
+      "consentNoCv": "Jag godkänner att Saliway sparar mina val och att AI använder dem för att hitta jobb.",
+      "sending": "Ett ögonblick…",
+      "suggestionsTitle": "Vanliga jobbtitlar",
+      "suggestions": [
+        { "title": "Lagerarbetare", "label": "Lagerarbetare" },
+        { "title": "Undersköterska", "label": "Undersköterska" },
+        { "title": "Lokalvårdare", "label": "Lokalvårdare" },
+        { "title": "Butikssäljare", "label": "Butikssäljare" },
+        { "title": "Kundtjänstmedarbetare", "label": "Kundtjänstmedarbetare" },
+        { "title": "IT-tekniker", "label": "IT-tekniker" },
+        { "title": "Lastbilschaufför", "label": "Lastbilschaufför" },
+        { "title": "Kock", "label": "Kock" }
+      ]
     },
     "profile": {
       "titles": "Valt från ditt CV",
@@ -668,7 +683,11 @@
       "remove": "Ta bort {title}",
       "own": "Dina egna val",
       "ownHint": "Vill du byta yrke eller prova något nytt? Lägg till högst fyra jobbtitlar på svenska.",
-      "ownLabel": "Ny jobbtitel"
+      "ownLabel": "Ny jobbtitel",
+      "addCounty": "Lägg till ett län till",
+      "wholeCountry": "Hela Sverige",
+      "licenceHint": "Utan körkort visar vi inte jobb som kräver det.",
+      "searchHint": "Skriv högst fyra jobbtitlar på svenska."
     },
     "page": {
       "startTitle": "Vi letar efter jobb åt dig",
@@ -722,14 +741,17 @@
       "full": "Testet är fullt just nu. Om du redan har ett konto kan du logga in som vanligt.",
       "busy": "En sökning pågår redan. Ladda om sidan om några minuter.",
       "link": "Länken fungerar inte. Logga in med din e-post i stället.",
-      "unavailable": "Något gick fel. Försök igen om en stund."
+      "unavailable": "Något gick fel. Försök igen om en stund.",
+      "emptyOrNoCv": "Välj en PDF, klistra in texten eller markera ”Fortsätt utan CV”.",
+      "consentNoCv": "Du behöver godkänna för att vi ska kunna söka åt dig."
     },
     "mail": {
       "dailySubjectOne": "1 nytt jobb som passar dig",
       "dailySubject": "{count} nya jobb som passar dig",
       "dailyIntro": "Vi har hittat nya jobb som passar ditt CV.",
       "dailyButton": "Öppna ditt konto och markera vad du har sökt",
-      "dailyFooter": "I ditt konto kan du lägga till jobbtitlar, pausa sökningen eller radera allt."
+      "dailyFooter": "I ditt konto kan du lägga till jobbtitlar, pausa sökningen eller radera allt.",
+      "dailyIntroNoCv": "Vi har hittat nya jobb som passar det du söker."
     },
     "privacy": {
       "title": "Jobbmatchningen",
@@ -737,6 +759,7 @@
         "Jobbmatchningen är en egen tjänst. Här gör vi en profil av ditt CV, till skillnad från i kontaktformuläret.",
         "Ditt CV skickas till Anthropic, vars AI läser det. Vi sparar inte själva CV:t.",
         "AI väljer sökord och filter utifrån ditt CV, till exempel ditt län. Du kan ändra dem och lägga till egna.",
+        "Du kan söka utan CV. Då sparar vi jobbtitlarna och filtren som du väljer, och AI jämför bara dem med annonserna.",
         "Vi sparar din e-post, din profil, dina filter och de jobb vi hittar. Allt ligger i vår databas inom EU.",
         "Varje dag jämför AI din profil med jobbannonser och ger dem poäng. AI får inte din e-postadress.",
         "Poängen är bara förslag till dig. Arbetsgivare ser den inte, och du bestämmer själv vad du söker.",
@@ -754,7 +777,7 @@
       "title": "Jobb som passar dig, direkt i inkorgen",
       "text": "Ladda upp ditt CV en gång. Vår AI söker i Platsbanken och mejlar de jobb som passar bäst, högst fem om dagen.",
       "points": [
-        "Ett CV och en e-postadress räcker.",
+        "Ladda upp ett CV eller välj jobbtitlar själv.",
         "Du ser varför varje jobb passar dig.",
         "Lägg till andra yrken om du vill byta bana."
       ],
@@ -765,7 +788,7 @@
       "steps": [
         {
           "title": "Ladda upp ditt CV",
-          "text": "Vår AI läser det och väljer jobbtitlar, län och filter."
+          "text": "Vår AI läser det och väljer jobbtitlar, län och filter. Utan CV väljer du dem själv."
         },
         {
           "title": "Lägg till egna val",
@@ -789,6 +812,10 @@
         {
           "q": "Vad kostar det?",
           "a": "Det är gratis under testperioden. Antalet platser är begränsat."
+        },
+        {
+          "q": "Behövs ett CV?",
+          "a": "Nej. Du kan välja jobbtitlar och filter själv. Med ett CV blir förslagen bättre, för då jämför vår AI även din erfarenhet med kraven."
         },
         {
           "q": "Sparas CV:t?",
@@ -1013,7 +1040,7 @@
         "week": "Sökningen är igång. Du får ett mejl i veckan med de bästa jobben.",
         "never": "Sökningen är igång. Nya jobb visas här efter klockan nio på morgonen.",
         "paused": "Sökningen är pausad.",
-        "noCv": "Vi börjar söka när du har laddat upp ditt CV."
+        "noCv": "Vi börjar söka när du har lagt till ett CV eller valt jobbtitlar."
       },
       "pathTitle": "Din väg till ett nytt jobb",
       "groups": {
@@ -1038,8 +1065,8 @@
       "next": {
         "label": "Nästa steg",
         "cv": {
-          "title": "Ladda upp ditt CV",
-          "text": "Vår AI läser det och väljer sökord. Den första sökningen startar direkt.",
+          "title": "Ladda upp ditt CV eller sök utan",
+          "text": "Vår AI läser ditt CV och väljer sökord. Du kan också välja dem själv. Den första sökningen startar direkt.",
           "button": "Välj CV"
         },
         "deadline": {
@@ -1147,11 +1174,15 @@
         "replace": "Byt CV",
         "replaceText": "Ladda upp ett nytt CV när något har ändrats. Dina egna jobbtitlar, platser och filter ligger kvar.",
         "submit": "Ladda upp CV:t",
-        "done": "Klart. Titta igenom profilen och ändra det som inte stämmer."
+        "done": "Klart. Titta igenom profilen och ändra det som inte stämmer.",
+        "none": "Du söker utan CV.",
+        "add": "Lägg till CV",
+        "addText": "Med ett CV blir förslagen bättre. Dina jobbtitlar, platser och filter ligger kvar."
       },
       "profile": {
         "title": "Din profil",
-        "text": "Det här läste vår AI i ditt CV. Vi jämför det med annonserna."
+        "text": "Det här läste vår AI i ditt CV. Vi jämför det med annonserna.",
+        "textNoCv": "Fyll gärna i det här. Då jämför vi det också med annonserna."
       },
       "settings": {
         "name": "Ditt namn",
@@ -1210,7 +1241,7 @@
       "steps": {
         "cv": {
           "title": "Ladda upp ditt CV",
-          "text": "Vår AI läser det en gång och väljer jobbtitlar och filter. Själva filen sparas inte."
+          "text": "Vår AI läser det en gång, och filen sparas inte. Du kan också välja jobbtitlar och filter själv, utan CV."
         },
         "search": {
           "title": "Vi letar varje dag",

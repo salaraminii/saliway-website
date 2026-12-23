@@ -39,6 +39,7 @@ export default function SearchTab({ t, me, value, onChange, dirty, busy, act, on
         <SearchTitles
           labels={t.jobs}
           profile={value.profile}
+          hasCv={me.cvUpdatedAt !== null}
           place={t.jobs.page.place.replace('{places}', places.length ? places.join(', ') : t.jobs.page.allSweden)}
           onChange={(profile) => onChange({ ...value, profile })}
         />

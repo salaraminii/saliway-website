@@ -65,11 +65,14 @@ _Avoid_: Lead alert, notification (that is the email)
 ## Job matching
 
 **Job matching**:
-The free test service that compares a CV with new job ads on Platsbanken. Swedish: "jobbmatchning". Not a part of Arbetsförmedlingen and not a recruitment service.
+The free test service that compares a CV, or the job titles that a person chose, with new job ads on Platsbanken. Swedish: "jobbmatchning". Not a part of Arbetsförmedlingen and not a recruitment service.
 _Avoid_: Job agent, recruitment
 
 **Profile**:
 What the AI read from the CV and the person checked: job titles, skills, education, certificates, languages and years. The CV itself is not kept.
+
+**Search without a CV**:
+The person chooses job titles and filters instead of giving a CV. We then do not know if the person meets the requirements, so each match names them.
 
 **Match**:
 One job ad with a score of 7 or higher for one person. At most five a day; none is also a normal result.

@@ -1,5 +1,5 @@
 // Checks everything that comes from the browser or from the AI before it is used or stored.
-import { JOB_LIMITS as L, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type Worktime } from './types';
+import { JOB_LIMITS as L, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type OwnSearch, type Worktime } from './types';
 
 type Raw = Record<string, unknown>;
 const obj = (v: unknown): Raw => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Raw) : {});
@@ -59,6 +59,13 @@ export function parseFilters(v: unknown): JobFilters {
     licence: f.licence === true,
     noExperience: f.noExperience === true,
   };
+}
+
+/** The search of a person without a CV. Null when there is no job title. */
+export function parseOwnSearch(v: unknown): OwnSearch | null {
+  const s = obj(v);
+  const titles = cleanList(s.titles, L.ownTitles, L.title);
+  return titles.length ? { titles, filters: parseFilters(s.filters) } : null;
 }
 
 /** True when the search itself is different: job titles or filters, not for example skills. */

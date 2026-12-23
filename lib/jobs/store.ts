@@ -4,8 +4,10 @@ import { db } from '@/lib/sali/db';
 import type { AppLocale } from '@/i18n/routing';
 import type { Scored } from './ai';
 import { IDLE_DAYS } from './config';
-import { parseFilters, parseProfile } from './validate';
-import { APPLIED_STATUSES, JOB_LIMITS, type JobFilters, type JobMatch, type JobProfile, type JobStatus, type MailEvery } from './types';
+import { parseFilters, parseProfile, searchChanged } from './validate';
+import {
+  APPLIED_STATUSES, JOB_LIMITS, NO_FILTERS, type JobFilters, type JobMatch, type JobProfile, type JobStatus, type MailEvery, type OwnSearch,
+} from './types';
 
 export type JobUser = {
   id: string;
@@ -20,7 +22,7 @@ export type JobUser = {
   lastRunDay: string | null;
   lastSuccessAt: string | null;
   extraRunDay: string | null;
-  /** When the CV was read. Null = the account has no CV yet, so there is nothing to search for. */
+  /** When the CV was read. Null = no CV. The person can still search with own job titles: see hasSearch() in types.ts. */
   cvUpdatedAt: string | null;
   mailEvery: MailEvery;
   lastMailDay: string | null;
@@ -87,9 +89,9 @@ export async function countAccounts(): Promise<number> {
   return count ?? 0;
 }
 
-/** People with a CV. Only they cost money, so only they take a place in the test. */
+/** People with a search. Only they cost money, so only they take a place in the test. */
 export async function countUsers(): Promise<number> {
-  const { count, error } = await table('job_users').select('id', { count: 'exact', head: true }).not('cv_updated_at', 'is', null);
+  const { count, error } = await table('job_users').select('id', { count: 'exact', head: true }).eq('has_search', true);
   check('Count users', error);
   return count ?? 0;
 }
@@ -106,11 +108,11 @@ export async function createUser(email: string, s: Settings): Promise<JobUser | 
   return toUser(data as Row);
 }
 
-/** An account without a CV. The email address is already proved with a code. Null when the account exists. */
-export async function createAccount(email: string, name: string, locale: AppLocale): Promise<JobUser | null> {
-  const empty = { locale, profile: parseProfile({}), filters: parseFilters({}) };
+/** An account without a CV, with or without an own search. The email address is already proved with a code. Null when the account exists. */
+export async function createAccount(email: string, name: string, locale: AppLocale, search: OwnSearch | null = null): Promise<JobUser | null> {
+  const start = { locale, profile: parseProfile({ ownTitles: search?.titles }), filters: search?.filters ?? NO_FILTERS };
   const { data, error } = await table('job_users')
-    .insert({ email, name, ...toRow(empty), confirmed_at: new Date().toISOString(), cv_updated_at: null })
+    .insert({ email, name, ...toRow(start), confirmed_at: new Date().toISOString(), cv_updated_at: null })
     .select(USER_COLUMNS)
     .single();
   if (error?.code === '23505') return null;
@@ -147,17 +149,29 @@ export async function renewLink(user: JobUser): Promise<void> {
   check('Renew link', error);
 }
 
-/** newCv: the profile was just read from a CV. */
+/** newCv: true when the profile was just read from a CV, false when an older CV no longer counts. */
 export async function saveSettings(id: string, s: Omit<Settings, 'locale'> & { locale?: AppLocale; newCv?: boolean }): Promise<void> {
   const { error } = await table('job_users')
     .update({
       profile: s.profile,
       filters: s.filters,
       ...(s.locale ? { locale: s.locale, explain_lang: s.locale } : {}),
-      ...(s.newCv ? { cv_updated_at: new Date().toISOString() } : {}),
+      ...(s.newCv === undefined ? {} : { cv_updated_at: s.newCv ? new Date().toISOString() : null }),
     })
     .eq('id', id);
   check('Save settings', error);
+}
+
+/**
+ * The search that a person chose in the sign-up without a CV, after the code has proved the address.
+ * Somebody who already has an account keeps the CV profile, and gets the new titles and filters.
+ * A profile from a sign-up that was never proved is thrown away: it can come from somebody else.
+ */
+export async function applyOwnSearch(user: JobUser, search: OwnSearch, locale: AppLocale): Promise<void> {
+  const profile = parseProfile({ ...(user.confirmed ? user.profile : {}), ownTitles: search.titles });
+  const next = { profile, filters: search.filters };
+  if (user.confirmed && searchChanged(user, next)) profile.changedAt = new Date().toISOString();
+  await saveSettings(user.id, user.confirmed ? next : { ...next, locale, newCv: false });
 }
 
 export async function touch(id: string): Promise<void> {
@@ -205,13 +219,13 @@ export async function releaseRun(id: string): Promise<void> {
   check('Release run', error);
 }
 
-/** People for the daily run: with a CV, confirmed, active, not done today, and not away for a long time. */
+/** People for the daily run: with a search, confirmed, active, not done today, and not away for a long time. */
 export async function usersToRun(day: string, limit: number): Promise<JobUser[]> {
   const since = new Date(Date.now() - IDLE_DAYS * 86_400_000).toISOString();
   const { data, error } = await table('job_users')
     .select(USER_COLUMNS)
     .not('confirmed_at', 'is', null)
-    .not('cv_updated_at', 'is', null)
+    .eq('has_search', true)
     .eq('active', true)
     .gte('last_seen_at', since)
     .or(`last_run_day.is.null,last_run_day.neq.${day}`)

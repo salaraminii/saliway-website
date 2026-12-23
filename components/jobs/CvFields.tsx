@@ -39,7 +39,8 @@ export function CvFields({ labels, file, text, onFile, onText }: {
   );
 }
 
-export function CvConsent({ labels, checked, onChange }: { labels: JobsLabels; checked: boolean; onChange: (v: boolean) => void }) {
+/** noCv: the person chose job titles and filters instead, so there is nothing to say about a CV. */
+export function CvConsent({ labels, checked, noCv = false, onChange }: { labels: JobsLabels; checked: boolean; noCv?: boolean; onChange: (v: boolean) => void }) {
   const f = labels.form;
   return (
     <div className="flex items-start gap-3">
@@ -48,17 +49,17 @@ export function CvConsent({ labels, checked, onChange }: { labels: JobsLabels; c
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        aria-describedby="cv-consent-hint"
+        aria-describedby={noCv ? undefined : 'cv-consent-hint'}
         className="mt-0.5 h-6 w-6 shrink-0 accent-secondary"
       />
       <div>
-        <label htmlFor="cv-consent">{f.consent}</label>{' '}
+        <label htmlFor="cv-consent">{noCv ? f.consentNoCv : f.consent}</label>{' '}
         <Link href="/privacy" target="_blank" rel="noopener" className="link inline-flex items-center gap-1">
           {f.privacyLink}
           <span className="sr-only"> {f.newTab}</span>
           <ExternalLink size={16} strokeWidth={2} aria-hidden />
         </Link>
-        <p id="cv-consent-hint" className="type-small mt-2 text-muted">{f.consentHint}</p>
+        {!noCv && <p id="cv-consent-hint" className="type-small mt-2 text-muted">{f.consentHint}</p>}
       </div>
     </div>
   );
