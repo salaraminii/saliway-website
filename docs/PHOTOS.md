@@ -28,7 +28,7 @@ Google does not lower a page because its photos are also on other websites. Such
 - `website-design-sali-foods.jpg`: our website for Sali Foods is on the screen, and the name of the maker of the laptop is removed.
 - `ai-chatbot-sali-on-phone.jpg`: a real question and answer from Sali is on the screen. The light symbol (a speech bubble with a face) is our own drawing, and the blue is the brand blue.
 - `man-at-desk-with-three-screens.jpg`: the hair is a little lighter, the wall is darker, and the name of the maker of the laptop is removed. The man is seen from behind.
-- `salar-amini-saliway-founder.jpg` (in `public/images`): the founder photo with more wall on the left and right, so a wide frame does not cut the head. The person is not changed.
+- `salar-amini-founder-of-saliway.jpg` (in `public/images`): the founder photo with more wall on the left and right, so a wide frame does not cut the head. The person is not changed.
 
 ## Add or change a photo
 

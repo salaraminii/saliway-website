@@ -89,7 +89,7 @@ export default async function HomePage({ params }: Props) {
         {/* The photo has extra wall on the left and right, so a wide box never cuts the head or the tie. */}
         <div className="shot relative aspect-square md:aspect-auto md:min-h-[440px] lg:min-h-[max(500px,20vw)]">
           <Image
-            src="/images/salar-amini-saliway-founder.jpg"
+            src="/images/salar-amini-founder-of-saliway.jpg"
             alt={common('founderName')}
             fill
             sizes="(min-width: 2560px) 42vw, (min-width: 768px) 1050px, 210vw"

@@ -61,8 +61,10 @@ export async function POST(request: Request): Promise<Response> {
     return stopResponse('limit');
   }
   if (!process.env.ANTHROPIC_API_KEY) return stopResponse('unavailable');
-  if (!(await budgetLeft())) return stopResponse('unavailable');
-  if (!(await takeIpSlot(hashIp(clientIp(request.headers))))) {
+  // Both at the same time, so the answer starts sooner.
+  const [budget, slot] = await Promise.all([budgetLeft(), takeIpSlot(hashIp(clientIp(request.headers)))]);
+  if (!budget) return stopResponse('unavailable');
+  if (!slot) {
     await count('web', { limit_hits: 1 });
     return stopResponse('limit');
   }
