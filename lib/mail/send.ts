@@ -7,7 +7,8 @@ import { Resend } from 'resend';
 import { LOGO, LOGO_PNG_BASE64 } from './logo';
 
 export type MailResult = 'sent' | 'failed' | 'not-configured';
-export type Mail = { to: string; subject: string; text: string; html: string; headers?: Record<string, string> };
+/** `name`: the person's own name, if we know it. An email to "Sara <sara@…>" looks less like spam than one to an address only. */
+export type Mail = { to: string; name?: string | null; subject: string; text: string; html: string; headers?: Record<string, string> };
 
 /** Resend's own test address reaches only the account owner, so it does not count as a sender. */
 const ownDomain = () => {
@@ -21,29 +22,36 @@ const gmail = () => {
   return user && pass ? { user, pass } : null;
 };
 
+/** A name can hold no characters that mean something in an email header. */
+const plainName = (name?: string | null) => (name ?? '').replace(/["<>\\,;:@\r\n]+/g, ' ').trim();
+/** The logo goes with an email only if the email shows it. */
+const showsLogo = (mail: Pick<Mail, 'html'>) => mail.html.includes(`cid:${LOGO.cid}`);
+
 /** The address that people see and can answer to. */
 export const senderAddress = (): string | null => ownDomain()?.match(/<([^>]+)>$/)?.[1] ?? ownDomain() ?? gmail()?.user ?? null;
 
-async function viaResend(from: string, mail: Mail): Promise<boolean> {
+async function viaResend(from: string, { name, ...mail }: Mail): Promise<boolean> {
   const { error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
     from,
     ...mail,
+    to: plainName(name) ? `"${plainName(name)}" <${mail.to}>` : mail.to,
     ...(gmail() ? { replyTo: gmail()!.user } : {}),
-    attachments: [{ filename: 'saliway.png', content: LOGO_PNG_BASE64, contentId: LOGO.cid, contentType: 'image/png' }],
+    attachments: showsLogo(mail) ? [{ filename: 'saliway.png', content: LOGO_PNG_BASE64, contentId: LOGO.cid, contentType: 'image/png' }] : [],
   });
   if (error) console.error('[mail] Resend failed:', error.message);
   return !error;
 }
 
-async function viaGmail(auth: { user: string; pass: string }, mail: Mail): Promise<boolean> {
+async function viaGmail(auth: { user: string; pass: string }, { name, ...mail }: Mail): Promise<boolean> {
   try {
     const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth });
     await transport.sendMail({
       from: { name: 'Saliway', address: auth.user },
       ...mail,
-      attachments: [
-        { filename: 'saliway.png', content: LOGO_PNG_BASE64, encoding: 'base64', cid: LOGO.cid, contentType: 'image/png', contentDisposition: 'inline' },
-      ],
+      to: plainName(name) ? { name: plainName(name), address: mail.to } : mail.to,
+      attachments: showsLogo(mail)
+        ? [{ filename: 'saliway.png', content: LOGO_PNG_BASE64, encoding: 'base64', cid: LOGO.cid, contentType: 'image/png', contentDisposition: 'inline' }]
+        : [],
     });
     return true;
   } catch (err) {

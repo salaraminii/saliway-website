@@ -57,7 +57,7 @@ export function sendWelcomeMail(user: Pick<JobUser, 'email' | 'name' | 'locale' 
     small(t.help),
     lines(t.regards, 'Saliway'),
   ];
-  return sendMail({ to: user.email, ...layout(user.locale, t.subject, parts, [t.why, mailFooter.who]) });
+  return sendMail({ to: user.email, name: user.name, ...layout(user.locale, t.subject, parts, [t.why, mailFooter.who], true) });
 }
 
 /** A saved job in the shape that the email needs. */
@@ -105,6 +105,7 @@ export function sendDailyMail(user: JobUser, matches: Scored[]): Promise<MailRes
   ];
   return sendMail({
     to: user.email,
+    name: user.name,
     ...layout(user.locale, subject, parts, [t.dailyFooter, ACCOUNT[user.locale].mailFooter.who]),
     headers: {
       'List-Unsubscribe': `<${stopLink(user.id, user.linkVersion)}>`,
