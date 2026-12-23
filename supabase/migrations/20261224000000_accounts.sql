@@ -15,6 +15,8 @@ alter table public.job_matches
   add column if not exists note text not null default '' check (char_length(note) <= 1000),
   add column if not exists applied_on date,
   add column if not exists own boolean not null default false;
+-- Jobs that were marked before this day existed: the day when we found them (the service is one day old).
+update public.job_matches set applied_on = day where status = 'applied' and applied_on is null;
 alter table public.job_matches alter column score drop not null; -- an own job has no score
 alter table public.job_matches drop constraint if exists job_matches_url_check;
 alter table public.job_matches add constraint job_matches_url_check check (url like 'https://%' or (own and url = ''));
