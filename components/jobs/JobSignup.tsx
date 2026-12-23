@@ -24,7 +24,6 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
   const [wish, setWish] = useState('');
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState('');
   const [busy, setBusy] = useState(false);
   const [step, setStep] = useState<'form' | 'code'>('form');
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +44,6 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
     form.set('email', email.trim());
     form.set('locale', locale);
     form.set('consent', 'yes');
-    form.set('website', website);
     const answer = await post('/api/jobs/signup', form);
     setBusy(false);
     if (!answer.ok) return setError(errorText(labels, answer.error));
@@ -130,10 +128,6 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
       </div>
 
       <CvConsent labels={labels} checked={consent} onChange={setConsent} />
-
-      <div className="honeypot" aria-hidden="true">
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-      </div>
 
       <ErrorNote text={error} />
       <button type="submit" disabled={busy} className="btn-primary w-full sm:w-auto">

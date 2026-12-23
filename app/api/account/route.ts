@@ -47,8 +47,6 @@ export async function POST(request: Request): Promise<Response> {
   try {
     switch (body?.action) {
       case 'code': {
-        // Hidden field that only scripts fill in.
-        if (body.website) return json({ ok: true });
         const email = parseEmail(body.email);
         if (!email) return json({ error: 'email' }, 400);
         const result = await sendCode(request, email, locale);

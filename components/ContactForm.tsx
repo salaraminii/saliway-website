@@ -271,9 +271,10 @@ export default function ContactForm({ labels, locale, linkedinUrl, replyNote }: 
         {errorText('consent')}
       </div>
 
-      {/* Anti-spam field (brief 12). Hidden from people and screen readers. */}
+      {/* Anti-spam field (brief 12). Hidden from people and screen readers. A checkbox, because the autofill of phones
+          fills hidden text fields too, and then a real person looks like a script (2026-12-23). */}
       <div className="honeypot" aria-hidden="true">
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" defaultValue="" />
+        <input type="checkbox" name="extra-check" tabIndex={-1} autoComplete="off" />
       </div>
 
       {state.status === 'failed' && (

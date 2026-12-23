@@ -23,8 +23,6 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return json({ error: 'bad-request' }, 400);
   }
-  // Hidden field that only scripts fill in.
-  if (form.get('website')) return json({ ok: true });
   if (form.get('consent') !== 'yes') return json({ error: 'consent' }, 400);
   const email = parseEmail(form.get('email'));
   if (!email) return json({ error: 'email' }, 400);

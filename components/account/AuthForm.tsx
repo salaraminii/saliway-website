@@ -20,7 +20,6 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [consent, setConsent] = useState(false);
-  const [website, setWebsite] = useState('');
   const [ticket, setTicket] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +59,7 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
   async function askCode(): Promise<boolean> {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return fail('email');
     if (mode === 'up' && !consent) return fail('consent');
-    return (await send({ action: 'code', email: email.trim(), website })) !== null;
+    return (await send({ action: 'code', email: email.trim() })) !== null;
   }
 
   /** For the code step: the error text, or null. */
@@ -165,9 +164,6 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
           </div>
           {mode === 'up' && nameField}
           {mode === 'up' && consentField}
-          <div className="honeypot" aria-hidden="true">
-            <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-          </div>
           <ErrorNote text={error} />
           {button(t.submit)}
           <p>

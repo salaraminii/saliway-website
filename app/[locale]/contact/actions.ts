@@ -14,10 +14,10 @@ import { takeFormSlot } from '@/lib/form-limit';
  * Only when both fail does the visitor see the error message.
  */
 export async function submitConsultation(_prev: FormState, formData: FormData): Promise<FormState> {
-  // Honeypot: real visitors never fill this hidden field.
-  const honeypot = formData.get('website');
-  if (typeof honeypot === 'string' && honeypot.trim() !== '') {
-    return { status: 'success', errors: {} };
+  // Honeypot: real visitors never tick this hidden box. If it happens anyway, the visitor sees that nothing was sent.
+  if (formData.get('extra-check') !== null) {
+    console.warn('[consultation] The hidden box was ticked; request not sent.');
+    return { status: 'failed', errors: {} };
   }
 
   const { data, errors } = validateConsultation(formData);
