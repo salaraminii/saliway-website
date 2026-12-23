@@ -17,6 +17,7 @@ async function ask(
   content: Anthropic.MessageParam['content'],
   schema: Record<string, unknown>,
   timeout: number,
+  effort: 'low' | 'medium' = 'low',
 ): Promise<Record<string, unknown>> {
   const client = new Anthropic({ maxRetries: 1, timeout });
   const message = await client.messages.create({
@@ -24,7 +25,7 @@ async function ask(
     max_tokens: 8000,
     system,
     messages: [{ role: 'user', content }],
-    output_config: { effort: 'low', format: { type: 'json_schema', schema } },
+    output_config: { effort, format: { type: 'json_schema', schema } },
   });
   await addJobsSpend(costMicroUsd(message.usage));
   if (message.stop_reason !== 'end_turn') throw new Error(`AI answer stopped: ${message.stop_reason}`);
@@ -96,15 +97,18 @@ Score each ad from 1 to 10:
 - 1-3: a different kind of job.
 
 Rules:
-- An ad that requires something the profile does not show (a legitimation, a degree, a certificate, a licence or clearly more years of experience) gets 6 or lower.
+- First list what is missing: every must-have requirement that the profile does not show, for example a language (such as fluent Finnish), a legitimation, a degree, a certificate, a licence, own car or clearly more years of experience. If anything is missing, the score is 6 or lower and the ad is not returned.
+- Common soft skills (service-minded, careful, flexible) and documents to attach are not missing requirements.
 - "looking for" in the profile weighs more than earlier jobs: many people want to change career. Must-have requirements still count.
 - "Meriterande" means nice to have, not required.
-- Judge only by requirements and tasks. Never use or guess gender, age, origin, religion, health or family.
+- Judge only by requirements and tasks. Never use, guess or mention gender, age, origin, religion, health, physical ability or family.
+- State only facts that are written in the profile or in the ad. Never add a fact, such as access to a car.
 - Return only ads with a score of ${MIN_SCORE} or higher, best first, at most ${MAX_MATCHES}. An empty list is a good answer when nothing fits. Do not raise a score to fill the list.
 
 For each returned ad:
 - id: copied exactly.
-- reason: 1 or 2 short sentences in ${LANGUAGE[lang]}: which facts in the profile match which requirements. Speak to the person as "you". Keep job titles and product names in the original language.
+- missing: the missing must-have requirements, in English. An empty list for every ad that you return.
+- reason: 1 or 2 short sentences in ${LANGUAGE[lang]}: which facts in the profile match which requirements. Speak to the person as "you". Only job titles and product names stay in the original language; translate all other words.
 - gap: 1 short sentence in ${LANGUAGE[lang]} about the most important thing that is missing or uncertain. Empty string if there is none.
 - swedish: the Swedish level that the ad requires. "fluent", "basic", "english_ok" (the ad says that English is enough) or "unclear".
 - workplace: "onsite", "hybrid", "remote" or "unclear", only from the ad text.
@@ -120,9 +124,10 @@ const MATCH_SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['id', 'score', 'reason', 'gap', 'swedish', 'workplace'],
+        required: ['id', 'missing', 'score', 'reason', 'gap', 'swedish', 'workplace'],
         properties: {
           id: { type: 'string' },
+          missing: strings,
           score: { type: 'integer' },
           reason: { type: 'string' },
           gap: { type: 'string' },
@@ -136,7 +141,7 @@ const MATCH_SCHEMA = {
 
 export type Scored = { ad: Ad; score: number; reason: string; gap: string; swedish: SwedishLevel; workplace: Workplace };
 
-/** Checks the AI answer: only ads we sent, no doubles, only good scores, at most MAX_MATCHES. */
+/** Checks the AI answer: only ads we sent, no doubles, only good scores, nothing missing, at most MAX_MATCHES. */
 export function pickMatches(raw: unknown, ads: Ad[]): Scored[] {
   if (!Array.isArray(raw)) return [];
   const left = new Map(ads.map((ad) => [ad.id, ad]));
@@ -146,6 +151,7 @@ export function pickMatches(raw: unknown, ads: Ad[]): Scored[] {
     const ad = left.get(String(m.id));
     const score = Math.round(Number(m.score));
     if (!ad || !(score >= MIN_SCORE && score <= 10)) continue;
+    if (Array.isArray(m.missing) && m.missing.length > 0) continue;
     left.delete(ad.id);
     out.push({
       ad,
@@ -185,9 +191,12 @@ export async function scoreAds(profile: JobProfile, licence: boolean, lang: Expl
   }));
   const answer = await ask(
     matchSystem(lang),
-    `<profile>\n${JSON.stringify(person)}\n</profile>\n\n<ads>\n${JSON.stringify(list)}\n</ads>`,
+    `<profile>\n${JSON.stringify(person)}\n</profile>\n\n<ads>\n${JSON.stringify(list)}\n</ads>
+
+Write every "reason" and "gap" in ${LANGUAGE[lang]}, also when the ad is in Swedish.`,
     MATCH_SCHEMA,
-    80_000,
+    100_000,
+    'medium',
   );
   return pickMatches(answer.matches, ads);
 }
