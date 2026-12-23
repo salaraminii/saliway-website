@@ -637,8 +637,6 @@
       "textToggle": "Paste text instead",
       "email": "Your email",
       "submit": "Find jobs that fit",
-      "doneTitle": "Check your email",
-      "doneText": "We sent a link to {email}. Click it, and the search starts at once. Please check the spam folder too.",
       "wish": "Do you want to search for other jobs too? (optional)",
       "wishHint": "For example if you want to change career. Write freely, and our AI finds the job titles."
     },
@@ -721,16 +719,12 @@
       "titles": "Add at least one job title.",
       "email": "Check that the email address is correct.",
       "limit": "You have tried too many times today. Try again tomorrow.",
-      "full": "The test is full right now. If you already have an account, we sent your link.",
+      "full": "The test is full right now. If you already have an account, you can sign in as usual.",
       "busy": "A search is already running. Reload the page in a few minutes.",
       "link": "The link does not work. Sign in with your email instead.",
       "unavailable": "Something went wrong. Try again in a moment."
     },
     "mail": {
-      "linkSubject": "Your link to job matching",
-      "linkIntro": "Click the link, and we start to look for jobs that fit your CV.",
-      "linkButton": "Show the jobs",
-      "linkFooter": "If you did not ask for this, you can ignore this email. The details are then deleted after two days.",
       "dailySubjectOne": "1 new job that fits you",
       "dailySubject": "{count} new jobs that fit you",
       "dailyIntro": "We found new jobs that fit your CV.",
@@ -969,7 +963,8 @@
       "title": "Enter the code from the email",
       "text": "We have sent six digits to {email}.",
       "label": "Six-digit code",
-      "hint": "The code is valid for ten minutes. Please check your spam folder too.",
+      "hint": "The code is valid for ten minutes.",
+      "spam": "Can’t find the email? Check your spam folder. Mark it as “Not spam” to help the next one reach your inbox.",
       "submit": "Continue",
       "again": "Send a new code",
       "sent": "A new code is on its way.",
@@ -1198,8 +1193,44 @@
     },
     "mail": {
       "subject": "{code} is your Saliway code",
-      "intro": "Enter this code on the website to sign in:",
-      "footer": "The code is valid for ten minutes. If you did not ask for it, you can ignore this email."
+      "title": "Your sign-in code",
+      "intro": "Hi! Enter this code on the website to sign in to your account.",
+      "footer": "The code is valid for ten minutes. Do not share it with anyone. If you did not ask for it, you can ignore this email."
+    },
+    "mailFooter": {
+      "who": "Saliway, Örebro, Sweden"
+    },
+    "welcome": {
+      "subject": "Welcome to Saliway",
+      "title": "Welcome, {name}!",
+      "titlePlain": "Welcome!",
+      "intro": "Thank you for signing up with Saliway. From now on we look for jobs for you, so you can spend your time on your applications.",
+      "introNoCv": "Thank you for signing up with Saliway. One step is left, and then we look for jobs for you every day.",
+      "stepsTitle": "How it works",
+      "steps": {
+        "cv": {
+          "title": "Upload your CV",
+          "text": "Our AI reads it once and chooses job titles and filters. The file itself is not saved."
+        },
+        "search": {
+          "title": "We search every day",
+          "text": "Our AI compares new ads on Platsbanken with your profile and chooses up to five that fit."
+        },
+        "mail": {
+          "title": "You get the jobs by email",
+          "text": "The email comes after nine in the morning and shows why each job fits you. If we find nothing good, we send nothing."
+        },
+        "account": {
+          "title": "You have everything in one place",
+          "text": "In your account you save jobs, write notes and see what you have applied for. You also change your search there."
+        }
+      },
+      "button": "Open your account",
+      "buttonCv": "Upload your CV",
+      "tip": "Tip: Add {address} to your contacts. This helps our emails reach your inbox.",
+      "help": "Do you have a question? Reply to this email, and we will help you.",
+      "regards": "Kind regards",
+      "why": "You get this email once, because you signed up with Saliway."
     },
     "privacy": {
       "title": "Your account",

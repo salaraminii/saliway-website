@@ -1,21 +1,27 @@
 // Accounts: sign in, create an account and sign out. No passwords: a code by email, or the personal link in our emails.
 // Asking for a code gives the same answer for every address, so nobody can find out who has an account.
-import { dropCode, makeTicket, newCode, readTicket, tryCode } from '@/lib/account/codes';
+import { after } from 'next/server';
+import { makeTicket, readTicket, tryCode } from '@/lib/account/codes';
+import { sendCode } from '@/lib/account/send-code';
 import { endSession, startSession } from '@/lib/account/session';
-import { jobsEnabled, json, sameOrigin, takeDailySlot, takeJobsSlot } from '@/lib/jobs/config';
+import { jobsEnabled, json, sameOrigin, takeJobsSlot } from '@/lib/jobs/config';
 import { readCode } from '@/lib/jobs/links';
-import { sendCodeMail } from '@/lib/jobs/mail';
-import { confirmUser, countAccounts, createAccount, userByEmail, userById } from '@/lib/jobs/store';
+import { sendWelcomeMail } from '@/lib/jobs/mail';
+import { confirmUser, countAccounts, createAccount, userByEmail, userById, type JobUser } from '@/lib/jobs/store';
 import { JOB_LIMITS } from '@/lib/jobs/types';
 import { clean, parseEmail } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 30;
 
-/** Gmail sends at most 500 emails a day, and the daily job emails need room too. */
-const CODES_PER_DAY = 250;
-const CODES_PER_EMAIL = 8;
 const MAX_ACCOUNTS = 1000;
+
+/** Sent after the answer, so nobody waits for it. If it fails, the account works anyway. */
+const welcome = (user: JobUser) =>
+  after(async () => {
+    const result = await sendWelcomeMail(user);
+    if (result !== 'sent') console.error('[account] Welcome email:', result);
+  });
 
 export async function POST(request: Request): Promise<Response> {
   if (!jobsEnabled()) return json({ error: 'closed' }, 404);
@@ -30,9 +36,11 @@ export async function POST(request: Request): Promise<Response> {
 
   const create = async (email: string) => {
     if ((await countAccounts()) >= MAX_ACCOUNTS) return json({ error: 'full' }, 409);
-    const user = (await createAccount(email, clean(body.name, JOB_LIMITS.name), locale)) ?? (await userByEmail(email));
+    const made = await createAccount(email, clean(body.name, JOB_LIMITS.name), locale);
+    const user = made ?? (await userByEmail(email));
     if (!user) return json({ error: 'unavailable' }, 502);
     await startSession(user.id);
+    if (made) welcome(made);
     return json({ ok: true });
   };
 
@@ -43,15 +51,8 @@ export async function POST(request: Request): Promise<Response> {
         if (body.website) return json({ ok: true });
         const email = parseEmail(body.email);
         if (!email) return json({ error: 'email' }, 400);
-        if (!(await takeJobsSlot(request, 'account-code', 15))) return json({ error: 'limit' }, 429);
-        if (!(await takeDailySlot(`account-code-to:${email}`, CODES_PER_EMAIL))) return json({ error: 'limit' }, 429);
-        if (!(await takeDailySlot('account-code-all', CODES_PER_DAY))) return json({ error: 'unavailable' }, 503);
-        const code = await newCode(email);
-        // Null: a code was sent less than a minute ago, and it still works.
-        if (code && (await sendCodeMail(email, code, locale)) !== 'sent') {
-          await dropCode(email);
-          return json({ error: 'unavailable' }, 502);
-        }
+        const result = await sendCode(request, email, locale);
+        if (result !== 'ok') return json({ error: result }, result === 'limit' ? 429 : 502);
         return json({ ok: true });
       }
       case 'verify': {
@@ -61,8 +62,9 @@ export async function POST(request: Request): Promise<Response> {
         if (!(await tryCode(email, body.code))) return json({ error: 'code' }, 400);
         const user = await userByEmail(email);
         if (user) {
-          await confirmUser(user.id);
+          const firstTime = await confirmUser(user.id);
           await startSession(user.id);
+          if (firstTime) welcome(user);
           return json({ ok: true });
         }
         // No account yet. The person says yes to one first, unless the sign-up form already asked.
@@ -79,8 +81,9 @@ export async function POST(request: Request): Promise<Response> {
         const code = readCode('page', body.k);
         const user = code && (await userById(code.id, code.version));
         if (!user) return json({ error: 'link' }, 401);
-        await confirmUser(user.id);
+        const firstTime = await confirmUser(user.id);
         await startSession(user.id);
+        if (firstTime) welcome(user);
         return json({ ok: true });
       }
       case 'sign-out':

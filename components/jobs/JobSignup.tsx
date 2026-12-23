@@ -2,20 +2,23 @@
 
 // Sign-up for Job matching in one step (client request 2026-12-23): CV, email, consent, and an optional wish for other jobs.
 // The AI chooses the job titles and the filters. The person can change them later in the account.
-import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CircleCheck, LoaderCircle } from 'lucide-react';
-import { useSignedIn } from '@/components/account/useSignedIn';
-import { Link } from '@/i18n/navigation';
+import { useState, type FormEvent } from 'react';
+import { LoaderCircle } from 'lucide-react';
+import CodeForm from '@/components/account/CodeForm';
+import type { AuthLabels } from '@/components/account/labels';
+import { accountChanged, useSignedIn } from '@/components/account/useSignedIn';
+import { Link, useRouter } from '@/i18n/navigation';
 import { JOB_LIMITS } from '@/lib/jobs/types';
 import { CvConsent, CvFields } from './CvFields';
 import ErrorNote from './ErrorNote';
 import { errorText, post, type JobsLabels } from './labels';
 
-/** For people who already have an account: they change the CV there. */
-type AccountTexts = { title: string; text: string; button: string; question: string; signIn: string };
+/** The code step, and the card for people who are already signed in: they change the CV in the account. */
+type AccountTexts = Pick<AuthLabels, 'code' | 'errors'> & { title: string; text: string; button: string; question: string; signIn: string };
 
 export default function JobSignup({ labels, account, locale }: { labels: JobsLabels; account: AccountTexts; locale: 'sv' | 'en' }) {
   const signedIn = useSignedIn();
+  const router = useRouter();
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState('');
   const [wish, setWish] = useState('');
@@ -23,14 +26,8 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState('');
   const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState(false);
+  const [step, setStep] = useState<'form' | 'code'>('form');
   const [error, setError] = useState<string | null>(null);
-  const heading = useRef<HTMLHeadingElement>(null);
-
-  // Move focus to the result, so keyboard and screen-reader users notice it.
-  useEffect(() => {
-    if (done) heading.current?.focus();
-  }, [done]);
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -52,16 +49,35 @@ export default function JobSignup({ labels, account, locale }: { labels: JobsLab
     const answer = await post('/api/jobs/signup', form);
     setBusy(false);
     if (!answer.ok) return setError(errorText(labels, answer.error));
-    setDone(true);
+    setStep('code');
   }
 
+  /** The error text for the code step, or null. */
+  const codeError = (key: unknown): string =>
+    typeof key === 'string' && key in account.errors ? account.errors[key as keyof AuthLabels['errors']] : labels.errors.unavailable;
+
   const f = labels.form;
-  if (done) {
+  if (step === 'code') {
     return (
-      <div className="card card-highlight">
-        <CircleCheck size={32} strokeWidth={2} className="text-success" aria-hidden />
-        <h2 ref={heading} tabIndex={-1} className="type-h3 mt-4 text-primary outline-none">{f.doneTitle}</h2>
-        <p className="mt-2 break-words">{f.doneText.replace('{email}', email.trim())}</p>
+      <div className="card p-6 md:p-8">
+        <CodeForm
+          labels={account.code}
+          email={email.trim()}
+          level={2}
+          send={async () => {
+            const answer = await post('/api/account', { action: 'code', email: email.trim(), locale });
+            return answer.error ? codeError(answer.error) : null;
+          }}
+          verify={async (code) => {
+            const answer = await post('/api/account', { action: 'verify', email: email.trim(), code, locale });
+            if (!answer.ok) return codeError(answer.error);
+            // The first search starts there.
+            router.push('/account');
+            accountChanged();
+            return null;
+          }}
+          onChangeEmail={() => setStep('form')}
+        />
       </div>
     );
   }

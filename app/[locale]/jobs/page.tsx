@@ -58,7 +58,7 @@ export default async function JobsPage({ params }: Props) {
               <JobsArt className="mx-auto h-auto w-full max-w-[380px]" />
             </div>
           </div>
-          <JobSignup labels={labels} account={{ ...account.already, question: account.signUp.other, signIn: account.signUp.otherLink }} locale={locale} />
+          <JobSignup labels={labels} account={{ ...account.already, code: account.code, errors: account.errors, question: account.signUp.other, signIn: account.signUp.otherLink }} locale={locale} />
         </div>
       </section>
 

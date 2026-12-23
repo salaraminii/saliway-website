@@ -637,8 +637,6 @@
       "textToggle": "Klistra in text i stället",
       "email": "Din e-post",
       "submit": "Hitta jobb som passar",
-      "doneTitle": "Titta i din e-post",
-      "doneText": "Vi har skickat en länk till {email}. Klicka på den, så börjar sökningen direkt. Titta även i skräpposten.",
       "wish": "Vill du söka andra jobb också? (frivilligt)",
       "wishHint": "Till exempel om du vill byta yrke. Skriv fritt, så hittar vår AI jobbtitlarna."
     },
@@ -721,16 +719,12 @@
       "titles": "Lägg till minst en jobbtitel.",
       "email": "Kontrollera att e-postadressen är rätt skriven.",
       "limit": "Du har försökt för många gånger i dag. Försök igen i morgon.",
-      "full": "Testet är fullt just nu. Om du redan har ett konto har vi skickat din länk.",
+      "full": "Testet är fullt just nu. Om du redan har ett konto kan du logga in som vanligt.",
       "busy": "En sökning pågår redan. Ladda om sidan om några minuter.",
       "link": "Länken fungerar inte. Logga in med din e-post i stället.",
       "unavailable": "Något gick fel. Försök igen om en stund."
     },
     "mail": {
-      "linkSubject": "Din länk till jobbmatchningen",
-      "linkIntro": "Klicka på länken, så börjar vi leta efter jobb som passar ditt CV.",
-      "linkButton": "Visa jobben",
-      "linkFooter": "Om du inte har bett om detta kan du bortse från mejlet. Då raderas uppgifterna efter två dagar.",
       "dailySubjectOne": "1 nytt jobb som passar dig",
       "dailySubject": "{count} nya jobb som passar dig",
       "dailyIntro": "Vi har hittat nya jobb som passar ditt CV.",
@@ -969,7 +963,8 @@
       "title": "Fyll i koden från mejlet",
       "text": "Vi har skickat sex siffror till {email}.",
       "label": "Kod med sex siffror",
-      "hint": "Koden gäller i tio minuter. Titta också i skräpposten.",
+      "hint": "Koden gäller i tio minuter.",
+      "spam": "Hittar du inte mejlet? Titta i skräpposten. Markera det som ”Inte skräppost”, så hamnar nästa mejl lättare i inkorgen.",
       "submit": "Fortsätt",
       "again": "Skicka en ny kod",
       "sent": "En ny kod är på väg.",
@@ -1198,8 +1193,44 @@
     },
     "mail": {
       "subject": "{code} är din kod till Saliway",
-      "intro": "Fyll i den här koden på webbplatsen för att logga in:",
-      "footer": "Koden gäller i tio minuter. Om du inte bad om den kan du bortse från mejlet."
+      "title": "Din inloggningskod",
+      "intro": "Hej! Fyll i den här koden på webbplatsen för att logga in på ditt konto.",
+      "footer": "Koden gäller i tio minuter. Dela den inte med någon. Om du inte bad om den kan du bortse från mejlet."
+    },
+    "mailFooter": {
+      "who": "Saliway, Örebro, Sverige"
+    },
+    "welcome": {
+      "subject": "Välkommen till Saliway",
+      "title": "Välkommen, {name}!",
+      "titlePlain": "Välkommen!",
+      "intro": "Tack för att du registrerade dig hos Saliway. Från och med nu letar vi jobb åt dig, så att du kan lägga tiden på dina ansökningar.",
+      "introNoCv": "Tack för att du registrerade dig hos Saliway. Ett steg återstår, sedan letar vi jobb åt dig varje dag.",
+      "stepsTitle": "Så fungerar det",
+      "steps": {
+        "cv": {
+          "title": "Ladda upp ditt CV",
+          "text": "Vår AI läser det en gång och väljer jobbtitlar och filter. Själva filen sparas inte."
+        },
+        "search": {
+          "title": "Vi letar varje dag",
+          "text": "Vår AI jämför nya annonser på Platsbanken med din profil och väljer högst fem som passar."
+        },
+        "mail": {
+          "title": "Du får jobben via mejl",
+          "text": "Mejlet kommer efter klockan nio på morgonen och visar varför varje jobb passar dig. Om vi inte hittar något bra skickar vi inget."
+        },
+        "account": {
+          "title": "Du har allt på ett ställe",
+          "text": "I ditt konto sparar du jobb, skriver anteckningar och ser vad du har sökt. Där ändrar du också sökningen."
+        }
+      },
+      "button": "Öppna ditt konto",
+      "buttonCv": "Ladda upp ditt CV",
+      "tip": "Tips: Lägg till {address} bland dina kontakter. Då hamnar våra mejl lättare i inkorgen.",
+      "help": "Har du en fråga? Svara på det här mejlet, så hjälper vi dig.",
+      "regards": "Vänliga hälsningar",
+      "why": "Du får det här mejlet en gång, eftersom du har registrerat dig hos Saliway."
     },
     "privacy": {
       "title": "Ditt konto",

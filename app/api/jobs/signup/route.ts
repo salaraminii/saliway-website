@@ -1,18 +1,16 @@
-// Job matching, sign-up in one step: the AI reads the CV and chooses the profile and the filters, then the personal link is
+// Job matching, sign-up in one step: the AI reads the CV and chooses the profile and the filters, then a code is
 // sent to the email address. The CV itself is never stored. The answer never says if an address is already registered.
-// Nothing runs until the person opens the link, so nobody can sign up somebody else for the daily emails.
+// Nothing runs until the person has given the code, so nobody can sign up somebody else for the daily emails.
+import { sendCode } from '@/lib/account/send-code';
 import { readCv } from '@/lib/jobs/ai';
 import { jobsBudgetLeft, jobsEnabled, json, maxUsers, sameOrigin, takeJobsSlot } from '@/lib/jobs/config';
 import { bodyTooLarge, cvFromForm } from '@/lib/jobs/cv-form';
-import { sendLinkMail } from '@/lib/jobs/mail';
-import { countUsers, createUser, markLinkSent, saveSettings, userByEmail } from '@/lib/jobs/store';
+import { countUsers, createUser, saveSettings, userByEmail } from '@/lib/jobs/store';
 import { JOB_LIMITS } from '@/lib/jobs/types';
 import { clean, parseEmail } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
-
-const LINK_PAUSE_MS = 10 * 60_000;
 
 export async function POST(request: Request): Promise<Response> {
   if (!jobsEnabled()) return json({ error: 'closed' }, 404);
@@ -38,27 +36,21 @@ export async function POST(request: Request): Promise<Response> {
   if (!(await takeJobsSlot(request, 'jobs-signup', 5))) return json({ error: 'limit' }, 429);
 
   try {
-    let user = await userByEmail(email);
-    const full = (await countUsers()) >= maxUsers();
-    // A confirmed person only gets the link again: a stranger must not be able to change somebody's profile.
-    if (!user?.confirmed && !(full && !user)) {
+    // The same answer for everybody when the test is full, so nobody can find out who has an account.
+    if ((await countUsers()) >= maxUsers()) return json({ error: 'full' }, 409);
+    const user = await userByEmail(email);
+    // A confirmed person only gets a code: a stranger must not be able to change somebody's profile.
+    if (!user?.confirmed) {
       if (!process.env.ANTHROPIC_API_KEY || !(await jobsBudgetLeft())) return json({ error: 'unavailable' }, 503);
       const read = await readCv(cv, clean(form.get('wish'), JOB_LIMITS.wish));
       if (!read) return json({ error: 'not-cv' }, 422);
       const settings = { locale, ...read };
-      if (user) {
-        // Nobody has proved that they own the address yet, so the newest sign-up counts.
-        await saveSettings(user.id, settings);
-        user = { ...user, ...settings };
-      } else {
-        user = (await createUser(email, settings)) ?? (await userByEmail(email));
-      }
+      // Nobody has proved that they own the address yet, so the newest sign-up counts.
+      if (user) await saveSettings(user.id, { ...settings, newCv: true });
+      else await createUser(email, settings);
     }
-    if (user && (!user.linkSentAt || Date.now() - new Date(user.linkSentAt).getTime() > LINK_PAUSE_MS)) {
-      if ((await sendLinkMail(user)) !== 'sent') return json({ error: 'unavailable' }, 502);
-      await markLinkSent(user.id);
-    }
-    return full ? json({ error: 'full' }, 409) : json({ ok: true });
+    const sent = await sendCode(request, email, locale);
+    return sent === 'ok' ? json({ ok: true }) : json({ error: sent }, sent === 'limit' ? 429 : 502);
   } catch (err) {
     console.error('[jobs] Sign-up failed:', err instanceof Error ? err.message.slice(0, 200) : 'unknown');
     return json({ error: 'unavailable' }, 502);

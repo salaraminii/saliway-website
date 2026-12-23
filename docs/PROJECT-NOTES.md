@@ -88,7 +88,7 @@ Free test service (client request 2026-12-23): a person uploads a CV and gets at
 
 - Pages: `/sv/jobbmatchning` (sign-up) and the account (see "Accounts"). `/sv/jobbmatchning/din-sida` only opens the personal links in the emails. Linked from the Services menu, the footer, the home page and the Services page (client request 2026-12-23, `components/jobs/JobsPromo.tsx`). Still `noindex` and not in the sitemap during the test. All links disappear when `JOBS_ENABLED` is not 1 (after a new deployment). Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
 - **Closed in production until `JOBS_ENABLED=1`.** The pages are static, so deploy again after you change it.
-- Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> link by email -> the first search (14 days back) starts when the link is opened -> one search each morning. Changing the filters in the account is optional.
+- Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> a code by email, written on the same page -> the account opens and the first search (14 days back) starts -> one search each morning. Changing the filters in the account is optional.
 - Two groups of job titles (client request 2026-12-23): `titles` (the AI chose them from the CV) and `ownTitles` (the person added them, in the sign-up as a free wish or in the account, at most 4). Both are searched and take turns. After a change of the search, the next run looks back 14 days again (`changedAt`).
 - Languages: only Swedish and English. The explanations have the language of the page where the person signed up.
 - Ads: the open JobSearch API of Arbetsförmedlingen (no key). One search per job title. Hard rules (deadline, driving licence, experience, hours, town) run before the AI. At most 40 ads per person and run go to the AI.
@@ -96,7 +96,7 @@ Free test service (client request 2026-12-23): a person uploads a CV and gets at
 - Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sali's 10 USD), 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
 - The personal link is signed (`lib/jobs/links.ts`). The code is after `#`, so it is never in a server log. It signs the person in.
 - Privacy: the CV is never stored. The AI does not get the email address. Everything is deleted with one button, after 6 months without a visit, or after 2 days if the link is never used.
-- Emails: only when there is a new match. They hold the jobs, why they fit, and the personal link (client request 2026-12-23). The person chooses how often: every day, once a week, or never. Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) works without a domain, up to 500 a day. Without Gmail, Resend is used, which only reaches the account owner until a domain is verified.
+- Daily emails: only when there is a new match. They hold the jobs, why they fit, and the personal link (client request 2026-12-23). The person chooses how often: every day, once a week, or never. See "Emails".
 - Daily run: Vercel Cron calls `/api/jobs/daily` at 07:00 and 08:00 UTC. Only the run at 09:xx Swedish time works (on Hobby any time between 09:00 and 09:59). `?now=1` runs at once. If something fails, Salar gets a Telegram message with numbers only. The next run looks further back, so no ad is lost.
 
 ### Accounts
@@ -113,6 +113,15 @@ Client request 2026-12-23: a person can sign up, sign in, and has an own page. O
 - A new CV replaces what the AI read in the old one. The person's own titles, wish, places and filters stay. At most 5 CVs a day.
 - "Search now" is shown only after a changed search, once a day, because each search costs money.
 - Only people with a CV take one of the places in the test (`JOBS_MAX_USERS`).
+
+### Emails
+
+Code: `lib/mail/send.ts` (how they are sent), `lib/mail/layout.ts` (how they look), `lib/jobs/mail.ts` (what they say). Three emails: the sign-in code, the welcome (once, when a person proves the address for the first time; client request 2026-12-23), and the jobs.
+
+- Measured on 2026-12-23 with mail-tester.com: SPF, DKIM and DMARC pass, 9.2 of 10. So nothing is wrong in the settings. Emails can still land in spam, because `hello.saliway@gmail.com` is new and has no reputation, and because links to free addresses such as `vercel.app` are often used for phishing.
+- What the code does about it: the code email holds no link; the logo travels inside the email; every email has a real text version, says who we are and why it came; the code page asks people to mark the email as "Not spam"; the welcome email asks them to add the address to their contacts.
+- **The lasting fix is an own domain.** Then: (1) add the domain in Resend and put its SPF, DKIM and DMARC records in the DNS, (2) set `RESEND_FROM` to an address on that domain, for example `Saliway <hej@saliway.se>`, (3) set `NEXT_PUBLIC_SITE_URL` to the domain, (4) deploy. No code changes: an own domain in `RESEND_FROM` is used first, and Gmail is the reserve. Resend's free plan sends at most 100 emails a day.
+- People can answer the emails. The answers go to `GMAIL_USER`, so somebody must read that inbox.
 
 Before the public launch:
 

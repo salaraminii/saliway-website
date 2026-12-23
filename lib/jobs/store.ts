@@ -15,7 +15,6 @@ export type JobUser = {
   profile: JobProfile;
   filters: JobFilters;
   linkVersion: number;
-  linkSentAt: string | null;
   confirmed: boolean;
   active: boolean;
   lastRunDay: string | null;
@@ -28,7 +27,7 @@ export type JobUser = {
 };
 
 const USER_COLUMNS =
-  'id,email,name,locale,profile,filters,link_version,link_sent_at,confirmed_at,active,last_run_day,last_success_at,extra_run_day,cv_updated_at,mail_every,last_mail_day';
+  'id,email,name,locale,profile,filters,link_version,confirmed_at,active,last_run_day,last_success_at,extra_run_day,cv_updated_at,mail_every,last_mail_day';
 
 function table(name: 'job_users' | 'job_matches' | 'job_seen') {
   const supabase = db();
@@ -51,7 +50,6 @@ function toUser(row: Row): JobUser {
     profile: parseProfile(row.profile),
     filters: parseFilters(row.filters),
     linkVersion: Number(row.link_version),
-    linkSentAt: (row.link_sent_at as string) ?? null,
     confirmed: row.confirmed_at !== null,
     active: row.active === true,
     lastRunDay: (row.last_run_day as string) ?? null,
@@ -120,10 +118,15 @@ export async function createAccount(email: string, name: string, locale: AppLoca
   return toUser(data as Row);
 }
 
-/** The person has shown that the email address is theirs: with the personal link or with a code. */
-export async function confirmUser(id: string): Promise<void> {
-  const { error } = await table('job_users').update({ confirmed_at: new Date().toISOString() }).eq('id', id).is('confirmed_at', null);
+/** The person has shown that the email address is theirs: with a code or with the personal link. True only the first time. */
+export async function confirmUser(id: string): Promise<boolean> {
+  const { data, error } = await table('job_users')
+    .update({ confirmed_at: new Date().toISOString() })
+    .eq('id', id)
+    .is('confirmed_at', null)
+    .select('id');
   check('Confirm user', error);
+  return (data ?? []).length === 1;
 }
 
 export async function saveAccount(id: string, a: { name: string; locale: AppLocale; mailEvery: MailEvery }): Promise<void> {
@@ -155,11 +158,6 @@ export async function saveSettings(id: string, s: Omit<Settings, 'locale'> & { l
     })
     .eq('id', id);
   check('Save settings', error);
-}
-
-export async function markLinkSent(id: string): Promise<void> {
-  const { error } = await table('job_users').update({ link_sent_at: new Date().toISOString() }).eq('id', id);
-  check('Mark link', error);
 }
 
 export async function touch(id: string): Promise<void> {

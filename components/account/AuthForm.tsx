@@ -6,12 +6,11 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import { ExternalLink, LoaderCircle } from 'lucide-react';
 import ErrorNote from '@/components/jobs/ErrorNote';
 import { post } from '@/components/jobs/labels';
+import CodeForm from './CodeForm';
 import { Link, useRouter } from '@/i18n/navigation';
 import { JOB_LIMITS } from '@/lib/jobs/types';
 import type { AuthLabels } from './labels';
 import { accountChanged, useSignedIn } from './useSignedIn';
-
-const WAIT_SECONDS = 60;
 
 export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; labels: AuthLabels; locale: 'sv' | 'en' }) {
   const t = mode === 'in' ? labels.signIn : labels.signUp;
@@ -22,14 +21,10 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
   const [name, setName] = useState('');
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState('');
-  const [code, setCode] = useState('');
   const [ticket, setTicket] = useState('');
-  const [wait, setWait] = useState(0);
-  const [notice, setNotice] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const codeInput = useRef<HTMLInputElement>(null);
 
   // Already signed in: go straight to the account.
   useEffect(() => {
@@ -38,18 +33,13 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
 
   // A new step: focus moves with it, so keyboard and screen-reader users notice it.
   useEffect(() => {
-    if (step === 'code') codeInput.current?.focus();
     if (step === 'fresh') heading.current?.focus();
   }, [step]);
 
-  useEffect(() => {
-    if (!wait) return;
-    const timer = window.setTimeout(() => setWait((s) => s - 1), 1000);
-    return () => window.clearTimeout(timer);
-  }, [wait]);
-
+  const errorText = (key: unknown): string =>
+    typeof key === 'string' && key in labels.errors ? labels.errors[key as keyof AuthLabels['errors']] : labels.unavailable;
   const fail = (key: unknown) => {
-    setError(typeof key === 'string' && key in labels.errors ? labels.errors[key as keyof AuthLabels['errors']] : labels.unavailable);
+    setError(errorText(key));
     return false;
   };
 
@@ -57,7 +47,6 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
     if (busy) return null;
     setBusy(true);
     setError(null);
-    setNotice('');
     const answer = await post('/api/account', { ...body, locale });
     setBusy(false);
     if (answer.error) {
@@ -71,30 +60,32 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
   async function askCode(): Promise<boolean> {
     if (!/^\S+@\S+\.\S+$/.test(email.trim())) return fail('email');
     if (mode === 'up' && !consent) return fail('consent');
-    if (!(await send({ action: 'code', email: email.trim(), website }))) return false;
-    setWait(WAIT_SECONDS);
-    setCode('');
-    return true;
+    return (await send({ action: 'code', email: email.trim(), website })) !== null;
   }
 
-  async function verify(value: string) {
-    if (!/^\d{6}$/.test(value)) return fail('code');
-    const answer = await send({ action: 'verify', email: email.trim(), code: value, name: name.trim(), consent: mode === 'up' && consent });
-    if (!answer) return setCode('');
+  /** For the code step: the error text, or null. */
+  async function verify(code: string): Promise<string | null> {
+    if (!/^\d{6}$/.test(code)) return errorText('code');
+    const answer = await post('/api/account', {
+      action: 'verify', email: email.trim(), code, name: name.trim(), consent: mode === 'up' && consent, locale,
+    });
+    if (answer.error) return errorText(answer.error);
     if (typeof answer.ticket === 'string') {
       setTicket(answer.ticket);
       setStep('fresh');
-      return;
-    }
-    accountChanged();
+    } else accountChanged();
+    return null;
+  }
+
+  async function sendAgain(): Promise<string | null> {
+    const answer = await post('/api/account', { action: 'code', email: email.trim(), locale });
+    return answer.error ? errorText(answer.error) : null;
   }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     if (step === 'email') {
       if (await askCode()) setStep('code');
-    } else if (step === 'code') {
-      await verify(code);
     } else {
       if (!consent) return fail('consent');
       if (await send({ action: 'create', ticket, name: name.trim(), consent })) accountChanged();
@@ -136,6 +127,22 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
     </div>
   );
 
+  if (step === 'code') {
+    return (
+      <CodeForm
+        labels={labels.code}
+        email={email.trim()}
+        level={1}
+        send={sendAgain}
+        verify={verify}
+        onChangeEmail={() => {
+          setStep('email');
+          setError(null);
+        }}
+      />
+    );
+  }
+
   return (
     <form onSubmit={submit} noValidate className="space-y-6">
       {step === 'email' && (
@@ -167,58 +174,6 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
             {t.other}{' '}
             <Link href={mode === 'in' ? '/account/sign-up' : '/account/sign-in'} className="link inline-flex min-h-11 items-center">{t.otherLink}</Link>
           </p>
-        </>
-      )}
-
-      {step === 'code' && (
-        <>
-          {top(labels.code.title, labels.code.text.replace('{email}', () => email.trim()))}
-          <div>
-            <label htmlFor="account-code" className="field-label">{labels.code.label}</label>
-            <input
-              id="account-code"
-              ref={codeInput}
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              aria-describedby="account-code-hint"
-              value={code}
-              onChange={(e) => {
-                const next = e.target.value.replace(/\D/g, '').slice(0, 6);
-                setCode(next);
-                // All six digits are there: nothing more to press.
-                if (next.length === 6 && next !== code) void verify(next);
-              }}
-              className="field-input h-16 text-center text-[28px]! font-bold tracking-[0.4em] tabular-nums"
-            />
-            <p id="account-code-hint" className="type-small mt-2 text-muted">{labels.code.hint}</p>
-          </div>
-          <ErrorNote text={error} />
-          {button(labels.code.submit)}
-          <div className="flex flex-wrap gap-x-6">
-            <button
-              type="button"
-              disabled={busy || wait > 0}
-              onClick={async () => {
-                if (await askCode()) setNotice(labels.code.sent);
-                codeInput.current?.focus();
-              }}
-              className="link min-h-11 cursor-pointer tabular-nums disabled:cursor-default disabled:text-muted disabled:no-underline"
-            >
-              {labels.code.again}{wait > 0 && ` (${wait})`}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setStep('email');
-                setError(null);
-              }}
-              className="link min-h-11 cursor-pointer"
-            >
-              {labels.code.change}
-            </button>
-          </div>
-          <p role="status" className="font-medium text-success">{notice}</p>
         </>
       )}
 
