@@ -3,13 +3,21 @@ import { swedishDay } from '@/lib/sali/db';
 import { scoreAds, type Scored } from './ai';
 import { jobsBudgetLeft, MAX_ADS_FOR_AI } from './config';
 import { findAds } from './platsbanken';
-import { addMatches, addSeen, claimRun, earlierJobs, finishRun, jobKey, releaseRun, seenAds, type JobUser } from './store';
+import { addMatches, addSeen, claimExtraRun, claimRun, earlierJobs, finishRun, jobKey, releaseRun, seenAds, type JobUser } from './store';
 
 const FIRST_RUN_DAYS = 14;
 const MAX_GAP_DAYS = 7;
 const OVERLAP_MINUTES = 12 * 60;
 
 export type RunResult = { state: 'done'; matches: Scored[] } | { state: 'busy' | 'budget' | 'failed' };
+
+/** "Search now" is offered only after the person changed the search, and at most once a day: each run costs money. */
+export const canSearchNow = (user: JobUser, day: string): boolean =>
+  user.active &&
+  user.lastSuccessAt !== null &&
+  user.extraRunDay !== day &&
+  user.profile.changedAt !== '' &&
+  Date.parse(user.profile.changedAt) > Date.parse(user.lastSuccessAt);
 
 /**
  * Minutes to look back: 14 days the first time and after the person changed the search, otherwise since the last good run
@@ -21,11 +29,12 @@ export function lookBack(lastSuccessAt: string | null, now: Date, changedAt = ''
   return Math.min(MAX_GAP_DAYS * 1440, Math.max(OVERLAP_MINUTES, minutes));
 }
 
-export async function runFor(user: JobUser, kind: 'first' | 'daily'): Promise<RunResult> {
+export async function runFor(user: JobUser, kind: 'first' | 'daily' | 'extra'): Promise<RunResult> {
   const now = new Date();
   const day = swedishDay(now);
   if (!(await jobsBudgetLeft())) return { state: 'budget' };
-  if (!(await claimRun(user.id, kind === 'first' ? null : day))) return { state: 'busy' };
+  const claimed = kind === 'extra' ? await claimExtraRun(user.id, day) : await claimRun(user.id, kind === 'first' ? null : day);
+  if (!claimed) return { state: 'busy' };
   try {
     // The person's own titles come first, so they always get their share of the ads.
     const titles = [...user.profile.ownTitles, ...user.profile.titles];

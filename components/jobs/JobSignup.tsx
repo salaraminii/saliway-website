@@ -1,15 +1,21 @@
 'use client';
 
 // Sign-up for Job matching in one step (client request 2026-12-23): CV, email, consent, and an optional wish for other jobs.
-// The AI chooses the job titles and the filters. The person can change them later on the personal page.
+// The AI chooses the job titles and the filters. The person can change them later in the account.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { CircleCheck, ExternalLink, FileText, LoaderCircle } from 'lucide-react';
+import { CircleCheck, LoaderCircle } from 'lucide-react';
+import { useSignedIn } from '@/components/account/useSignedIn';
 import { Link } from '@/i18n/navigation';
 import { JOB_LIMITS } from '@/lib/jobs/types';
+import { CvConsent, CvFields } from './CvFields';
 import ErrorNote from './ErrorNote';
 import { errorText, post, type JobsLabels } from './labels';
 
-export default function JobSignup({ labels, locale }: { labels: JobsLabels; locale: 'sv' | 'en' }) {
+/** For people who already have an account: they change the CV there. */
+type AccountTexts = { title: string; text: string; button: string; question: string; signIn: string };
+
+export default function JobSignup({ labels, account, locale }: { labels: JobsLabels; account: AccountTexts; locale: 'sv' | 'en' }) {
+  const signedIn = useSignedIn();
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState('');
   const [wish, setWish] = useState('');
@@ -60,36 +66,22 @@ export default function JobSignup({ labels, locale }: { labels: JobsLabels; loca
     );
   }
 
+  if (signedIn) {
+    return (
+      <div className="card p-6 md:p-8">
+        <h2 className="type-h3 text-primary">{account.title}</h2>
+        <p className="mt-2">{account.text}</p>
+        <Link href="/account" className="btn-primary mt-6">{account.button}</Link>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={submit} noValidate className="card space-y-6 p-6 md:p-8">
-      <div>
-        <label htmlFor="cv-file" className="field-label">{f.fileLabel}</label>
-        <div className="relative rounded-control border border-dashed border-muted bg-bg p-5 focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-secondary">
-          <input
-            id="cv-file"
-            type="file"
-            accept="application/pdf,.pdf"
-            aria-describedby="cv-file-hint"
-            onChange={(e) => {
-              setFile(e.target.files?.[0] ?? null);
-              setError(null);
-            }}
-            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
-          />
-          <p className="flex items-center gap-3 font-medium text-secondary">
-            <FileText size={24} strokeWidth={2} className="shrink-0" aria-hidden />
-            <span className="min-w-0 break-words">{file ? file.name : f.fileButton}</span>
-          </p>
-          <p id="cv-file-hint" className="type-small mt-1 text-muted">{f.fileHint}</p>
-        </div>
-        {!file && (
-          <details className="mt-3">
-            <summary className="link min-h-11 cursor-pointer content-center">{f.textToggle}</summary>
-            <label htmlFor="cv-text" className="field-label mt-3">{f.textLabel}</label>
-            <textarea id="cv-text" rows={6} maxLength={JOB_LIMITS.cvText} value={text} onChange={(e) => setText(e.target.value)} className="field-input" />
-          </details>
-        )}
-      </div>
+      <CvFields labels={labels} file={file} text={text} onFile={(next) => {
+        setFile(next);
+        setError(null);
+      }} onText={setText} />
 
       <div>
         <label htmlFor="job-wish" className="field-label">{f.wish}</label>
@@ -121,25 +113,7 @@ export default function JobSignup({ labels, locale }: { labels: JobsLabels; loca
         />
       </div>
 
-      <div className="flex items-start gap-3">
-        <input
-          id="cv-consent"
-          type="checkbox"
-          checked={consent}
-          onChange={(e) => setConsent(e.target.checked)}
-          aria-describedby="cv-consent-hint"
-          className="mt-0.5 h-6 w-6 shrink-0 accent-secondary"
-        />
-        <div>
-          <label htmlFor="cv-consent">{f.consent}</label>{' '}
-          <Link href="/privacy" target="_blank" rel="noopener" className="link inline-flex items-center gap-1">
-            {f.privacyLink}
-            <span className="sr-only"> {f.newTab}</span>
-            <ExternalLink size={16} strokeWidth={2} aria-hidden />
-          </Link>
-          <p id="cv-consent-hint" className="type-small mt-2 text-muted">{f.consentHint}</p>
-        </div>
-      </div>
+      <CvConsent labels={labels} checked={consent} onChange={setConsent} />
 
       <div className="honeypot" aria-hidden="true">
         <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
@@ -150,6 +124,10 @@ export default function JobSignup({ labels, locale }: { labels: JobsLabels; loca
         {busy && <LoaderCircle size={18} className="animate-spin" aria-hidden />}
         {busy ? f.reading : f.submit}
       </button>
+      <p>
+        {account.question}{' '}
+        <Link href="/account/sign-in" className="link inline-flex min-h-11 items-center">{account.signIn}</Link>
+      </p>
     </form>
   );
 }

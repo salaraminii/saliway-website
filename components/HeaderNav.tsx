@@ -2,8 +2,9 @@
 
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
-import { ChevronDown, Menu, X } from 'lucide-react';
+import { ChevronDown, Menu, UserRound, X } from 'lucide-react';
 import { Link, usePathname } from '@/i18n/navigation';
+import { useSignedIn } from './account/useSignedIn';
 import { rememberScroll } from './LanguageScroll';
 import { SERVICE_PAGES, type AppPathname } from '@/i18n/routing';
 
@@ -20,6 +21,8 @@ type Labels = {
   serviceItems: string[];
   /** Job matching, the free service for job seekers (client request 2026-12-23). Null while it is closed. */
   jobs: { name: string; badge: string } | null;
+  /** "Sign in", or "Your account" when the person is signed in (client request 2026-12-23). Null while Job matching is closed. */
+  account: { signIn: string; account: string } | null;
   /** "How it works": its own page (client request 2026-12-12). */
   how: string;
 };
@@ -35,6 +38,9 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
   const locale = useLocale();
   const otherLocale = locale === 'sv' ? 'en' : 'sv';
   const [open, setOpen] = useState(false);
+  const signedIn = useSignedIn();
+  const accountHref = signedIn ? '/account' : '/account/sign-in';
+  const accountLabel = labels.account && (signedIn ? labels.account.account : labels.account.signIn);
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesRef = useRef<HTMLLIElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -129,7 +135,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
       {/* Desktop (client mock-up 3, 2026-12-12): links in the middle with a Services menu,
           the language switch as a small pill and "Book a call" as a solid blue button on the right. */}
       <nav aria-label={labels.nav} className="hidden flex-1 items-center lg:flex">
-        <ul className="mx-auto flex items-center gap-9">
+        <ul className="mx-auto flex items-center gap-5 whitespace-nowrap xl:gap-9">
           <li
             ref={servicesRef}
             className="relative"
@@ -218,7 +224,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
             </li>
           ))}
         </ul>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 whitespace-nowrap xl:gap-3">
           <Link
             href={pathname}
             locale={otherLocale}
@@ -239,6 +245,16 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               {labels.languageSwitch}
             </span>
           </Link>
+          {accountLabel && (
+            <Link
+              href={accountHref}
+              aria-current={pathname.startsWith('/account') ? 'page' : undefined}
+              className="inline-flex min-h-11 items-center gap-2 rounded-control px-2 text-[15px] font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary"
+            >
+              <UserRound size={18} strokeWidth={2} aria-hidden />
+              {accountLabel}
+            </Link>
+          )}
           <Link href="/contact" className="btn-blue">
             {labels.cta}
           </Link>
@@ -311,6 +327,14 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                 )}
               </Fragment>
             ))}
+            {accountLabel && (
+              <li className="border-b border-line">
+                <Link href={accountHref} onClick={close} className="type-h3 flex min-h-14 items-center gap-3 text-primary">
+                  <UserRound size={22} strokeWidth={2} aria-hidden />
+                  {accountLabel}
+                </Link>
+              </li>
+            )}
             <li>{languageLink('type-h3 flex min-h-14 items-center text-primary')}</li>
           </ul>
         </nav>

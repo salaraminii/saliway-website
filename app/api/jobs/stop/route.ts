@@ -2,7 +2,7 @@
 // GET changes nothing, because email scanners open links.
 import { json } from '@/lib/jobs/config';
 import { readCode } from '@/lib/jobs/links';
-import { setActive, userById } from '@/lib/jobs/store';
+import { setActive, userByIdOnly } from '@/lib/jobs/store';
 
 export const runtime = 'nodejs';
 
@@ -10,7 +10,8 @@ export async function POST(request: Request): Promise<Response> {
   const code = readCode('stop', new URL(request.url).searchParams.get('k'));
   if (!code) return json({ error: 'link' }, 401);
   try {
-    const user = await userById(code.id, code.version);
+    // Any version: "stop" in an old email must always work, also after new links were made.
+    const user = await userByIdOnly(code.id);
     if (user) await setActive(user.id, false);
     return json({ ok: true });
   } catch (err) {

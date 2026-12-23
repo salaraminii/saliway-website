@@ -73,6 +73,20 @@ export function searchChanged(a: { profile: JobProfile; filters: JobFilters }, b
   return key(a) !== key(b);
 }
 
+/** A real day (YYYY-MM-DD) between 2020 and tomorrow, or null. */
+export function parseDay(v: unknown): string | null {
+  if (typeof v !== 'string' || !/^20[2-9]\d-\d{2}-\d{2}$/.test(v)) return null;
+  const time = Date.parse(`${v}T12:00:00Z`);
+  if (Number.isNaN(time) || new Date(time).toISOString().slice(0, 10) !== v) return null;
+  return time < Date.now() + 86_400_000 ? v : null;
+}
+
+/** Text of several lines, without other control characters. */
+export function cleanText(v: unknown, max: number): string {
+  if (typeof v !== 'string') return '';
+  return v.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]+/g, ' ').trim().slice(0, max).trim();
+}
+
 export function parseEmail(v: unknown): string | null {
   if (typeof v !== 'string') return null;
   const email = v.trim().toLowerCase();

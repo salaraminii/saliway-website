@@ -61,5 +61,8 @@ export async function takeJobsSlot(request: Request, kind: string, limit: number
   return (await countIpUse(hashIp(`${kind}:${ip}`), limit)) === 'ok';
 }
 
+/** The same for something else than an IP address, for example a person or an email address. Only a hash is stored. */
+export const takeDailySlot = async (key: string, limit: number): Promise<boolean> => (await countIpUse(hashIp(key), limit)) === 'ok';
+
 export const json = (body: object, status = 200) =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });

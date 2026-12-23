@@ -548,7 +548,7 @@
       {
         "title": "Cookies",
         "body": [
-          "This website uses no cookies."
+          "This website uses no cookies when you read it. If you sign in to an account, we store two necessary cookies that keep you signed in."
         ]
       },
       {
@@ -673,13 +673,9 @@
       "ownLabel": "New job title"
     },
     "page": {
-      "title": "Your jobs",
-      "metaDescription": "Your own page for job matching.",
-      "loading": "Loading your page…",
       "startTitle": "We are looking for jobs for you",
       "startText": "It takes about half a minute. Do not close the page.",
       "today": "Last search: {day}",
-      "tomorrow": "New jobs come by email every morning after nine.",
       "empty": "We have not found a good enough fit yet. Try adding more job titles or towns.",
       "score": "{score} of 10",
       "why": "Why it fits",
@@ -700,27 +696,15 @@
       "open": "Open the ad",
       "applied": "Applied",
       "notRelevant": "Not for you",
-      "undo": "Undo",
       "filterLabel": "Show",
-      "filters": {
-        "new": "New",
-        "applied": "Applied",
-        "all": "All"
-      },
-      "nothingHere": "Nothing here yet.",
-      "settings": "More filters: place, working hours and skills",
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved. From the next morning we search with these choices.",
       "pause": "Pause the search",
-      "resume": "Start the search again",
-      "paused": "The search is paused. You get no emails.",
-      "delete": "Delete everything about you",
       "deleteAsk": "Do you want to delete your profile and all jobs? This cannot be undone.",
       "deleteYes": "Yes, delete",
       "cancel": "Cancel",
       "deleted": "Everything is deleted. Welcome back any time.",
-      "keep": "The link is your key. Do not share it with others.",
       "ai": "AI can be wrong. Always read the whole ad before you apply.",
       "retry": "Try again",
       "allSweden": "all of Sweden",
@@ -740,8 +724,7 @@
       "full": "The test is full right now. If you already have a page, we sent your link.",
       "busy": "A search is already running. Reload the page in a few minutes.",
       "link": "The link does not work. Create a new page to get a new link.",
-      "unavailable": "Something went wrong. Try again in a moment.",
-      "newPage": "Go to the start page for job matching"
+      "unavailable": "Something went wrong. Try again in a moment."
     },
     "mail": {
       "linkSubject": "Your link to job matching",
@@ -957,5 +940,277 @@
         "answer": "A good first task could be drafting the measurement report from the project numbers you already have. This is a suggestion for our first call, not a promise."
       }
     ]
+  },
+  "account": {
+    "nav": {
+      "signIn": "Sign in",
+      "account": "Your account"
+    },
+    "signIn": {
+      "title": "Sign in",
+      "metaDescription": "Sign in to your job matching account with a code to your email.",
+      "lead": "Write your email, and we send you a code. You need no password.",
+      "email": "Your email",
+      "submit": "Send the code",
+      "other": "No account yet?",
+      "otherLink": "Create one for free"
+    },
+    "signUp": {
+      "title": "Create your account",
+      "metaDescription": "Create a free account and keep your job search in one place.",
+      "lead": "It takes a minute and is free. You can add your CV afterwards.",
+      "name": "Your name (optional)",
+      "submit": "Create account",
+      "other": "Do you already have an account?",
+      "otherLink": "Sign in"
+    },
+    "consent": "I agree that Saliway saves my details to run the account.",
+    "code": {
+      "title": "Write the code from the email",
+      "text": "We sent six digits to {email}.",
+      "label": "Code with six digits",
+      "hint": "The code works for ten minutes. Please check the spam folder too.",
+      "submit": "Continue",
+      "again": "Send a new code",
+      "sent": "A new code is on its way.",
+      "change": "Change email address"
+    },
+    "fresh": {
+      "title": "You have no account yet",
+      "text": "The code is right, but {email} has no account. Do you want to create one?"
+    },
+    "already": {
+      "title": "You are signed in",
+      "text": "Change your CV and your search in your account.",
+      "button": "Open the account"
+    },
+    "why": {
+      "title": "Your whole job search in one place",
+      "items": [
+        "New jobs that fit you every morning.",
+        "Save, mark and take notes, so you forget nothing.",
+        "Change your CV or filters whenever you want."
+      ],
+      "example": "Example"
+    },
+    "link": {
+      "title": "We are opening your account",
+      "text": "It takes a second.",
+      "dead": "The link does not work any more. Sign in with your email instead."
+    },
+    "panel": {
+      "title": "Your account",
+      "metaDescription": "Your account for job matching.",
+      "hello": "Hi {name}",
+      "helloPlain": "Hi",
+      "loading": "Loading your account…",
+      "signOut": "Sign out",
+      "tabsLabel": "Parts of your account",
+      "tabs": {
+        "overview": "Overview",
+        "jobs": "Jobs",
+        "search": "Search",
+        "profile": "CV and profile",
+        "settings": "Settings"
+      },
+      "state": {
+        "day": "The search is on. New jobs come by email after nine in the morning.",
+        "week": "The search is on. You get one email a week with the best jobs.",
+        "never": "The search is on. New jobs show here after nine in the morning.",
+        "paused": "The search is paused.",
+        "noCv": "We start to search when you have uploaded your CV."
+      },
+      "pathTitle": "Your way to the job",
+      "groups": {
+        "new": "New",
+        "saved": "Saved",
+        "applied": "Applied",
+        "interview": "Interview",
+        "offer": "Offer",
+        "rejected": "Rejected",
+        "not_relevant": "Not for you",
+        "all": "All"
+      },
+      "steps": {
+        "new": "New",
+        "saved": "Saved",
+        "applied": "Applied",
+        "interview": "Interview",
+        "offer": "Offer",
+        "rejected": "Rejected",
+        "not_relevant": "Not for you"
+      },
+      "next": {
+        "label": "Next step",
+        "cv": {
+          "title": "Upload your CV",
+          "text": "Our AI reads it and chooses search words. The first search starts at once.",
+          "button": "Choose CV"
+        },
+        "deadline": {
+          "title": "Apply by {day}",
+          "text": "You saved {job}. Apply before the time runs out.",
+          "button": "Show the job"
+        },
+        "fresh": {
+          "titleOne": "You have 1 new job to look at",
+          "title": "You have {count} new jobs to look at",
+          "text": "Save the ones you like and remove the rest.",
+          "button": "Show the jobs"
+        },
+        "follow": {
+          "title": "Did you get an answer?",
+          "text": "You applied for {job} on {day}. A short email is a good way to follow up.",
+          "button": "Show the job"
+        },
+        "search": {
+          "title": "Search for more kinds of jobs",
+          "text": "Add your own job titles, for example if you want to change career.",
+          "button": "Change the search"
+        },
+        "paused": {
+          "title": "The search is paused",
+          "text": "Start it again when you want new jobs.",
+          "button": "Start the search"
+        },
+        "done": {
+          "title": "All done for today",
+          "text": "We keep looking tomorrow after nine."
+        }
+      },
+      "deadlines": {
+        "title": "The last day is close",
+        "text": "Saved jobs that you have not applied for yet."
+      },
+      "latest": {
+        "title": "Latest jobs",
+        "all": "Show all jobs"
+      },
+      "jobsTab": {
+        "sort": "Order",
+        "sorts": {
+          "newest": "Newest first",
+          "score": "Best match first",
+          "deadline": "Last day first"
+        },
+        "save": "Save",
+        "status": "Status",
+        "appliedOn": "Applied on",
+        "note": "Note",
+        "noteHint": "For example a contact person or the time of an interview.",
+        "noteSave": "Save the note",
+        "noteSaved": "Saved.",
+        "calendar": "Put the last day in your calendar",
+        "own": "Own job",
+        "remove": "Remove the job",
+        "passed": "Closed on {day}",
+        "found": "Found on {day}",
+        "empty": {
+          "new": "No new jobs right now. We keep looking tomorrow.",
+          "saved": "No saved jobs. Save a job, and we remind you of the last day here.",
+          "applied": "No applications yet. Mark a job when you have applied for it.",
+          "other": "Nothing here yet."
+        }
+      },
+      "add": {
+        "open": "Add your own job",
+        "text": "Did you find a job in another place? Keep it here with the others.",
+        "headline": "Job title",
+        "employer": "Employer",
+        "place": "Town",
+        "url": "Link (optional)",
+        "deadline": "Last day (optional)",
+        "submit": "Add",
+        "done": "The job is added."
+      },
+      "report": {
+        "title": "For your activity report",
+        "text": "Arbetsförmedlingen wants the report between the 1st and the 14th, about the month before. Here are the jobs you applied for.",
+        "month": "Month",
+        "empty": "No applications this month.",
+        "columns": {
+          "day": "Day",
+          "job": "Job",
+          "employer": "Employer",
+          "place": "Town"
+        },
+        "copy": "Copy the list",
+        "copied": "The list is copied.",
+        "download": "Download the list"
+      },
+      "search": {
+        "now": "Search now",
+        "nowTitle": "The search has changed",
+        "nowText": "We can look again at once, one time a day. It takes about half a minute.",
+        "nowBusy": "We are looking for jobs…",
+        "filters": "Place and working hours",
+        "saved": "Saved."
+      },
+      "cv": {
+        "title": "Your CV",
+        "read": "We read your CV on {day}. The file itself is not saved.",
+        "replace": "Change CV",
+        "replaceText": "Upload a new CV when something has changed. Your own job titles, places and filters stay.",
+        "submit": "Read the CV",
+        "done": "Done. Look through the profile and change what is wrong."
+      },
+      "profile": {
+        "title": "Your profile",
+        "text": "Our AI read this in your CV. We compare it with the ads."
+      },
+      "settings": {
+        "name": "Your name",
+        "email": "Your email",
+        "language": "Language in emails and explanations",
+        "languages": {
+          "sv": "Swedish",
+          "en": "English"
+        },
+        "mail": "Emails with new jobs",
+        "mails": {
+          "day": "Every day with new jobs",
+          "week": "Once a week",
+          "never": "No emails"
+        },
+        "searchTitle": "Pause the search",
+        "searchText": "We stop looking and send no emails. Your jobs stay.",
+        "dataTitle": "Download your data",
+        "dataText": "You get a file with your profile, your filters and all jobs.",
+        "dataButton": "Download",
+        "devicesTitle": "Sign out everywhere",
+        "devicesText": "All devices are signed out. The links in old emails stop working.",
+        "deleteTitle": "Delete the account",
+        "deleteText": "We delete the profile, the jobs and the notes forever.",
+        "deleteButton": "Delete the account"
+      },
+      "discard": "Undo"
+    },
+    "errors": {
+      "email": "Check that the email address is correct.",
+      "code": "The code is wrong or too old. Check the digits or send a new code.",
+      "consent": "We need your consent to create the account.",
+      "expired": "It took too long. Start again with your email.",
+      "limit": "You have tried many times today. Try again tomorrow.",
+      "headline": "Write a job title.",
+      "url": "The link must start with https://",
+      "signed-out": "You are signed out. Please sign in again.",
+      "copy": "Could not copy. Download the list instead."
+    },
+    "mail": {
+      "subject": "{code} is your code for Saliway",
+      "intro": "Write this code on the website to sign in:",
+      "footer": "The code works for ten minutes. If you did not ask for it, ignore this email."
+    },
+    "privacy": {
+      "title": "Your account",
+      "body": [
+        "You sign in with a code to your email. We have no password that can leak.",
+        "We save your email, your name if you write it, and how often you want emails.",
+        "We also save jobs that you add, their status and your notes. Do not write sensitive details there.",
+        "When you sign in, we store two necessary cookies in your browser. They keep you signed in for 60 days and disappear when you sign out.",
+        "The legal basis is your consent. You can download or delete everything in your account.",
+        "We delete accounts that nobody has opened for six months."
+      ]
+    }
   }
 }

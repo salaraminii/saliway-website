@@ -1,7 +1,7 @@
 'use client';
 
-// The other filters and the profile on the personal page (the job titles are in SearchTitles.tsx).
-// The AI has already filled them in; changing them is optional.
+// Two groups of fields in the account: the filters of the search, and the profile from the CV
+// (the job titles are in SearchTitles.tsx). The AI has already filled them in; changing them is optional.
 import { useId, useState, type ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { JOB_LIMITS, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type Worktime } from '@/lib/jobs/types';
@@ -38,19 +38,14 @@ function Check({ checked, onChange, children }: { checked: boolean; onChange: (v
   );
 }
 
-export default function ProfileFields({ labels, value, onChange }: { labels: JobsLabels; value: Settings; onChange: (v: Settings) => void }) {
+type Props = { labels: JobsLabels; value: Settings; onChange: (v: Settings) => void };
+
+export function FilterFields({ labels, value, onChange }: Props) {
   const t = labels.profile;
   const id = useId();
   const { profile, filters } = value;
   const setProfile = (p: Partial<JobProfile>) => onChange({ ...value, profile: { ...profile, ...p } });
   const setFilters = (f: Partial<JobFilters>) => onChange({ ...value, filters: { ...filters, ...f } });
-
-  const lists = [
-    ['skills', JOB_LIMITS.list],
-    ['certificates', 12],
-    ['education', 8],
-    ['languages', 10],
-  ] as const;
 
   return (
     <div className="space-y-6">
@@ -107,7 +102,25 @@ export default function ProfileFields({ labels, value, onChange }: { labels: Job
           </div>
         </div>
       </div>
+    </div>
+  );
+}
 
+export function SkillFields({ labels, value, onChange }: Props) {
+  const t = labels.profile;
+  const id = useId();
+  const { profile } = value;
+  const setProfile = (p: Partial<JobProfile>) => onChange({ ...value, profile: { ...profile, ...p } });
+
+  const lists = [
+    ['skills', JOB_LIMITS.list],
+    ['certificates', 12],
+    ['education', 8],
+    ['languages', 10],
+  ] as const;
+
+  return (
+    <div className="space-y-6">
       {lists.map(([key, max]) => (
         <div key={key}>
           <label htmlFor={`${id}-${key}`} className="field-label">{t[key]}</label>

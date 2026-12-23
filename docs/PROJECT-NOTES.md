@@ -86,18 +86,33 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 
 Free test service (client request 2026-12-23): a person uploads a CV and gets at most five fitting jobs a day from Platsbanken. Words: see `GLOSSARY.md`.
 
-- Pages: `/sv/jobbmatchning` (sign-up) and `/sv/jobbmatchning/din-sida` (personal page). Linked from the Services menu, the footer, the home page and the Services page (client request 2026-12-23, `components/jobs/JobsPromo.tsx`). Still `noindex` and not in the sitemap during the test. All links disappear when `JOBS_ENABLED` is not 1 (after a new deployment). Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
+- Pages: `/sv/jobbmatchning` (sign-up) and the account (see "Accounts"). `/sv/jobbmatchning/din-sida` only opens the personal links in the emails. Linked from the Services menu, the footer, the home page and the Services page (client request 2026-12-23, `components/jobs/JobsPromo.tsx`). Still `noindex` and not in the sitemap during the test. All links disappear when `JOBS_ENABLED` is not 1 (after a new deployment). Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
 - **Closed in production until `JOBS_ENABLED=1`.** The pages are static, so deploy again after you change it.
-- Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> link by email -> the first search (14 days back) starts when the link is opened -> one search each morning. Changing the filters on the personal page is optional.
-- Two groups of job titles (client request 2026-12-23): `titles` (the AI chose them from the CV) and `ownTitles` (the person added them, in the sign-up as a free wish or on the personal page, at most 4). Both are searched and take turns. After a change of the search, the next run looks back 14 days again (`changedAt`).
+- Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> link by email -> the first search (14 days back) starts when the link is opened -> one search each morning. Changing the filters in the account is optional.
+- Two groups of job titles (client request 2026-12-23): `titles` (the AI chose them from the CV) and `ownTitles` (the person added them, in the sign-up as a free wish or in the account, at most 4). Both are searched and take turns. After a change of the search, the next run looks back 14 days again (`changedAt`).
 - Languages: only Swedish and English. The explanations have the language of the page where the person signed up.
 - Ads: the open JobSearch API of Arbetsförmedlingen (no key). One search per job title. Hard rules (deadline, driving licence, experience, hours, town) run before the AI. At most 40 ads per person and run go to the AI.
 - AI: Claude Haiku 5.5. Score 1-10; only 7 or higher is shown, at most five. The code accepts only ads that were sent to the AI.
 - Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sali's 10 USD), 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
-- No password and no cookie: the personal link is signed (`lib/jobs/links.ts`). The code is after `#`, so it is never in a server log.
+- The personal link is signed (`lib/jobs/links.ts`). The code is after `#`, so it is never in a server log. It signs the person in.
 - Privacy: the CV is never stored. The AI does not get the email address. Everything is deleted with one button, after 6 months without a visit, or after 2 days if the link is never used.
-- Emails: only when there is a new match. They hold the jobs, why they fit, and the link to the personal page (client request 2026-12-23). Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) works without a domain, up to 500 a day. Without Gmail, Resend is used, which only reaches the account owner until a domain is verified.
+- Emails: only when there is a new match. They hold the jobs, why they fit, and the personal link (client request 2026-12-23). The person chooses how often: every day, once a week, or never. Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) works without a domain, up to 500 a day. Without Gmail, Resend is used, which only reaches the account owner until a domain is verified.
 - Daily run: Vercel Cron calls `/api/jobs/daily` at 07:00 and 08:00 UTC. Only the run at 09:xx Swedish time works (on Hobby any time between 09:00 and 09:59). `?now=1` runs at once. If something fails, Salar gets a Telegram message with numbers only. The next run looks further back, so no ad is lost.
+
+### Accounts
+
+Client request 2026-12-23: a person can sign up, sign in, and has an own page. One account = one row in `job_users`. It can exist without a CV.
+
+- Pages: `/sv/konto/logga-in`, `/sv/konto/skapa`, `/sv/konto` (English: `/account/sign-in`, `/account/sign-up`, `/account`). `noindex`, not in the sitemap, closed together with Job matching. Code: `lib/account/`, `app/api/account/route.ts`, `app/api/jobs/me/route.ts`, `app/api/jobs/cv/route.ts`, `components/account/`. Database: `supabase/migrations/20261224000000_accounts.sql`.
+- **Run the migration before the deployment.** It only adds things, so the old website keeps working while it runs.
+- Sign-in without a password: a code of six digits by email. It works for ten minutes, one time, with five tries. The database holds only keyed hashes of the address and of the code. The answer is the same for every address, so nobody can find out who has an account.
+- Limits per day: 15 codes per IP, 8 per email address, 250 in total (Gmail sends at most 500 emails a day).
+- Session: a random value in an `HttpOnly` cookie, 60 days, renewed when it is used. The database holds only its hash. A second cookie (`saliway-in`) only tells the header to show "Your account". Both are necessary cookies, so no cookie banner is needed. The privacy text names them.
+- "Sign out everywhere" ends all sessions and makes the links in old emails stop working. "Unsubscribe" in old emails always works.
+- The account has five parts: overview (one next step), jobs (status, note, day of the application, own jobs, calendar file, list for the activity report), search, CV and profile, settings.
+- A new CV replaces what the AI read in the old one. The person's own titles, wish, places and filters stay. At most 5 CVs a day.
+- "Search now" is shown only after a changed search, once a day, because each search costs money.
+- Only people with a CV take one of the places in the test (`JOBS_MAX_USERS`).
 
 Before the public launch:
 

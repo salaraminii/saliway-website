@@ -1,4 +1,4 @@
-// Personal links for Job matching: no password and no cookie. Server only.
+// Personal links in the emails: they sign the person in without a code (app/api/account/route.ts). Server only.
 // A link holds the user id, a version and a signature, so nothing secret is stored in the database.
 // In page links the code is after "#": browsers never send that part to a server, so it is not in any log.
 import { createHmac, timingSafeEqual } from 'node:crypto';
@@ -8,17 +8,18 @@ import { siteHref } from '@/lib/site';
 
 type Kind = 'page' | 'stop';
 
-function key(): Buffer {
+/** A key for one purpose, made from the one secret. Also used for sign-in codes (lib/account/codes.ts). */
+export function derivedKey(purpose: string): Buffer {
   const secret = process.env.JOBS_LINK_SECRET || process.env.CHAT_IP_SALT;
   if (!secret) {
     if (process.env.VERCEL_ENV) throw new Error('JOBS_LINK_SECRET or CHAT_IP_SALT is missing');
-    return Buffer.from('local-development-only');
+    return Buffer.from(`local-development-only:${purpose}`);
   }
-  return createHmac('sha256', secret).update('saliway-job-links-v1').digest();
+  return createHmac('sha256', secret).update(purpose).digest();
 }
 
 const sign = (kind: Kind, id: string, version: number) =>
-  createHmac('sha256', key()).update(`${kind}|${id}|${version}`).digest('base64url');
+  createHmac('sha256', derivedKey('saliway-job-links-v1')).update(`${kind}|${id}|${version}`).digest('base64url');
 
 export const makeCode = (kind: Kind, id: string, version: number) => `${id}.${version}.${sign(kind, id, version)}`;
 

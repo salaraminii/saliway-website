@@ -74,5 +74,12 @@ What the AI read from the CV and the person checked: job titles, skills, educati
 **Match**:
 One job ad with a score of 7 or higher for one person. At most five a day; none is also a normal result.
 
-**Personal page**:
-The page behind the signed link in the email. The link is the only key.
+**Account**:
+A person's own place on the website: jobs, search, CV profile and settings. Swedish: "konto". The person signs in with a code by email; there is no password.
+_Avoid_: Personal page, my pages, dashboard
+
+**Personal link**:
+The signed link in our emails. It opens the account without a code.
+
+**Own job**:
+A job that the person found in another place and added to the account.

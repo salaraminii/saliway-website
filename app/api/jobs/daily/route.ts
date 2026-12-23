@@ -1,9 +1,10 @@
 // The daily run of Job matching, started by Vercel Cron (vercel.json) at 07:00 and 08:00 UTC.
 // Only the run that lands at 09:xx Swedish time works, so it follows summer and winter time (client request 2026-12-23).
-// An email is sent only when there is at least one new match. The answer and the log hold numbers only.
+// An email is sent only when there is at least one new match, and as often as the person wants (lib/jobs/mail.ts).
+// The answer and the log hold numbers only.
 import { cronAuthorized } from '@/lib/cron-auth';
 import { jobsEnabled, json, maxUsers } from '@/lib/jobs/config';
-import { sendDailyMail } from '@/lib/jobs/mail';
+import { sendDueMail } from '@/lib/jobs/mail';
 import { runFor } from '@/lib/jobs/run';
 import { usersToRun } from '@/lib/jobs/store';
 import { swedishDay } from '@/lib/sali/db';
@@ -28,9 +29,10 @@ export async function GET(request: Request): Promise<Response> {
   if (!manual && swedishHour() !== 9) return json({ ran: false, reason: 'not 09:00 in Sweden' });
 
   const started = Date.now();
+  const today = swedishDay();
   const total = { people: 0, matches: 0, emails: 0, failed: 0, skipped: 0 };
   try {
-    const queue = await usersToRun(swedishDay(), maxUsers());
+    const queue = await usersToRun(today, maxUsers());
     total.people = queue.length;
     const worker = async () => {
       for (let user = queue.shift(); user; user = queue.shift()) {
@@ -42,10 +44,11 @@ export async function GET(request: Request): Promise<Response> {
           const result = await runFor(user, 'daily');
           if (result.state === 'failed') total.failed++;
           if (result.state === 'budget' || result.state === 'busy') total.skipped++;
-          if (result.state !== 'done' || result.matches.length === 0) continue;
+          if (result.state !== 'done') continue;
           total.matches += result.matches.length;
-          if ((await sendDailyMail(user, result.matches)) === 'sent') total.emails++;
-          else total.failed++;
+          const mail = await sendDueMail(user, result.matches, today);
+          if (mail === 'sent') total.emails++;
+          else if (mail !== 'not-due') total.failed++;
         } catch (err) {
           total.failed++;
           console.error('[jobs] Daily run, one person failed:', err instanceof Error ? err.message : 'unknown');

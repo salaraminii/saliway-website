@@ -1,14 +1,16 @@
-// Database access for Job matching (supabase/migrations/20261223000000_job_matching.sql). Server only.
+// Database access for Job matching and accounts (supabase/migrations/20261223000000_job_matching.sql and
+// 20261224000000_accounts.sql). Server only.
 import { db } from '@/lib/sali/db';
 import type { AppLocale } from '@/i18n/routing';
 import type { Scored } from './ai';
 import { IDLE_DAYS } from './config';
 import { parseFilters, parseProfile } from './validate';
-import type { JobFilters, JobMatch, JobProfile, JobStatus } from './types';
+import { APPLIED_STATUSES, JOB_LIMITS, type JobFilters, type JobMatch, type JobProfile, type JobStatus, type MailEvery } from './types';
 
 export type JobUser = {
   id: string;
   email: string;
+  name: string;
   locale: AppLocale;
   profile: JobProfile;
   filters: JobFilters;
@@ -18,10 +20,15 @@ export type JobUser = {
   active: boolean;
   lastRunDay: string | null;
   lastSuccessAt: string | null;
+  extraRunDay: string | null;
+  /** When the CV was read. Null = the account has no CV yet, so there is nothing to search for. */
+  cvUpdatedAt: string | null;
+  mailEvery: MailEvery;
+  lastMailDay: string | null;
 };
 
 const USER_COLUMNS =
-  'id,email,locale,profile,filters,link_version,link_sent_at,confirmed_at,active,last_run_day,last_success_at';
+  'id,email,name,locale,profile,filters,link_version,link_sent_at,confirmed_at,active,last_run_day,last_success_at,extra_run_day,cv_updated_at,mail_every,last_mail_day';
 
 function table(name: 'job_users' | 'job_matches' | 'job_seen') {
   const supabase = db();
@@ -39,6 +46,7 @@ function toUser(row: Row): JobUser {
   return {
     id: String(row.id),
     email: String(row.email),
+    name: String(row.name ?? ''),
     locale: row.locale === 'en' ? 'en' : 'sv',
     profile: parseProfile(row.profile),
     filters: parseFilters(row.filters),
@@ -48,6 +56,10 @@ function toUser(row: Row): JobUser {
     active: row.active === true,
     lastRunDay: (row.last_run_day as string) ?? null,
     lastSuccessAt: (row.last_success_at as string) ?? null,
+    extraRunDay: (row.extra_run_day as string) ?? null,
+    cvUpdatedAt: (row.cv_updated_at as string) ?? null,
+    mailEvery: row.mail_every === 'week' || row.mail_every === 'never' ? row.mail_every : 'day',
+    lastMailDay: (row.last_mail_day as string) ?? null,
   };
 }
 
@@ -63,8 +75,23 @@ export async function userById(id: string, version: number): Promise<JobUser | n
   return data ? toUser(data) : null;
 }
 
-export async function countUsers(): Promise<number> {
+/** When something else than the link is the proof: a session (lib/account/session.ts) or a "stop" link of any version. */
+export async function userByIdOnly(id: string): Promise<JobUser | null> {
+  const { data, error } = await table('job_users').select(USER_COLUMNS).eq('id', id).maybeSingle();
+  check('Read user', error);
+  return data ? toUser(data) : null;
+}
+
+/** All accounts, also without a CV. */
+export async function countAccounts(): Promise<number> {
   const { count, error } = await table('job_users').select('id', { count: 'exact', head: true });
+  check('Count accounts', error);
+  return count ?? 0;
+}
+
+/** People with a CV. Only they cost money, so only they take a place in the test. */
+export async function countUsers(): Promise<number> {
+  const { count, error } = await table('job_users').select('id', { count: 'exact', head: true }).not('cv_updated_at', 'is', null);
   check('Count users', error);
   return count ?? 0;
 }
@@ -81,9 +108,51 @@ export async function createUser(email: string, s: Settings): Promise<JobUser | 
   return toUser(data as Row);
 }
 
-export async function saveSettings(id: string, s: Omit<Settings, 'locale'> & { locale?: AppLocale }): Promise<void> {
+/** An account without a CV. The email address is already proved with a code. Null when the account exists. */
+export async function createAccount(email: string, name: string, locale: AppLocale): Promise<JobUser | null> {
+  const empty = { locale, profile: parseProfile({}), filters: parseFilters({}) };
+  const { data, error } = await table('job_users')
+    .insert({ email, name, ...toRow(empty), confirmed_at: new Date().toISOString(), cv_updated_at: null })
+    .select(USER_COLUMNS)
+    .single();
+  if (error?.code === '23505') return null;
+  check('Create account', error);
+  return toUser(data as Row);
+}
+
+/** The person has shown that the email address is theirs: with the personal link or with a code. */
+export async function confirmUser(id: string): Promise<void> {
+  const { error } = await table('job_users').update({ confirmed_at: new Date().toISOString() }).eq('id', id).is('confirmed_at', null);
+  check('Confirm user', error);
+}
+
+export async function saveAccount(id: string, a: { name: string; locale: AppLocale; mailEvery: MailEvery }): Promise<void> {
   const { error } = await table('job_users')
-    .update({ profile: s.profile, filters: s.filters, ...(s.locale ? { locale: s.locale, explain_lang: s.locale } : {}) })
+    .update({ name: a.name, locale: a.locale, explain_lang: a.locale, mail_every: a.mailEvery })
+    .eq('id', id);
+  check('Save account', error);
+}
+
+export async function markMailed(id: string, day: string): Promise<void> {
+  const { error } = await table('job_users').update({ last_mail_day: day }).eq('id', id);
+  check('Mark mail', error);
+}
+
+/** The personal links in old emails stop working. */
+export async function renewLink(user: JobUser): Promise<void> {
+  const { error } = await table('job_users').update({ link_version: user.linkVersion + 1 }).eq('id', user.id);
+  check('Renew link', error);
+}
+
+/** newCv: the profile was just read from a CV. */
+export async function saveSettings(id: string, s: Omit<Settings, 'locale'> & { locale?: AppLocale; newCv?: boolean }): Promise<void> {
+  const { error } = await table('job_users')
+    .update({
+      profile: s.profile,
+      filters: s.filters,
+      ...(s.locale ? { locale: s.locale, explain_lang: s.locale } : {}),
+      ...(s.newCv ? { cv_updated_at: new Date().toISOString() } : {}),
+    })
     .eq('id', id);
   check('Save settings', error);
 }
@@ -116,6 +185,15 @@ export async function claimRun(id: string, day: string | null): Promise<boolean>
   return data === true;
 }
 
+/** "Search now" after a changed search: once per Swedish day. */
+export async function claimExtraRun(id: string, day: string): Promise<boolean> {
+  const supabase = db();
+  if (!supabase) throw new Error('Supabase is not configured');
+  const { data, error } = await supabase.rpc('job_claim_extra_run', { p_user_id: id, p_day: day });
+  check('Claim extra run', error);
+  return data === true;
+}
+
 export async function finishRun(id: string, day: string, startedAt: Date): Promise<void> {
   const { error } = await table('job_users')
     .update({ last_run_day: day, last_success_at: startedAt.toISOString(), run_started_at: null })
@@ -129,12 +207,13 @@ export async function releaseRun(id: string): Promise<void> {
   check('Release run', error);
 }
 
-/** People for the daily run: confirmed, active, not done today, and not away for a long time. */
+/** People for the daily run: with a CV, confirmed, active, not done today, and not away for a long time. */
 export async function usersToRun(day: string, limit: number): Promise<JobUser[]> {
   const since = new Date(Date.now() - IDLE_DAYS * 86_400_000).toISOString();
   const { data, error } = await table('job_users')
     .select(USER_COLUMNS)
     .not('confirmed_at', 'is', null)
+    .not('cv_updated_at', 'is', null)
     .eq('active', true)
     .gte('last_seen_at', since)
     .or(`last_run_day.is.null,last_run_day.neq.${day}`)
@@ -192,19 +271,83 @@ export async function addMatches(userId: string, day: string, matches: Scored[])
   check('Save matches', error);
 }
 
+const MATCH_COLUMNS = 'id,day,score,headline,employer,place,reason,gap,swedish,workplace,deadline,url,status,note,applied_on,own';
+
+/** Jobs that are still new, for the weekly email. Best first. */
+export async function newMatchesSince(userId: string, day: string, limit: number): Promise<JobMatch[]> {
+  const { data, error } = await table('job_matches')
+    .select(MATCH_COLUMNS)
+    .eq('user_id', userId)
+    .eq('status', 'new')
+    .eq('own', false)
+    .gte('day', day)
+    .order('score', { ascending: false })
+    .limit(limit);
+  check('Read new matches', error);
+  return (data ?? []) as JobMatch[];
+}
+
 export async function matchesOf(userId: string): Promise<JobMatch[]> {
   const { data, error } = await table('job_matches')
-    .select('id,day,score,headline,employer,place,reason,gap,swedish,workplace,deadline,url,status')
+    .select(MATCH_COLUMNS)
     .eq('user_id', userId)
     .order('day', { ascending: false })
     .order('score', { ascending: false })
-    .limit(200);
+    .limit(500);
   check('Read matches', error);
   return (data ?? []) as JobMatch[];
 }
 
-export async function setStatus(userId: string, matchId: string, status: JobStatus): Promise<boolean> {
-  const { data, error } = await table('job_matches').update({ status }).eq('id', matchId).eq('user_id', userId).select('id');
-  check('Set status', error);
+type Tracking = { status: JobStatus; note: string; appliedOn: string | null };
+
+/** The day of the application follows the status: it is set when the person has applied, and empty before that. */
+const appliedDay = (t: Tracking, today: string) => (APPLIED_STATUSES.includes(t.status) ? (t.appliedOn ?? today) : null);
+
+export async function trackJob(userId: string, matchId: string, t: Tracking, today: string): Promise<JobMatch | null> {
+  const { data, error } = await table('job_matches')
+    .update({ status: t.status, note: t.note, applied_on: appliedDay(t, today) })
+    .eq('id', matchId)
+    .eq('user_id', userId)
+    .select(MATCH_COLUMNS)
+    .maybeSingle();
+  check('Track job', error);
+  return (data as JobMatch | null) ?? null;
+}
+
+export type OwnJob = Tracking & { headline: string; employer: string; place: string; url: string; deadline: string | null };
+
+/** A job that the person found in another place. Null at the limit. */
+export async function addOwnJob(userId: string, job: OwnJob, today: string): Promise<JobMatch | null> {
+  const { count, error: countError } = await table('job_matches')
+    .select('id', { count: 'exact', head: true })
+    .eq('user_id', userId)
+    .eq('own', true);
+  check('Count own jobs', countError);
+  if ((count ?? 0) >= JOB_LIMITS.ownJobs) return null;
+  const { data, error } = await table('job_matches')
+    .insert({
+      user_id: userId,
+      ad_id: `own:${crypto.randomUUID()}`,
+      day: today,
+      score: null,
+      own: true,
+      headline: job.headline,
+      employer: job.employer,
+      place: job.place,
+      url: job.url,
+      deadline: job.deadline,
+      status: job.status,
+      note: job.note,
+      applied_on: appliedDay(job, today),
+    })
+    .select(MATCH_COLUMNS)
+    .single();
+  check('Add own job', error);
+  return data as JobMatch;
+}
+
+export async function removeOwnJob(userId: string, matchId: string): Promise<boolean> {
+  const { data, error } = await table('job_matches').delete().eq('id', matchId).eq('user_id', userId).eq('own', true).select('id');
+  check('Remove own job', error);
   return (data ?? []).length === 1;
 }

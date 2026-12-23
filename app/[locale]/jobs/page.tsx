@@ -29,7 +29,7 @@ export default async function JobsPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
   if (!jobsEnabled()) notFound();
-  const jobs = (await getMessages()).jobs;
+  const { jobs, account } = await getMessages();
   const labels = pickLabels(jobs);
   const t = jobs.landing;
   const ex = t.example;
@@ -58,7 +58,7 @@ export default async function JobsPage({ params }: Props) {
               <JobsArt className="mx-auto h-auto w-full max-w-[380px]" />
             </div>
           </div>
-          <JobSignup labels={labels} locale={locale} />
+          <JobSignup labels={labels} account={{ ...account.already, question: account.signUp.other, signIn: account.signUp.otherLink }} locale={locale} />
         </div>
       </section>
 

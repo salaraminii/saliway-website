@@ -31,7 +31,12 @@ export const routing = defineRouting({
     // Job matching (client request 2026-12-23). The website links to it (client request
     // 2026-12-23). Test phase: not in PAGES, so not in the sitemap, and noindex.
     '/jobs': { sv: '/jobbmatchning', en: '/job-matching' },
+    // The personal link in the emails. It signs the person in and goes on to the account.
     '/jobs/page': { sv: '/jobbmatchning/din-sida', en: '/job-matching/your-page' },
+    // Accounts (client request 2026-12-23). Not in the sitemap, and noindex.
+    '/account': { sv: '/konto', en: '/account' },
+    '/account/sign-in': { sv: '/konto/logga-in', en: '/account/sign-in' },
+    '/account/sign-up': { sv: '/konto/skapa', en: '/account/sign-up' },
   },
 });
 

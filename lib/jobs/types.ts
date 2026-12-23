@@ -2,7 +2,7 @@
 export const WORKTIMES = ['any', 'full', 'part'] as const;
 export type Worktime = (typeof WORKTIMES)[number];
 
-/** What the AI read from the CV. The person can change it on the personal page. The CV itself is not stored. */
+/** What the AI read from the CV. The person can change it in the account. The CV itself is not stored. */
 export type JobProfile = {
   /** Job titles that the AI chose from the CV. */
   titles: string[];
@@ -33,14 +33,24 @@ export type JobFilters = {
   noExperience: boolean;
 };
 
-export type JobStatus = 'new' | 'applied' | 'not_relevant';
+/** The steps of a job in the account, in order. */
+export const JOB_STATUSES = ['new', 'saved', 'applied', 'interview', 'offer', 'rejected', 'not_relevant'] as const;
+export type JobStatus = (typeof JOB_STATUSES)[number];
+/** From here on the person has applied, so the job has a day in applied_on. */
+export const APPLIED_STATUSES: readonly JobStatus[] = ['applied', 'interview', 'offer', 'rejected'];
+
+/** How often the person wants emails with new jobs. */
+export const MAIL_EVERY = ['day', 'week', 'never'] as const;
+export type MailEvery = (typeof MAIL_EVERY)[number];
+
 export type SwedishLevel = 'fluent' | 'basic' | 'english_ok' | 'unclear';
 export type Workplace = 'onsite' | 'hybrid' | 'remote' | 'unclear';
 
 export type JobMatch = {
   id: string;
   day: string;
-  score: number;
+  /** Null for a job that the person added. */
+  score: number | null;
   headline: string;
   employer: string;
   place: string;
@@ -51,9 +61,16 @@ export type JobMatch = {
   deadline: string | null;
   url: string;
   status: JobStatus;
+  note: string;
+  applied_on: string | null;
+  /** The person found this job in another place and added it. */
+  own: boolean;
 };
 
 export const JOB_LIMITS = {
+  name: 80,
+  note: 1000,
+  ownJobs: 200,
   email: 254,
   titles: 6,
   ownTitles: 4,

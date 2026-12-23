@@ -12,7 +12,8 @@ export default async function SiteHeader() {
   const home = await getTranslations('home');
   const serviceItems = (services.raw('items') as { title: string }[]).map((s) => s.title);
 
-  const promo = (await getMessages()).jobs.promo;
+  const { jobs, account } = await getMessages();
+  const promo = jobs.promo;
 
   return (
     // One flat white bar on all screens, 76 px high, with a thin line under it (design of 2026-12-23).
@@ -44,6 +45,7 @@ export default async function SiteHeader() {
             cta: common('ctaPrimary'),
             serviceItems,
             jobs: jobsEnabled() ? { name: promo.name, badge: promo.badge } : null,
+            account: jobsEnabled() ? account.nav : null,
             how: home('how.title'),
           }}
         />

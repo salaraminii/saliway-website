@@ -59,8 +59,9 @@ export default async function PrivacyPage({ params }: Props) {
   const newTab = (await getTranslations('contact'))('form.newTab');
   const nav = await getTranslations('nav');
   type Section = { title: string; body: string[] };
-  // The Job matching section is shown only while the service is open.
-  const sections = [...(t.raw('sections') as Section[]), ...(jobsEnabled() ? [(await getMessages()).jobs.privacy] : [])];
+  const { jobs, account } = await getMessages();
+  // The sections about Job matching and accounts are shown only while the service is open.
+  const sections = [...(t.raw('sections') as Section[]), ...(jobsEnabled() ? [jobs.privacy, account.privacy] : [])];
 
   return (
     <section className="bg-bg">
