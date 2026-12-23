@@ -6,11 +6,15 @@
 //      help either, it builds without the list: the site always works, only this one protection is weaker.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
-const PAGES = join(ROOT, '.next/server/app');
+// Where the finished pages are: on Vercel (it moves them), and on every other computer.
+const PLACES = [
+  { dir: join(ROOT, '.next/output/functions'), end: '.prerender-fallback.html' },
+  { dir: join(ROOT, '.next/server/app'), end: '.html' },
+];
 const DIR = join(ROOT, 'node_modules/.cache/saliway');
 const FILE = join(DIR, 'csp-hashes.json');
 const id = process.env.VERCEL_GIT_COMMIT_SHA || `local-${Date.now().toString(36)}`;
@@ -21,46 +25,49 @@ function build(file) {
   if (status !== 0) process.exit(status ?? 1);
 }
 
-/** { "/sv/about": ["sha256-…"] }: every script in the HTML that can run. Data blocks (JSON-LD) can't run. */
-function readHashes() {
-  const out = {};
-  for (const name of readdirSync(PAGES, { recursive: true })) {
-    const path = String(name).replaceAll('\\', '/');
-    if (!/^(sv|en)(\/.*)?\.html$/.test(path)) continue;
-    const list = new Set();
-    for (const [, attributes, code] of readFileSync(join(PAGES, path), 'utf8').matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
-      if (/\ssrc=/.test(attributes) || /type="(?!module|text\/javascript)/.test(attributes)) continue;
-      list.add(`sha256-${createHash('sha256').update(code).digest('base64')}`);
-    }
-    out[`/${path.slice(0, -5)}`] = [...list].sort();
+/** The hashes of every script in the HTML that can run. Data blocks (JSON-LD) can't run. */
+function hashesOf(html) {
+  const list = new Set();
+  for (const [, attributes, code] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+    if (/\ssrc=/.test(attributes) || /type="(?!module|text\/javascript)/.test(attributes)) continue;
+    list.add(`sha256-${createHash('sha256').update(code).digest('base64')}`);
   }
-  return JSON.stringify(Object.fromEntries(Object.entries(out).sort()));
+  return [...list].sort();
 }
 
-build('');
-if (process.env.VERCEL) {
-  console.log('DEBUG adapter', process.env.NEXT_ADAPTER_PATH, 'cwd', ROOT);
-  for (const dir of [join(ROOT, '.next'), join(ROOT, '.vercel'), '/vercel/output']) {
-    let list = [];
-    try { list = readdirSync(dir, { recursive: true }).map(String); } catch (e) { console.log('DEBUG', dir, e.code); }
-    const html = list.filter((f) => f.endsWith('.html'));
-    console.log('DEBUG', dir, list.length, 'files', html.length, 'html', html.slice(0, 12).join(' | '), '| about:', list.filter((f) => /about/.test(f)).slice(0, 12).join(' | '));
+/** { "/sv/about": ["sha256-…"] } */
+function readHashes() {
+  const out = {};
+  for (const { dir, end } of PLACES) {
+    if (Object.keys(out).length || !existsSync(dir)) continue;
+    for (const name of readdirSync(dir, { recursive: true })) {
+      const path = String(name).replaceAll('\\', '/');
+      if (path.endsWith(end) && /^(sv|en)(\/|\.)/.test(path)) out[`/${path.slice(0, -end.length)}`] = hashesOf(readFileSync(join(dir, path), 'utf8'));
+    }
   }
+  return out;
 }
+
+const text = (hashes) => JSON.stringify(Object.fromEntries(Object.entries(hashes).sort()));
+
+build('');
 let hashes = readHashes();
 mkdirSync(DIR, { recursive: true });
 for (let attempt = 1; ; attempt += 1) {
-  writeFileSync(FILE, hashes);
-  build(FILE);
-  const now = readHashes();
-  if (now === hashes) {
-    console.log(`\nSecurity policy: ${Object.keys(JSON.parse(hashes)).length} pages, only our own scripts.`);
-    break;
+  const pages = Object.keys(hashes).length;
+  if (pages) {
+    writeFileSync(FILE, text(hashes));
+    build(FILE);
+    const now = readHashes();
+    if (text(now) === text(hashes)) {
+      console.log(`\nSecurity policy: ${pages} pages, only our own scripts.`);
+      break;
+    }
+    hashes = now;
   }
-  if (attempt === 2) {
-    console.warn('\nWARNING: the scripts in the pages change with every build. The site is built without the list of scripts.');
+  if (!pages || attempt === 2) {
+    console.warn(`\nWARNING: ${pages ? 'the scripts in the pages change with every build' : 'no finished pages found'}. The site works, but without the list of our own scripts.`);
     build('');
     break;
   }
-  hashes = now;
 }
