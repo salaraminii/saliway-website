@@ -612,5 +612,162 @@
     "commandStart": "Start a new conversation",
     "about": "Saliway's AI assistant. Answers questions about AI in your business.",
     "description": "I'm Sali, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over. Please don't write personal data here."
+  },
+  "jobs": {
+    "title": "Jobs that fit your CV",
+    "metaDescription": "Upload your CV and get jobs from Platsbanken that fit you. Free during the test period.",
+    "lead": "Our AI reads your CV and searches Platsbanken every morning. You get at most five jobs a day, and why they fit.",
+    "free": "Free during the test period. We are not part of Arbetsförmedlingen.",
+    "steps": [
+      "Your CV",
+      "Check",
+      "Done"
+    ],
+    "form": {
+      "fileLabel": "Upload your CV",
+      "fileHint": "PDF, at most 4 MB.",
+      "fileButton": "Choose file",
+      "or": "or",
+      "textLabel": "Paste the text from your CV",
+      "consent": "I agree that AI reads my CV and that Saliway saves my profile to find jobs.",
+      "consentHint": "The CV itself is never saved. Please remove your personal number and sensitive details first.",
+      "privacyLink": "Privacy policy",
+      "newTab": "(opens in a new tab)",
+      "read": "Read this CV",
+      "reading": "Reading your CV…"
+    },
+    "profile": {
+      "title": "Is this right?",
+      "lead": "This is how the AI understood your CV. Change anything that is wrong.",
+      "titles": "Job titles to search for",
+      "titlesHint": "At most six, in Swedish. These words control the search.",
+      "addTitle": "Add a job title",
+      "goal": "What would you like to work with?",
+      "goalHint": "Important if you want to change career.",
+      "skills": "Skills",
+      "certificates": "Certificates and licences",
+      "education": "Education",
+      "languages": "Languages",
+      "listHint": "Put a comma between each one.",
+      "years": "Years of work experience",
+      "where": "Where do you want to work?",
+      "allSweden": "All of Sweden, if you do not choose a county.",
+      "towns": "Only these towns",
+      "townsHint": "Leave empty for the whole county. Put a comma between each one.",
+      "remote": "Also show remote jobs in all of Sweden",
+      "worktime": "Working hours",
+      "worktimes": {
+        "any": "Does not matter",
+        "full": "Full-time",
+        "part": "Part-time"
+      },
+      "licence": "Has a driving licence (B)",
+      "noExperience": "Only show jobs that need no experience",
+      "lang": "Language for the explanations",
+      "remove": "Remove {title}"
+    },
+    "signup": {
+      "email": "Your email",
+      "emailHint": "You get a link to your own page. You need no password.",
+      "submit": "Send the link",
+      "sending": "Sending…",
+      "back": "Start again",
+      "doneTitle": "Check your email",
+      "doneText": "We sent a link to {email}. Open it and press Start. Please check the spam folder too."
+    },
+    "page": {
+      "title": "Your jobs",
+      "metaDescription": "Your own page for job matching.",
+      "loading": "Loading your page…",
+      "startTitle": "Time to start",
+      "startText": "We look through jobs from the last 14 days. It takes about a minute.",
+      "start": "Start",
+      "starting": "Looking for jobs…",
+      "today": "Last search: {day}",
+      "tomorrow": "The next search is tomorrow morning. You get an email when there are new jobs.",
+      "empty": "We have not found a good enough fit yet. Try adding more job titles or towns.",
+      "score": "{score} of 10",
+      "why": "Why it fits",
+      "gap": "Keep in mind",
+      "deadline": "Apply by {day}",
+      "swedish": {
+        "fluent": "Needs good Swedish",
+        "basic": "Basic Swedish is enough",
+        "english_ok": "English is enough",
+        "unclear": ""
+      },
+      "workplace": {
+        "onsite": "On site",
+        "hybrid": "Hybrid",
+        "remote": "Remote",
+        "unclear": ""
+      },
+      "open": "Open the ad",
+      "applied": "Applied",
+      "notRelevant": "Not for you",
+      "undo": "Undo",
+      "filterLabel": "Show",
+      "filters": {
+        "new": "New",
+        "applied": "Applied",
+        "all": "All"
+      },
+      "nothingHere": "Nothing here yet.",
+      "settings": "Change the search",
+      "save": "Save",
+      "saving": "Saving…",
+      "saved": "Saved. The change counts from the next search.",
+      "pause": "Pause the search",
+      "resume": "Start the search again",
+      "paused": "The search is paused. You get no emails.",
+      "delete": "Delete everything about you",
+      "deleteAsk": "Do you want to delete your profile and all jobs? This cannot be undone.",
+      "deleteYes": "Yes, delete",
+      "cancel": "Cancel",
+      "deleted": "Everything is deleted. Welcome back any time.",
+      "keep": "The link is your key. Do not share it with others.",
+      "ai": "AI can be wrong. Always read the whole ad before you apply."
+    },
+    "errors": {
+      "empty": "Choose a PDF or paste the text from your CV.",
+      "consent": "We need your consent to read your CV.",
+      "not-pdf": "The file is not a PDF. Save your CV as a PDF and try again.",
+      "too-large": "The file is too large. The limit is 4 MB.",
+      "not-cv": "This does not look like a CV. Try another file or paste the text.",
+      "titles": "Add at least one job title.",
+      "email": "Check that the email address is correct.",
+      "limit": "You have tried many times today. Try again tomorrow.",
+      "full": "The test is full right now. If you already have a page, we sent your link.",
+      "busy": "A search is already running. Reload the page in a few minutes.",
+      "link": "The link does not work. Create a new page to get a new link.",
+      "unavailable": "Something went wrong. Try again in a moment.",
+      "newPage": "Go to the start page for job matching"
+    },
+    "mail": {
+      "linkSubject": "Your link to job matching",
+      "linkIntro": "Here is the link to your own page. Open it and press Start, and we begin the search.",
+      "linkButton": "Open your page",
+      "linkFooter": "If you did not ask for this, ignore this email. The details are then deleted after two days.",
+      "dailySubjectOne": "1 new job that fits you",
+      "dailySubject": "{count} new jobs that fit you",
+      "dailyIntro": "We found new jobs that fit your CV.",
+      "dailyButton": "See the jobs",
+      "dailyFooter": "You can pause the search or delete everything on your page."
+    },
+    "privacy": {
+      "title": "Job matching",
+      "body": [
+        "Job matching is a separate service. Here we make a profile from your CV, unlike in the contact form.",
+        "Your CV is sent to Anthropic, whose AI reads it. We do not save the CV itself.",
+        "We save your email, your profile, your filters and the jobs we find. Everything is in our database in the EU.",
+        "Every day, AI compares your profile with job ads and gives them a score. The AI does not get your email address.",
+        "The score is only a suggestion for you. Employers do not see it, and you decide what to apply for.",
+        "The legal basis is your consent. You withdraw it by deleting everything on your page.",
+        "The emails are sent through Google (Gmail) or Resend, companies in the USA. They hold only a number and your link.",
+        "We delete everything if you have not opened your page for six months. Jobs are deleted after six months.",
+        "Do not include sensitive details, for example about health or religion. We do not use your details for advertising.",
+        "Anthropic is a company in the USA. The transfer is protected by the EU standard contractual clauses in Anthropic's data processing agreement."
+      ]
+    }
   }
 }

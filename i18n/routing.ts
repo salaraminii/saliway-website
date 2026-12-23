@@ -28,6 +28,9 @@ export const routing = defineRouting({
     '/about': { sv: '/om-oss', en: '/about' },
     '/contact': { sv: '/kontakt', en: '/contact' },
     '/privacy': { sv: '/integritetspolicy', en: '/privacy' },
+    // Job matching (client request 2026-12-23). Test phase: not in PAGES, so not in the sitemap, and noindex.
+    '/jobs': { sv: '/jobbmatchning', en: '/job-matching' },
+    '/jobs/page': { sv: '/jobbmatchning/din-sida', en: '/job-matching/your-page' },
   },
 });
 

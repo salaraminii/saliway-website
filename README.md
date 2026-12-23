@@ -21,6 +21,8 @@ that answers visitor questions on the website and in Telegram.
 - **Telegram bot** ([@Saliway_bot](https://t.me/Saliway_bot)) with the same
   model, prompt and guards as the website chat.
 - **Morning report**: a Vercel Cron job sends daily numbers to email and Telegram.
+- **Job matching** (test, closed in production until it is switched on): compares a CV with
+  new job ads on Platsbanken each morning and shows the best matches with a reason.
 - GDPR: request data is deleted after 12 months by a nightly database job.
 - Content checks: a script makes sure both languages have the same keys and
   that texts follow the style rules (short sentences, no hype words).

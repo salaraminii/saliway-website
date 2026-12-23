@@ -5,6 +5,7 @@ import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { BOOKING_PRIVACY_URL, LINKEDIN_URL } from '@/lib/site';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
+import { jobsEnabled } from '@/lib/jobs/config';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -57,7 +58,10 @@ export default async function PrivacyPage({ params }: Props) {
   const t = await getTranslations('privacy');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const nav = await getTranslations('nav');
-  const sections = t.raw('sections') as { title: string; body: string[] }[];
+  const jobs = await getTranslations('jobs');
+  type Section = { title: string; body: string[] };
+  // The Job matching section is shown only while the service is open.
+  const sections = [...(t.raw('sections') as Section[]), ...(jobsEnabled() ? [jobs.raw('privacy') as Section] : [])];
 
   return (
     <section className="bg-bg">

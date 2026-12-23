@@ -61,3 +61,18 @@ _Avoid_: Daily digest, log
 **Request alert**:
 A Telegram message to Salar right after a Consultation request: only that one came in, its language and company size. The details (name, email, message) are only in the email notification.
 _Avoid_: Lead alert, notification (that is the email)
+
+## Job matching
+
+**Job matching**:
+The free test service that compares a CV with new job ads on Platsbanken. Swedish: "jobbmatchning". Not a part of Arbetsförmedlingen and not a recruitment service.
+_Avoid_: Job agent, recruitment
+
+**Profile**:
+What the AI read from the CV and the person checked: job titles, skills, education, certificates, languages and years. The CV itself is not kept.
+
+**Match**:
+One job ad with a score of 7 or higher for one person. At most five a day; none is also a normal result.
+
+**Personal page**:
+The page behind the signed link in the email. The link is the only key.

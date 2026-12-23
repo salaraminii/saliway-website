@@ -612,5 +612,162 @@
     "commandStart": "Starta en ny konversation",
     "about": "Saliways AI-assistent. Svarar på frågor om AI i ditt företag.",
     "description": "Jag är Sali, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över. Skriv inga personuppgifter här."
+  },
+  "jobs": {
+    "title": "Jobb som passar ditt CV",
+    "metaDescription": "Ladda upp ditt CV och få jobb från Platsbanken som passar dig. Gratis under testperioden.",
+    "lead": "Vår AI läser ditt CV och söker i Platsbanken varje morgon. Du får högst fem jobb om dagen, och varför de passar.",
+    "free": "Gratis under testperioden. Vi är inte en del av Arbetsförmedlingen.",
+    "steps": [
+      "Ditt CV",
+      "Kontrollera",
+      "Klart"
+    ],
+    "form": {
+      "fileLabel": "Ladda upp ditt CV",
+      "fileHint": "PDF, högst 4 MB.",
+      "fileButton": "Välj fil",
+      "or": "eller",
+      "textLabel": "Klistra in texten från ditt CV",
+      "consent": "Jag godkänner att AI läser mitt CV och att Saliway sparar min profil för att hitta jobb.",
+      "consentHint": "Själva CV:t sparas aldrig. Ta gärna bort personnummer och känsliga uppgifter först.",
+      "privacyLink": "Integritetspolicy",
+      "newTab": "(öppnas i en ny flik)",
+      "read": "Läs CV:t",
+      "reading": "Läser ditt CV…"
+    },
+    "profile": {
+      "title": "Stämmer det här?",
+      "lead": "Så här har AI förstått ditt CV. Ändra det som inte stämmer.",
+      "titles": "Jobbtitlar att söka efter",
+      "titlesHint": "Högst sex, på svenska. De här orden styr sökningen.",
+      "addTitle": "Lägg till jobbtitel",
+      "goal": "Vad vill du helst jobba med?",
+      "goalHint": "Viktigt om du vill byta yrke.",
+      "skills": "Kunskaper",
+      "certificates": "Certifikat och körkort",
+      "education": "Utbildning",
+      "languages": "Språk",
+      "listHint": "Skriv ett komma mellan varje.",
+      "years": "År av arbetslivserfarenhet",
+      "where": "Var vill du jobba?",
+      "allSweden": "Hela Sverige, om du inte väljer något län.",
+      "towns": "Bara de här orterna",
+      "townsHint": "Lämna tomt för hela länet. Skriv ett komma mellan varje.",
+      "remote": "Visa även distansjobb i hela Sverige",
+      "worktime": "Arbetstid",
+      "worktimes": {
+        "any": "Spelar ingen roll",
+        "full": "Heltid",
+        "part": "Deltid"
+      },
+      "licence": "Har B-körkort",
+      "noExperience": "Visa bara jobb utan krav på erfarenhet",
+      "lang": "Språk för förklaringarna",
+      "remove": "Ta bort {title}"
+    },
+    "signup": {
+      "email": "Din e-post",
+      "emailHint": "Du får en länk till din egen sida. Du behöver inget lösenord.",
+      "submit": "Skicka länken",
+      "sending": "Skickar…",
+      "back": "Börja om",
+      "doneTitle": "Titta i din e-post",
+      "doneText": "Vi har skickat en länk till {email}. Öppna den och tryck på Starta. Titta även i skräpposten."
+    },
+    "page": {
+      "title": "Dina jobb",
+      "metaDescription": "Din egen sida för jobbmatchning.",
+      "loading": "Hämtar din sida…",
+      "startTitle": "Nu är det dags att börja",
+      "startText": "Vi letar bland jobb från de senaste 14 dagarna. Det tar ungefär en minut.",
+      "start": "Starta",
+      "starting": "Letar efter jobb…",
+      "today": "Senaste sökningen: {day}",
+      "tomorrow": "Nästa sökning görs i morgon bitti. Du får e-post när det finns nya jobb.",
+      "empty": "Vi hittade inget som passar tillräckligt bra än. Lägg gärna till fler jobbtitlar eller orter.",
+      "score": "{score} av 10",
+      "why": "Varför det passar",
+      "gap": "Tänk på",
+      "deadline": "Sök senast {day}",
+      "swedish": {
+        "fluent": "Kräver god svenska",
+        "basic": "Enkel svenska räcker",
+        "english_ok": "Engelska räcker",
+        "unclear": ""
+      },
+      "workplace": {
+        "onsite": "På plats",
+        "hybrid": "Hybrid",
+        "remote": "Distans",
+        "unclear": ""
+      },
+      "open": "Öppna annonsen",
+      "applied": "Har sökt",
+      "notRelevant": "Passar inte",
+      "undo": "Ångra",
+      "filterLabel": "Visa",
+      "filters": {
+        "new": "Nya",
+        "applied": "Sökta",
+        "all": "Alla"
+      },
+      "nothingHere": "Här finns inget ännu.",
+      "settings": "Ändra sökningen",
+      "save": "Spara",
+      "saving": "Sparar…",
+      "saved": "Sparat. Ändringen gäller från nästa sökning.",
+      "pause": "Pausa sökningen",
+      "resume": "Starta sökningen igen",
+      "paused": "Sökningen är pausad. Du får ingen e-post.",
+      "delete": "Radera allt om dig",
+      "deleteAsk": "Vill du radera din profil och alla jobb? Det går inte att ångra.",
+      "deleteYes": "Ja, radera",
+      "cancel": "Avbryt",
+      "deleted": "Allt är raderat. Välkommen tillbaka när du vill.",
+      "keep": "Länken är din nyckel. Dela den inte med andra.",
+      "ai": "AI kan ha fel. Läs alltid hela annonsen innan du söker."
+    },
+    "errors": {
+      "empty": "Välj en PDF eller klistra in texten från ditt CV.",
+      "consent": "Du behöver godkänna för att vi ska kunna läsa ditt CV.",
+      "not-pdf": "Filen är inte en PDF. Spara ditt CV som PDF och försök igen.",
+      "too-large": "Filen är för stor. Den får vara högst 4 MB.",
+      "not-cv": "Det ser inte ut som ett CV. Prova en annan fil eller klistra in texten.",
+      "titles": "Lägg till minst en jobbtitel.",
+      "email": "Kontrollera att e-postadressen är rätt skriven.",
+      "limit": "Du har försökt många gånger i dag. Försök igen i morgon.",
+      "full": "Testet är fullt just nu. Har du redan en sida har vi skickat din länk.",
+      "busy": "En sökning pågår redan. Ladda om sidan om några minuter.",
+      "link": "Länken fungerar inte. Skapa en ny sida för att få en ny länk.",
+      "unavailable": "Något gick fel. Försök igen om en stund.",
+      "newPage": "Till startsidan för jobbmatchning"
+    },
+    "mail": {
+      "linkSubject": "Din länk till jobbmatchningen",
+      "linkIntro": "Här är länken till din egen sida. Öppna den och tryck på Starta, så börjar vi leta.",
+      "linkButton": "Öppna din sida",
+      "linkFooter": "Har du inte bett om detta kan du strunta i mejlet. Då raderas uppgifterna efter två dagar.",
+      "dailySubjectOne": "1 nytt jobb som passar dig",
+      "dailySubject": "{count} nya jobb som passar dig",
+      "dailyIntro": "Vi har hittat nya jobb som passar ditt CV.",
+      "dailyButton": "Se jobben",
+      "dailyFooter": "Du kan pausa sökningen eller radera allt på din sida."
+    },
+    "privacy": {
+      "title": "Jobbmatchningen",
+      "body": [
+        "Jobbmatchningen är en egen tjänst. Här gör vi en profil av ditt CV, till skillnad från i kontaktformuläret.",
+        "Ditt CV skickas till Anthropic, vars AI läser det. Vi sparar inte själva CV:t.",
+        "Vi sparar din e-post, din profil, dina filter och de jobb vi hittar. Allt ligger i vår databas inom EU.",
+        "Varje dag jämför AI din profil med jobbannonser och ger dem poäng. AI får inte din e-postadress.",
+        "Poängen är bara förslag till dig. Arbetsgivare ser den inte, och du bestämmer själv vad du söker.",
+        "Den rättsliga grunden är ditt samtycke. Du återkallar det genom att radera allt på din sida.",
+        "E-posten skickas via Google (Gmail) eller Resend, företag i USA. Mejlen innehåller bara antal jobb och din länk.",
+        "Vi raderar allt om du inte har öppnat din sida på sex månader. Jobben raderas efter sex månader.",
+        "Skriv inga känsliga uppgifter, till exempel om hälsa eller religion. Vi använder inte dina uppgifter till reklam.",
+        "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal."
+      ]
+    }
   }
 }
