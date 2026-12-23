@@ -1,11 +1,8 @@
 // Shapes and limits for Job matching, shared by the browser and the server. No secrets here.
-export const EXPLAIN_LANGS = ['sv', 'en', 'fa', 'ar', 'ckb'] as const;
-export type ExplainLang = (typeof EXPLAIN_LANGS)[number];
-
 export const WORKTIMES = ['any', 'full', 'part'] as const;
 export type Worktime = (typeof WORKTIMES)[number];
 
-/** What the AI read from the CV. The person can change it. The CV itself is not stored. */
+/** What the AI read from the CV. The person can change it on the personal page. The CV itself is not stored. */
 export type JobProfile = {
   titles: string[];
   goal: string;

@@ -1,5 +1,5 @@
 // Checks everything that comes from the browser or from the AI before it is used or stored.
-import { EXPLAIN_LANGS, JOB_LIMITS as L, REGIONS, WORKTIMES, type ExplainLang, type JobFilters, type JobProfile, type Worktime } from './types';
+import { JOB_LIMITS as L, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type Worktime } from './types';
 
 type Raw = Record<string, unknown>;
 const obj = (v: unknown): Raw => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Raw) : {});
@@ -52,10 +52,6 @@ export function parseFilters(v: unknown): JobFilters {
     licence: f.licence === true,
     noExperience: f.noExperience === true,
   };
-}
-
-export function parseLang(v: unknown): ExplainLang | null {
-  return EXPLAIN_LANGS.includes(v as ExplainLang) ? (v as ExplainLang) : null;
 }
 
 export function parseEmail(v: unknown): string | null {

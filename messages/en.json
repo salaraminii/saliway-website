@@ -616,29 +616,25 @@
   "jobs": {
     "title": "Jobs that fit your CV",
     "metaDescription": "Upload your CV and get jobs from Platsbanken that fit you. Free during the test period.",
-    "lead": "Our AI reads your CV and searches Platsbanken every morning. You get at most five jobs a day, and why they fit.",
+    "lead": "Upload your CV, and our AI chooses the right search words and filters in Platsbanken. Every morning you get at most five jobs that fit.",
     "free": "Free during the test period. We are not part of Arbetsförmedlingen.",
-    "steps": [
-      "Your CV",
-      "Check",
-      "Done"
-    ],
     "form": {
       "fileLabel": "Upload your CV",
       "fileHint": "PDF, at most 4 MB.",
       "fileButton": "Choose file",
-      "or": "or",
       "textLabel": "Paste the text from your CV",
       "consent": "I agree that AI reads my CV and that Saliway saves my profile to find jobs.",
       "consentHint": "The CV itself is never saved. Please remove your personal number and sensitive details first.",
       "privacyLink": "Privacy policy",
       "newTab": "(opens in a new tab)",
-      "read": "Read this CV",
-      "reading": "Reading your CV…"
+      "reading": "Reading your CV…",
+      "textToggle": "Paste text instead",
+      "email": "Your email",
+      "submit": "Find jobs that fit",
+      "doneTitle": "Check your email",
+      "doneText": "We sent a link to {email}. Click it, and the search starts at once. Please check the spam folder too."
     },
     "profile": {
-      "title": "Is this right?",
-      "lead": "This is how the AI understood your CV. Change anything that is wrong.",
       "titles": "Job titles to search for",
       "titlesHint": "At most six, in Swedish. These words control the search.",
       "addTitle": "Add a job title",
@@ -663,28 +659,16 @@
       },
       "licence": "Has a driving licence (B)",
       "noExperience": "Only show jobs that need no experience",
-      "lang": "Language for the explanations",
       "remove": "Remove {title}"
-    },
-    "signup": {
-      "email": "Your email",
-      "emailHint": "You get a link to your own page. You need no password.",
-      "submit": "Send the link",
-      "sending": "Sending…",
-      "back": "Start again",
-      "doneTitle": "Check your email",
-      "doneText": "We sent a link to {email}. Open it and press Start. Please check the spam folder too."
     },
     "page": {
       "title": "Your jobs",
       "metaDescription": "Your own page for job matching.",
       "loading": "Loading your page…",
-      "startTitle": "Time to start",
-      "startText": "We look through jobs from the last 14 days. It takes about a minute.",
-      "start": "Start",
-      "starting": "Looking for jobs…",
+      "startTitle": "We are looking for jobs for you",
+      "startText": "It takes about half a minute. Do not close the page.",
       "today": "Last search: {day}",
-      "tomorrow": "The next search is tomorrow morning. You get an email when there are new jobs.",
+      "tomorrow": "New jobs come by email every morning after nine.",
       "empty": "We have not found a good enough fit yet. Try adding more job titles or towns.",
       "score": "{score} of 10",
       "why": "Why it fits",
@@ -713,7 +697,7 @@
         "all": "All"
       },
       "nothingHere": "Nothing here yet.",
-      "settings": "Change the search",
+      "settings": "Change the search (optional)",
       "save": "Save",
       "saving": "Saving…",
       "saved": "Saved. The change counts from the next search.",
@@ -726,7 +710,10 @@
       "cancel": "Cancel",
       "deleted": "Everything is deleted. Welcome back any time.",
       "keep": "The link is your key. Do not share it with others.",
-      "ai": "AI can be wrong. Always read the whole ad before you apply."
+      "ai": "AI can be wrong. Always read the whole ad before you apply.",
+      "retry": "Try again",
+      "searching": "We search for: {titles}. Place: {places}.",
+      "allSweden": "all of Sweden"
     },
     "errors": {
       "empty": "Choose a PDF or paste the text from your CV.",
@@ -745,8 +732,8 @@
     },
     "mail": {
       "linkSubject": "Your link to job matching",
-      "linkIntro": "Here is the link to your own page. Open it and press Start, and we begin the search.",
-      "linkButton": "Open your page",
+      "linkIntro": "Click the link, and we start to look for jobs that fit your CV.",
+      "linkButton": "Show the jobs",
       "linkFooter": "If you did not ask for this, ignore this email. The details are then deleted after two days.",
       "dailySubjectOne": "1 new job that fits you",
       "dailySubject": "{count} new jobs that fit you",
@@ -759,6 +746,7 @@
       "body": [
         "Job matching is a separate service. Here we make a profile from your CV, unlike in the contact form.",
         "Your CV is sent to Anthropic, whose AI reads it. We do not save the CV itself.",
+        "The AI chooses search words and filters from your CV, for example your county. You can change them on your page.",
         "We save your email, your profile, your filters and the jobs we find. Everything is in our database in the EU.",
         "Every day, AI compares your profile with job ads and gives them a score. The AI does not get your email address.",
         "The score is only a suggestion for you. Employers do not see it, and you decide what to apply for.",

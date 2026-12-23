@@ -1,12 +1,12 @@
 'use client';
 
-// The profile and the filters. Used in the sign-up (step 2) and on the personal page.
+// The profile and the filters on the personal page. The AI has already filled them in; changing them is optional.
 import { useId, useState, type ReactNode } from 'react';
 import { ChevronDown, Plus, X } from 'lucide-react';
-import { EXPLAIN_LANGS, JOB_LIMITS, REGIONS, WORKTIMES, type ExplainLang, type JobFilters, type JobProfile, type Worktime } from '@/lib/jobs/types';
-import { LANG_NAMES, type JobsLabels } from './labels';
+import { JOB_LIMITS, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type Worktime } from '@/lib/jobs/types';
+import { type JobsLabels } from './labels';
 
-export type Settings = { profile: JobProfile; filters: JobFilters; lang: ExplainLang };
+export type Settings = { profile: JobProfile; filters: JobFilters };
 
 /** Lists are edited as text with commas. The text is kept while the person types; the list is updated at the same time. */
 function ListInput({ id, value, onChange, describedBy, max }: {
@@ -111,7 +111,6 @@ export default function ProfileFields({ labels, value, onChange }: { labels: Job
         <input
           id={`${id}-goal`}
           type="text"
-          dir="auto"
           className="field-input"
           aria-describedby={`${id}-goal-hint`}
           maxLength={JOB_LIMITS.goal}
@@ -149,21 +148,12 @@ export default function ProfileFields({ labels, value, onChange }: { labels: Job
         <Check checked={filters.licence} onChange={(licence) => setFilters({ licence })}>{t.licence}</Check>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="max-w-xs">
         <div>
           <label htmlFor={`${id}-worktime`} className="field-label">{t.worktime}</label>
           <div className="relative">
             <select id={`${id}-worktime`} className="field-input" value={filters.worktime} onChange={(e) => setFilters({ worktime: e.target.value as Worktime })}>
               {WORKTIMES.map((w) => <option key={w} value={w}>{t.worktimes[w]}</option>)}
-            </select>
-            <ChevronDown size={20} strokeWidth={2} aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink" />
-          </div>
-        </div>
-        <div>
-          <label htmlFor={`${id}-lang`} className="field-label">{t.lang}</label>
-          <div className="relative">
-            <select id={`${id}-lang`} className="field-input" value={value.lang} onChange={(e) => onChange({ ...value, lang: e.target.value as ExplainLang })}>
-              {EXPLAIN_LANGS.map((l) => <option key={l} value={l} lang={l}>{LANG_NAMES[l]}</option>)}
             </select>
             <ChevronDown size={20} strokeWidth={2} aria-hidden className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-ink" />
           </div>

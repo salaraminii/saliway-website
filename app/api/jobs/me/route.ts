@@ -3,7 +3,7 @@ import { jobsEnabled, json, sameOrigin } from '@/lib/jobs/config';
 import { readCode } from '@/lib/jobs/links';
 import { runFor } from '@/lib/jobs/run';
 import { deleteUser, matchesOf, saveSettings, setActive, setStatus, touch, userById, type JobUser } from '@/lib/jobs/store';
-import { parseFilters, parseLang, parseProfile } from '@/lib/jobs/validate';
+import { parseFilters, parseProfile } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -11,10 +11,9 @@ export const maxDuration = 300;
 async function view(user: JobUser) {
   return {
     email: user.email,
-    lang: user.lang,
     profile: user.profile,
     filters: user.filters,
-    // "started" is false until the first search has succeeded, so the Start button can be pressed again after an error.
+    // "started" is false until the first search has succeeded, so the page can try again after an error.
     started: user.lastSuccessAt !== null,
     active: user.active,
     lastRunDay: user.lastRunDay,
@@ -56,10 +55,9 @@ export async function POST(request: Request): Promise<Response> {
         return (await setStatus(user.id, body.id, status)) ? json({ ok: true }) : json({ error: 'not-found' }, 404);
       }
       case 'save': {
-        const lang = parseLang(body.lang);
         const profile = parseProfile(body.profile);
-        if (!lang || !profile.titles.length) return json({ error: 'bad-request' }, 400);
-        await saveSettings(user.id, { lang, profile, filters: parseFilters(body.filters) });
+        if (!profile.titles.length) return json({ error: 'bad-request' }, 400);
+        await saveSettings(user.id, { profile, filters: parseFilters(body.filters) });
         return reload();
       }
       case 'pause':

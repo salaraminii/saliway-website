@@ -5,9 +5,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, LoaderCircle } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
-import type { JobMatch, JobStatus } from '@/lib/jobs/types';
+import { REGIONS, type JobMatch, type JobStatus } from '@/lib/jobs/types';
 import ErrorNote from './ErrorNote';
-import { errorText, isRtl, post, type JobsLabels } from './labels';
+import { errorText, post, type JobsLabels } from './labels';
 import ProfileFields, { type Settings } from './ProfileFields';
 
 type Me = Settings & { email: string; started: boolean; active: boolean; lastRunDay: string | null; matches: JobMatch[] };
@@ -27,7 +27,7 @@ export default function JobPage({ labels, locale }: { labels: JobsLabels; locale
 
   const accept = useCallback((next: Me) => {
     setMe(next);
-    setSettings({ profile: next.profile, filters: next.filters, lang: next.lang });
+    setSettings({ profile: next.profile, filters: next.filters });
     setState('ready');
   }, []);
 
@@ -37,9 +37,20 @@ export default function JobPage({ labels, locale }: { labels: JobsLabels; locale
       code.current = new URLSearchParams(window.location.hash.slice(1)).get('k') ?? '';
       const answer = await post('/api/jobs/me', { k: code.current, action: 'load' });
       if (stop) return;
-      if (answer.me) return accept(answer.me as Me);
-      setError(errorText(labels, answer.error));
-      setState('dead');
+      if (!answer.me) {
+        setError(errorText(labels, answer.error));
+        setState('dead');
+        return;
+      }
+      accept(answer.me as Me);
+      if ((answer.me as Me).started) return;
+      // First visit: the search starts by itself, so the person has nothing more to do.
+      setBusy('start');
+      const first = await post('/api/jobs/me', { k: code.current, action: 'start' });
+      if (stop) return;
+      setBusy(null);
+      if (first.me) accept(first.me as Me);
+      else setError(errorText(labels, first.error));
     };
     void load();
     return () => {
@@ -85,6 +96,9 @@ export default function JobPage({ labels, locale }: { labels: JobsLabels; locale
     );
   }
 
+  const places = me.filters.towns.length
+    ? me.filters.towns
+    : REGIONS.filter(([c]) => me.filters.regions.includes(c)).map(([, name]) => name);
   const shown = me.matches.filter((m) => filter === 'all' || m.status === filter);
 
   return (
@@ -93,19 +107,28 @@ export default function JobPage({ labels, locale }: { labels: JobsLabels; locale
 
       {!me.started ? (
         <div className="card card-highlight">
-          <h2 className="type-h3 text-primary">{t.startTitle}</h2>
-          <p className="mt-2">{t.startText}</p>
-          <ErrorNote text={error} />
-          <button type="button" disabled={busy !== null} onClick={() => act('start')} className="btn-primary mt-5">
+          <h2 className="type-h3 flex items-center gap-3 text-primary">
             {spinner('start')}
-            {busy === 'start' ? t.starting : t.start}
-          </button>
+            {t.startTitle}
+          </h2>
+          <p role="status" className="mt-2">{busy === 'start' ? t.startText : ''}</p>
+          <ErrorNote text={error} />
+          {busy !== 'start' && (
+            <button type="button" disabled={busy !== null} onClick={() => act('start')} className="btn-primary mt-5">
+              {t.retry}
+            </button>
+          )}
         </div>
       ) : (
         <>
           <div>
             {me.lastRunDay && <p className="font-medium text-primary">{t.today.replace('{day}', day(me.lastRunDay))}</p>}
             <p className="mt-1">{me.active ? t.tomorrow : t.paused}</p>
+            <p className="mt-1">
+              {t.searching
+                .replace('{titles}', me.profile.titles.join(', '))
+                .replace('{places}', places.length ? places.join(', ') : t.allSweden)}
+            </p>
           </div>
           <ErrorNote text={error} />
 
@@ -130,7 +153,6 @@ export default function JobPage({ labels, locale }: { labels: JobsLabels; locale
               <ul className="space-y-4">
                 {shown.map((m) => {
                   const facts = [m.place, t.workplace[m.workplace], t.swedish[m.swedish]].filter(Boolean);
-                  const rtl = isRtl(me.lang);
                   return (
                     <li key={m.id} className="card">
                       <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
@@ -142,13 +164,13 @@ export default function JobPage({ labels, locale }: { labels: JobsLabels; locale
                       {m.reason && (
                         <div className="mt-4">
                           <h3 className="type-small font-medium text-primary">{t.why}</h3>
-                          <p lang={me.lang} dir="auto" className={rtl ? 'text-right' : undefined}>{m.reason}</p>
+                          <p>{m.reason}</p>
                         </div>
                       )}
                       {m.gap && (
                         <div className="mt-3">
                           <h3 className="type-small font-medium text-primary">{t.gap}</h3>
-                          <p lang={me.lang} dir="auto" className={rtl ? 'text-right' : undefined}>{m.gap}</p>
+                          <p>{m.gap}</p>
                         </div>
                       )}
                       {m.deadline && <p className="mt-4 font-medium">{t.deadline.replace('{day}', day(m.deadline))}</p>}

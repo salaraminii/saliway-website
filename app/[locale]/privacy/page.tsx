@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
@@ -58,10 +58,9 @@ export default async function PrivacyPage({ params }: Props) {
   const t = await getTranslations('privacy');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const nav = await getTranslations('nav');
-  const jobs = await getTranslations('jobs');
   type Section = { title: string; body: string[] };
   // The Job matching section is shown only while the service is open.
-  const sections = [...(t.raw('sections') as Section[]), ...(jobsEnabled() ? [jobs.raw('privacy') as Section] : [])];
+  const sections = [...(t.raw('sections') as Section[]), ...(jobsEnabled() ? [(await getMessages()).jobs.privacy] : [])];
 
   return (
     <section className="bg-bg">

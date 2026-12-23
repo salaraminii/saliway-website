@@ -8,10 +8,6 @@ export type JobsError = keyof JobsLabels['errors'];
 export const errorText = (labels: JobsLabels, code: unknown): string =>
   labels.errors[(typeof code === 'string' && code in labels.errors ? code : 'unavailable') as JobsError];
 
-/** Each explanation language in its own name. */
-export const LANG_NAMES = { sv: 'Svenska', en: 'English', fa: 'فارسی', ar: 'العربية', ckb: 'کوردی (سۆرانی)' } as const;
-export const isRtl = (lang: string) => lang === 'fa' || lang === 'ar' || lang === 'ckb';
-
 /** Sends JSON to one of our own routes. Network trouble gives the normal "try again" error. */
 export async function post(path: string, body: object | FormData): Promise<Record<string, unknown>> {
   try {
@@ -29,6 +25,6 @@ export async function post(path: string, body: object | FormData): Promise<Recor
 
 /** Leaves out the email and privacy texts, which the browser does not need. */
 export function pickLabels(jobs: (typeof sv)['jobs']): JobsLabels {
-  const { title, metaDescription, lead, free, steps, form, profile, signup, page, errors } = jobs;
-  return { title, metaDescription, lead, free, steps, form, profile, signup, page, errors };
+  const { title, metaDescription, lead, free, form, profile, page, errors } = jobs;
+  return { title, metaDescription, lead, free, form, profile, page, errors };
 }

@@ -1,4 +1,5 @@
-// The daily run of Job matching, started by Vercel Cron (vercel.json) each morning.
+// The daily run of Job matching, started by Vercel Cron (vercel.json) at 07:00 and 08:00 UTC.
+// Only the run that lands at 09:xx Swedish time works, so it follows summer and winter time (client request 2026-12-23).
 // An email is sent only when there is at least one new match. The answer and the log hold numbers only.
 import { cronAuthorized } from '@/lib/cron-auth';
 import { jobsEnabled, json, maxUsers } from '@/lib/jobs/config';
@@ -16,9 +17,15 @@ const PARALLEL = 4;
 /** No new person is started after this, so the last ones can finish inside maxDuration. */
 const STOP_AFTER_MS = 170_000;
 
+const swedishHour = () =>
+  Number(new Date().toLocaleString('sv-SE', { hour: '2-digit', hour12: false, timeZone: 'Europe/Stockholm' }));
+
 export async function GET(request: Request): Promise<Response> {
   if (!cronAuthorized(request)) return new Response('Unauthorized', { status: 401 });
   if (!jobsEnabled()) return json({ ran: false, reason: 'closed' });
+  // ?now=1 runs at once (manual test with the same secret).
+  const manual = new URL(request.url).searchParams.get('now') === '1';
+  if (!manual && swedishHour() !== 9) return json({ ran: false, reason: 'not 09:00 in Sweden' });
 
   const started = Date.now();
   const total = { people: 0, matches: 0, emails: 0, failed: 0, skipped: 0 };

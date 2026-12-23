@@ -88,14 +88,15 @@ Free test service (client request 2026-12-23): a person uploads a CV and gets at
 
 - Pages: `/sv/jobbmatchning` (sign-up) and `/sv/jobbmatchning/din-sida` (personal page). Not in the menu or the sitemap, and `noindex`, during the test. Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
 - **Closed in production until `JOBS_ENABLED=1`.** The pages are static, so deploy again after you change it.
-- Flow: CV -> the AI makes a profile -> the person checks it and sets filters -> link by email -> Start -> first search (14 days back) -> one search each morning.
+- Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> link by email -> the first search (14 days back) starts when the link is opened -> one search each morning. Changing the filters on the personal page is optional.
+- Languages: only Swedish and English. The explanations have the language of the page where the person signed up.
 - Ads: the open JobSearch API of Arbetsförmedlingen (no key). One search per job title. Hard rules (deadline, driving licence, experience, hours, town) run before the AI. At most 40 ads per person and run go to the AI.
 - AI: Claude Haiku 5.5. Score 1-10; only 7 or higher is shown, at most five. The code accepts only ads that were sent to the AI.
-- Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sali's 10 USD), 8 CV readings and 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
+- Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sali's 10 USD), 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
 - No password and no cookie: the personal link is signed (`lib/jobs/links.ts`). The code is after `#`, so it is never in a server log.
 - Privacy: the CV is never stored. The AI does not get the email address. Everything is deleted with one button, after 6 months without a visit, or after 2 days if the link is never used.
 - Emails: only when there is a new match. They hold the jobs, why they fit, and the link to the personal page (client request 2026-12-23). Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) works without a domain, up to 500 a day. Without Gmail, Resend is used, which only reaches the account owner until a domain is verified.
-- Daily run: Vercel Cron calls `/api/jobs/daily` at 05:00 UTC (06:00 or 07:00 in Sweden; on Hobby any time within the hour). If something fails, Salar gets a Telegram message with numbers only. The next run looks further back, so no ad is lost.
+- Daily run: Vercel Cron calls `/api/jobs/daily` at 07:00 and 08:00 UTC. Only the run at 09:xx Swedish time works (on Hobby any time between 09:00 and 09:59). `?now=1` runs at once. If something fails, Salar gets a Telegram message with numbers only. The next run looks further back, so no ad is lost.
 
 Before the public launch:
 

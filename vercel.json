@@ -4,6 +4,7 @@
   "crons": [
     { "path": "/api/report?slot=summer", "schedule": "0 6 * * *" },
     { "path": "/api/report?slot=winter", "schedule": "0 7 * * *" },
-    { "path": "/api/jobs/daily", "schedule": "0 5 * * *" }
+    { "path": "/api/jobs/daily?slot=summer", "schedule": "0 7 * * *" },
+    { "path": "/api/jobs/daily?slot=winter", "schedule": "0 8 * * *" }
   ]
 }

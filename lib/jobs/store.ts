@@ -4,13 +4,12 @@ import type { AppLocale } from '@/i18n/routing';
 import type { Scored } from './ai';
 import { IDLE_DAYS } from './config';
 import { parseFilters, parseProfile } from './validate';
-import type { ExplainLang, JobFilters, JobMatch, JobProfile, JobStatus } from './types';
+import type { JobFilters, JobMatch, JobProfile, JobStatus } from './types';
 
 export type JobUser = {
   id: string;
   email: string;
   locale: AppLocale;
-  lang: ExplainLang;
   profile: JobProfile;
   filters: JobFilters;
   linkVersion: number;
@@ -22,7 +21,7 @@ export type JobUser = {
 };
 
 const USER_COLUMNS =
-  'id,email,locale,explain_lang,profile,filters,link_version,link_sent_at,confirmed_at,active,last_run_day,last_success_at';
+  'id,email,locale,profile,filters,link_version,link_sent_at,confirmed_at,active,last_run_day,last_success_at';
 
 function table(name: 'job_users' | 'job_matches' | 'job_seen') {
   const supabase = db();
@@ -41,7 +40,6 @@ function toUser(row: Row): JobUser {
     id: String(row.id),
     email: String(row.email),
     locale: row.locale === 'en' ? 'en' : 'sv',
-    lang: row.explain_lang as ExplainLang,
     profile: parseProfile(row.profile),
     filters: parseFilters(row.filters),
     linkVersion: Number(row.link_version),
@@ -71,8 +69,9 @@ export async function countUsers(): Promise<number> {
   return count ?? 0;
 }
 
-type Settings = { locale: AppLocale; lang: ExplainLang; profile: JobProfile; filters: JobFilters };
-const toRow = (s: Settings) => ({ locale: s.locale, explain_lang: s.lang, profile: s.profile, filters: s.filters });
+type Settings = { locale: AppLocale; profile: JobProfile; filters: JobFilters };
+// explain_lang always follows the page language (client decision 2026-12-23: only Swedish and English).
+const toRow = (s: Settings) => ({ locale: s.locale, explain_lang: s.locale, profile: s.profile, filters: s.filters });
 
 /** Null when the email already exists (two sign-ups at the same moment). */
 export async function createUser(email: string, s: Settings): Promise<JobUser | null> {
@@ -84,7 +83,7 @@ export async function createUser(email: string, s: Settings): Promise<JobUser | 
 
 export async function saveSettings(id: string, s: Omit<Settings, 'locale'> & { locale?: AppLocale }): Promise<void> {
   const { error } = await table('job_users')
-    .update({ explain_lang: s.lang, profile: s.profile, filters: s.filters, ...(s.locale ? { locale: s.locale } : {}) })
+    .update({ profile: s.profile, filters: s.filters, ...(s.locale ? { locale: s.locale, explain_lang: s.locale } : {}) })
     .eq('id', id);
   check('Save settings', error);
 }

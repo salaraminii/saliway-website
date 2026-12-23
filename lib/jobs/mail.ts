@@ -52,7 +52,7 @@ async function send(mail: Mail): Promise<MailResult> {
 type JobText = { text: string; html: string };
 
 /** One job in the daily email. All values come from the ad or the AI, so every one of them is escaped. */
-function jobText(m: Scored, locale: JobUser['locale'], lang: JobUser['lang']): JobText {
+function jobText(m: Scored, locale: JobUser['locale']): JobText {
   const p = PAGE[locale];
   const deadline =
     m.ad.deadline &&
@@ -62,12 +62,10 @@ function jobText(m: Scored, locale: JobUser['locale'], lang: JobUser['lang']): J
     );
   const place = m.ad.municipality || m.ad.city;
   const facts = [m.ad.employer, place, p.swedish[m.swedish], p.workplace[m.workplace]].filter(Boolean).join(' · ');
-  const rtl = lang === 'fa' || lang === 'ar' || lang === 'ckb';
-  // Email programs ignore dir="auto" now and then, so the direction is written out.
   const note = (label: string, value: string) =>
     value &&
     `<p style="margin:10px 0 0;font-size:13px"><strong>${escape(label)}</strong></p>` +
-      `<p lang="${lang}" dir="${rtl ? 'rtl' : 'ltr'}" style="margin:0;text-align:${rtl ? 'right' : 'left'}">${escape(value)}</p>`;
+      `<p style="margin:0">${escape(value)}</p>`;
   return {
     text: [m.ad.headline, facts, `${p.why}: ${m.reason}`, m.gap && `${p.gap}: ${m.gap}`, deadline, m.ad.url].filter(Boolean).join('\n'),
     html:
@@ -103,7 +101,7 @@ export function sendDailyMail(user: JobUser, matches: Scored[]): Promise<MailRes
   const t = TEXTS[user.locale];
   const link = pageLink(user.locale, user.id, user.linkVersion);
   const subject = matches.length === 1 ? t.dailySubjectOne : t.dailySubject.replace('{count}', String(matches.length));
-  const jobs = matches.map((m) => jobText(m, user.locale, user.lang));
+  const jobs = matches.map((m) => jobText(m, user.locale));
   return send({
     to: user.email,
     ...compose(subject, t.dailyIntro, t.dailyButton, link, t.dailyFooter, jobs),
