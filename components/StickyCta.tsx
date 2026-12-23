@@ -11,7 +11,8 @@ import { Link, usePathname } from '@/i18n/navigation';
 export default function StickyCta({ label }: { label: string }) {
   const pathname = usePathname();
   const [otherVisible, setOtherVisible] = useState(true);
-  const onContact = pathname === '/contact';
+  // Job matching is for job seekers, not for companies: no "Book a call" there.
+  const onContact = pathname === '/contact' || pathname.startsWith('/jobs');
 
   useEffect(() => {
     if (onContact) return;

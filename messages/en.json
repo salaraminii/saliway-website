@@ -632,11 +632,13 @@
       "email": "Your email",
       "submit": "Find jobs that fit",
       "doneTitle": "Check your email",
-      "doneText": "We sent a link to {email}. Click it, and the search starts at once. Please check the spam folder too."
+      "doneText": "We sent a link to {email}. Click it, and the search starts at once. Please check the spam folder too.",
+      "wish": "Do you want to search for other jobs too? (optional)",
+      "wishHint": "For example if you want to change career. Write freely, and our AI finds the job titles."
     },
     "profile": {
-      "titles": "Job titles to search for",
-      "titlesHint": "At most six, in Swedish. These words control the search.",
+      "titles": "Chosen from your CV",
+      "titlesHint": "Our AI chose these. Remove what does not fit.",
       "addTitle": "Add a job title",
       "goal": "What would you like to work with?",
       "goalHint": "Important if you want to change career.",
@@ -659,7 +661,10 @@
       },
       "licence": "Has a driving licence (B)",
       "noExperience": "Only show jobs that need no experience",
-      "remove": "Remove {title}"
+      "remove": "Remove {title}",
+      "own": "Your own choices",
+      "ownHint": "Do you want to change career or try something new? Add at most four job titles in Swedish.",
+      "ownLabel": "New job title"
     },
     "page": {
       "title": "Your jobs",
@@ -697,10 +702,10 @@
         "all": "All"
       },
       "nothingHere": "Nothing here yet.",
-      "settings": "Change the search (optional)",
+      "settings": "More filters: place, working hours and skills",
       "save": "Save",
       "saving": "Saving…",
-      "saved": "Saved. The change counts from the next search.",
+      "saved": "Saved. From the next morning we search with these choices.",
       "pause": "Pause the search",
       "resume": "Start the search again",
       "paused": "The search is paused. You get no emails.",
@@ -712,8 +717,10 @@
       "keep": "The link is your key. Do not share it with others.",
       "ai": "AI can be wrong. Always read the whole ad before you apply.",
       "retry": "Try again",
-      "searching": "We search for: {titles}. Place: {places}.",
-      "allSweden": "all of Sweden"
+      "allSweden": "all of Sweden",
+      "searchTitle": "What we search for",
+      "place": "Place: {places}",
+      "unsaved": "You have changes that are not saved."
     },
     "errors": {
       "empty": "Choose a PDF or paste the text from your CV.",
@@ -739,14 +746,14 @@
       "dailySubject": "{count} new jobs that fit you",
       "dailyIntro": "We found new jobs that fit your CV.",
       "dailyButton": "Open your page and mark what you applied for",
-      "dailyFooter": "You can pause the search or delete everything on your page."
+      "dailyFooter": "On your page you can add job titles, pause the search or delete everything."
     },
     "privacy": {
       "title": "Job matching",
       "body": [
         "Job matching is a separate service. Here we make a profile from your CV, unlike in the contact form.",
         "Your CV is sent to Anthropic, whose AI reads it. We do not save the CV itself.",
-        "The AI chooses search words and filters from your CV, for example your county. You can change them on your page.",
+        "The AI chooses search words and filters from your CV, for example your county. You can change them and add your own.",
         "We save your email, your profile, your filters and the jobs we find. Everything is in our database in the EU.",
         "Every day, AI compares your profile with job ads and gives them a score. The AI does not get your email address.",
         "The score is only a suggestion for you. Employers do not see it, and you decide what to apply for.",
@@ -755,6 +762,67 @@
         "We delete everything if you have not opened your page for six months. Jobs are deleted after six months.",
         "Do not include sensitive details, for example about health or religion. We do not use your details for advertising.",
         "Anthropic is a company in the USA. The transfer is protected by the EU standard contractual clauses in Anthropic's data processing agreement."
+      ]
+    },
+    "promo": {
+      "name": "Job matching",
+      "badge": "Free",
+      "eyebrow": "For job seekers",
+      "title": "Jobs that fit you, straight to your inbox",
+      "text": "Upload your CV once. Our AI searches Platsbanken and emails you the jobs that fit best, at most five a day.",
+      "points": [
+        "A CV and an email address are enough.",
+        "You see why each job fits you.",
+        "Add other jobs if you want to change career."
+      ],
+      "cta": "Try it for free"
+    },
+    "landing": {
+      "stepsTitle": "How it works",
+      "steps": [
+        {
+          "title": "Upload your CV",
+          "text": "Our AI reads it and chooses job titles, county and filters."
+        },
+        {
+          "title": "Add your own choices",
+          "text": "Do you want to change career? Write which other jobs you are curious about, and we search for them too."
+        },
+        {
+          "title": "Get the jobs by email",
+          "text": "After nine in the morning you get new jobs that fit. If we find nothing good, we send nothing."
+        }
+      ],
+      "example": {
+        "title": "What a suggestion can look like",
+        "label": "Example",
+        "headline": "Customer service agent",
+        "facts": "Örebro · On site · Good Swedish needed",
+        "reason": "You have worked for three years in a shop and are used to helping customers. The ad does not require earlier experience of customer service.",
+        "gap": "The work can include evening shifts."
+      },
+      "faqTitle": "Common questions",
+      "faq": [
+        {
+          "q": "What does it cost?",
+          "a": "It is free during the test period. The number of places is limited."
+        },
+        {
+          "q": "Is the CV saved?",
+          "a": "No. Our AI reads it once. We only save a profile, and you can change or delete it."
+        },
+        {
+          "q": "Is it possible to change career?",
+          "a": "Yes. We search for the jobs you add, next to those from your CV. The requirements in the ad still apply."
+        },
+        {
+          "q": "Is the application sent automatically?",
+          "a": "No. You read the ad and apply yourself."
+        },
+        {
+          "q": "How do you stop?",
+          "a": "Pause the search or delete everything on your page, whenever you want."
+        }
       ]
     }
   }

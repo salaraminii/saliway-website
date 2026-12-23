@@ -2,6 +2,7 @@
 // Knowledge = the published, approved website texts, in both languages. Nothing else.
 import sv from '@/messages/sv.json';
 import en from '@/messages/en.json';
+import { jobsEnabled } from '@/lib/jobs/config';
 
 // Website texts Sali may answer from. UI labels, SEO texts and the chat's own texts are left out.
 const KNOWLEDGE_SECTIONS = ['common', 'home', 'steps', 'services', 'about', 'cta', 'contact', 'privacy'] as const;
@@ -24,6 +25,11 @@ function knowledge(messages: Record<string, unknown>): string {
 }
 
 export const BOOKING_TOOL_NAME = 'show_booking_form';
+
+/** Job matching has its own page. Sali only shows the way there. */
+const JOBS_FACT = jobsEnabled()
+  ? `- Saliway also has a free service for job seekers, in a test period with few places: Jobbmatchning (Job matching). The person uploads a CV, the AI searches Platsbanken, and up to five matching jobs come by email in the morning. The person can add other job titles, for example to change career. It is in the menu under Tjänster (Services). If a visitor looks for a job, say this in one or two sentences. Do not read CVs, search for jobs or give career advice in the chat.\n`
+  : '';
 
 const INSTRUCTIONS = `You are Sali, Saliway's AI assistant on its website and in Telegram.
 Saliway was founded by Salar Amini. Saliway helps small and medium-sized businesses, mostly in Sweden, put AI to work in their daily tasks with no-code automation.
@@ -48,7 +54,7 @@ Facts from Saliway:
 - When asked about price, give the starting price from the website texts. Say that the final price and the timeline come in a clear proposal after the first call, which is 30 minutes, free and without commitment.
 - A person always approves before AI sends anything.
 - After the first automation, the time saved is measured in real hours. Nobody can promise a number of hours in advance.
-
+${JOBS_FACT}
 # Booking
 Use the ${BOOKING_TOOL_NAME} tool only in these moments:
 - the AI check is finished,

@@ -18,6 +18,8 @@ type Labels = {
   cta: string;
   /** The three service names for the Services menu. */
   serviceItems: string[];
+  /** Job matching, the free service for job seekers (client request 2026-12-23). Null while it is closed. */
+  jobs: { name: string; badge: string } | null;
   /** "How it works": its own page (client request 2026-12-12). */
   how: string;
 };
@@ -179,6 +181,19 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                     </Link>
                   </li>
                 ))}
+                {labels.jobs && (
+                  <li className="mt-1 border-t border-line pt-1">
+                    <Link
+                      href="/jobs"
+                      aria-current={current('/jobs')}
+                      onClick={() => setServicesOpen(false)}
+                      className="flex min-h-11 items-center justify-between gap-3 rounded-control px-3 font-medium text-ink hover:bg-bg hover:text-secondary aria-[current=page]:text-secondary"
+                    >
+                      {labels.jobs.name}
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 text-sm font-bold text-primary">{labels.jobs.badge}</span>
+                    </Link>
+                  </li>
+                )}
               </ul>
             </div>
           </li>
@@ -268,6 +283,19 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                     {labels[item.key]}
                   </Link>
                 </li>
+                {item.key === 'services' && labels.jobs && (
+                  <li className="border-b border-line">
+                    <Link
+                      href="/jobs"
+                      aria-current={current('/jobs')}
+                      onClick={close}
+                      className="type-h3 flex min-h-14 items-center gap-3 text-primary aria-[current=page]:text-secondary"
+                    >
+                      {labels.jobs.name}
+                      <span className="rounded-full bg-accent px-2.5 py-0.5 text-sm font-bold text-primary">{labels.jobs.badge}</span>
+                    </Link>
+                  </li>
+                )}
                 {item.key === 'services' && (
                   <li className="border-b border-line">
                     <Link

@@ -8,6 +8,7 @@ import SectionHeading from '@/components/SectionHeading';
 import ServiceArt from '@/components/illustrations/ServiceArt';
 import { SERVICE_TINTS } from '@/components/ServiceCard';
 import FinalCta from '@/components/FinalCta';
+import JobsPromo from '@/components/jobs/JobsPromo';
 import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
@@ -46,9 +47,12 @@ export default async function ServicesPage({ params }: Props) {
         <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
           <SectionHeading level={1} title={t('title')} lead={t('lead')} />
 
+          {/* The free service for job seekers (client request 2026-12-23). */}
+          <JobsPromo className="mt-14" />
+
           {/* Five services (website design added 2026-12-14, AI chatbot 2026-12-22): 2 columns from tablet width,
               and the fifth card in the middle of the last row. */}
-          <ul className="mt-14 grid gap-6 md:grid-cols-4 md:*:col-span-2 md:[&>li:nth-child(5)]:col-start-2">
+          <ul className="mt-10 grid gap-6 md:grid-cols-4 md:*:col-span-2 md:[&>li:nth-child(5)]:col-start-2">
             {items.map((item, i) => (
               <li key={item.title} id={`service-${i + 1}`} className="card-soft flex scroll-mt-28 flex-col p-3">
                 <div className={`rounded-[14px] px-4 py-4 ${SERVICE_TINTS[i]}`}>

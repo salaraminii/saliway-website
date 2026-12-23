@@ -24,6 +24,8 @@ import { JsonLd, faqJsonLd, organizationJsonLd } from '@/lib/jsonld';
 import ProcessSteps, { type Step } from '@/components/ProcessSteps';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
+import JobsPromo from '@/components/jobs/JobsPromo';
+import { jobsEnabled } from '@/lib/jobs/config';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import HeroIllustration, { type HeroFlowLabels } from '@/components/HeroIllustration';
 import SectionHeading from '@/components/SectionHeading';
@@ -169,6 +171,15 @@ export default async function HomePage({ params }: Props) {
           </ul>
         </div>
       </section>
+
+      {/* Free service for job seekers (client request 2026-12-23): easy to see, right after the hero. */}
+      {jobsEnabled() && (
+        <div className="border-t border-line bg-white">
+          <div className="mx-auto max-w-site px-5 py-12 lg:px-8 lg:py-16">
+            <JobsPromo />
+          </div>
+        </div>
+      )}
 
       {/* Our real work: two websites and two AI assistants (client message 2026-12-14). */}
       <section id="work" aria-labelledby="work-title" className="border-t border-line bg-white">

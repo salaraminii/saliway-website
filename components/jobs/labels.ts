@@ -1,7 +1,7 @@
 import type sv from '@/messages/sv.json';
 
 /** All texts of Job matching, passed from the page as props (no message catalogue is sent to the browser). */
-export type JobsLabels = Omit<(typeof sv)['jobs'], 'mail' | 'privacy'>;
+export type JobsLabels = Omit<(typeof sv)['jobs'], 'mail' | 'privacy' | 'promo' | 'landing'>;
 
 export type JobsError = keyof JobsLabels['errors'];
 

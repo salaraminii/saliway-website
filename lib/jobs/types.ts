@@ -4,7 +4,12 @@ export type Worktime = (typeof WORKTIMES)[number];
 
 /** What the AI read from the CV. The person can change it on the personal page. The CV itself is not stored. */
 export type JobProfile = {
+  /** Job titles that the AI chose from the CV. */
   titles: string[];
+  /** Job titles that the person added, for example to change career (client request 2026-12-23). */
+  ownTitles: string[];
+  /** When the person last changed the search. The next run then looks back 14 days again. Empty = never. */
+  changedAt: string;
   goal: string;
   summary: string;
   skills: string[];
@@ -51,8 +56,10 @@ export type JobMatch = {
 export const JOB_LIMITS = {
   email: 254,
   titles: 6,
+  ownTitles: 4,
   title: 60,
   goal: 300,
+  wish: 200,
   summary: 600,
   list: 30,
   item: 120,

@@ -3,7 +3,7 @@ import { jobsEnabled, json, sameOrigin } from '@/lib/jobs/config';
 import { readCode } from '@/lib/jobs/links';
 import { runFor } from '@/lib/jobs/run';
 import { deleteUser, matchesOf, saveSettings, setActive, setStatus, touch, userById, type JobUser } from '@/lib/jobs/store';
-import { parseFilters, parseProfile } from '@/lib/jobs/validate';
+import { parseFilters, parseProfile, searchChanged } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 300;
@@ -56,8 +56,11 @@ export async function POST(request: Request): Promise<Response> {
       }
       case 'save': {
         const profile = parseProfile(body.profile);
-        if (!profile.titles.length) return json({ error: 'bad-request' }, 400);
-        await saveSettings(user.id, { profile, filters: parseFilters(body.filters) });
+        const filters = parseFilters(body.filters);
+        if (!profile.titles.length && !profile.ownTitles.length) return json({ error: 'bad-request' }, 400);
+        // Set here, never by the browser: the next run also looks for older ads when the search is new.
+        profile.changedAt = searchChanged(user, { profile, filters }) ? new Date().toISOString() : user.profile.changedAt;
+        await saveSettings(user.id, { profile, filters });
         return reload();
       }
       case 'pause':

@@ -632,11 +632,13 @@
       "email": "Din e-post",
       "submit": "Hitta jobb som passar",
       "doneTitle": "Titta i din e-post",
-      "doneText": "Vi har skickat en länk till {email}. Klicka på den, så börjar sökningen direkt. Titta även i skräpposten."
+      "doneText": "Vi har skickat en länk till {email}. Klicka på den, så börjar sökningen direkt. Titta även i skräpposten.",
+      "wish": "Vill du söka andra jobb också? (frivilligt)",
+      "wishHint": "Till exempel om du vill byta yrke. Skriv fritt, så hittar vår AI jobbtitlarna."
     },
     "profile": {
-      "titles": "Jobbtitlar att söka efter",
-      "titlesHint": "Högst sex, på svenska. De här orden styr sökningen.",
+      "titles": "Valt från ditt CV",
+      "titlesHint": "Vår AI valde de här. Ta bort det som inte passar.",
       "addTitle": "Lägg till jobbtitel",
       "goal": "Vad vill du helst jobba med?",
       "goalHint": "Viktigt om du vill byta yrke.",
@@ -659,7 +661,10 @@
       },
       "licence": "Har B-körkort",
       "noExperience": "Visa bara jobb utan krav på erfarenhet",
-      "remove": "Ta bort {title}"
+      "remove": "Ta bort {title}",
+      "own": "Dina egna val",
+      "ownHint": "Vill du byta yrke eller prova något nytt? Lägg till högst fyra jobbtitlar på svenska.",
+      "ownLabel": "Ny jobbtitel"
     },
     "page": {
       "title": "Dina jobb",
@@ -697,10 +702,10 @@
         "all": "Alla"
       },
       "nothingHere": "Här finns inget ännu.",
-      "settings": "Ändra sökningen (frivilligt)",
+      "settings": "Fler filter: plats, arbetstid och kunskaper",
       "save": "Spara",
       "saving": "Sparar…",
-      "saved": "Sparat. Ändringen gäller från nästa sökning.",
+      "saved": "Sparat. Från nästa morgon söker vi med de här valen.",
       "pause": "Pausa sökningen",
       "resume": "Starta sökningen igen",
       "paused": "Sökningen är pausad. Du får ingen e-post.",
@@ -712,8 +717,10 @@
       "keep": "Länken är din nyckel. Dela den inte med andra.",
       "ai": "AI kan ha fel. Läs alltid hela annonsen innan du söker.",
       "retry": "Försök igen",
-      "searching": "Vi söker efter: {titles}. Plats: {places}.",
-      "allSweden": "hela Sverige"
+      "allSweden": "hela Sverige",
+      "searchTitle": "Det här söker vi efter",
+      "place": "Plats: {places}",
+      "unsaved": "Du har ändringar som inte är sparade."
     },
     "errors": {
       "empty": "Välj en PDF eller klistra in texten från ditt CV.",
@@ -739,14 +746,14 @@
       "dailySubject": "{count} nya jobb som passar dig",
       "dailyIntro": "Vi har hittat nya jobb som passar ditt CV.",
       "dailyButton": "Öppna din sida och markera vad du har sökt",
-      "dailyFooter": "Du kan pausa sökningen eller radera allt på din sida."
+      "dailyFooter": "På din sida kan du lägga till jobbtitlar, pausa sökningen eller radera allt."
     },
     "privacy": {
       "title": "Jobbmatchningen",
       "body": [
         "Jobbmatchningen är en egen tjänst. Här gör vi en profil av ditt CV, till skillnad från i kontaktformuläret.",
         "Ditt CV skickas till Anthropic, vars AI läser det. Vi sparar inte själva CV:t.",
-        "AI väljer sökord och filter från ditt CV, till exempel ditt län. Du kan ändra dem på din sida.",
+        "AI väljer sökord och filter från ditt CV, till exempel ditt län. Du kan ändra dem och lägga till egna.",
         "Vi sparar din e-post, din profil, dina filter och de jobb vi hittar. Allt ligger i vår databas inom EU.",
         "Varje dag jämför AI din profil med jobbannonser och ger dem poäng. AI får inte din e-postadress.",
         "Poängen är bara förslag till dig. Arbetsgivare ser den inte, och du bestämmer själv vad du söker.",
@@ -755,6 +762,67 @@
         "Vi raderar allt om du inte har öppnat din sida på sex månader. Jobben raderas efter sex månader.",
         "Skriv inga känsliga uppgifter, till exempel om hälsa eller religion. Vi använder inte dina uppgifter till reklam.",
         "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal."
+      ]
+    },
+    "promo": {
+      "name": "Jobbmatchning",
+      "badge": "Gratis",
+      "eyebrow": "För dig som söker jobb",
+      "title": "Jobb som passar dig, direkt i mejlen",
+      "text": "Ladda upp ditt CV en gång. Vår AI söker i Platsbanken och mejlar de jobb som passar bäst, högst fem om dagen.",
+      "points": [
+        "Ett CV och en e-postadress räcker.",
+        "Du ser varför varje jobb passar dig.",
+        "Lägg till andra yrken om du vill byta bana."
+      ],
+      "cta": "Prova gratis"
+    },
+    "landing": {
+      "stepsTitle": "Så fungerar det",
+      "steps": [
+        {
+          "title": "Ladda upp ditt CV",
+          "text": "Vår AI läser det och väljer jobbtitlar, län och filter."
+        },
+        {
+          "title": "Lägg till egna val",
+          "text": "Vill du byta yrke? Skriv vilka andra jobb du är nyfiken på, så söker vi efter dem också."
+        },
+        {
+          "title": "Få jobben med e-post",
+          "text": "Efter klockan nio på morgonen får du nya jobb som passar. Hittar vi inget bra skickar vi inget."
+        }
+      ],
+      "example": {
+        "title": "Så kan ett förslag se ut",
+        "label": "Exempel",
+        "headline": "Kundtjänstmedarbetare",
+        "facts": "Örebro · På plats · Kräver god svenska",
+        "reason": "Du har arbetat tre år i butik och är van vid att hjälpa kunder. Annonsen kräver ingen tidigare erfarenhet av kundtjänst.",
+        "gap": "Arbetet kan innebära kvällspass."
+      },
+      "faqTitle": "Vanliga frågor",
+      "faq": [
+        {
+          "q": "Vad kostar det?",
+          "a": "Det är gratis under testperioden. Antalet platser är begränsat."
+        },
+        {
+          "q": "Sparas CV:t?",
+          "a": "Nej. Vår AI läser det en gång. Vi sparar bara en profil, och du kan ändra eller radera den."
+        },
+        {
+          "q": "Går det att byta yrke?",
+          "a": "Ja. Vi söker efter yrkena som du lägger till, bredvid dem från ditt CV. Kraven i annonsen gäller fortfarande."
+        },
+        {
+          "q": "Skickas ansökan automatiskt?",
+          "a": "Nej. Du läser annonsen och söker själv."
+        },
+        {
+          "q": "Hur slutar man?",
+          "a": "Pausa sökningen eller radera allt på din sida, när du vill."
+        }
       ]
     }
   }

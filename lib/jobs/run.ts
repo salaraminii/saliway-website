@@ -11,9 +11,12 @@ const OVERLAP_MINUTES = 12 * 60;
 
 export type RunResult = { state: 'done'; matches: Scored[] } | { state: 'busy' | 'budget' | 'failed' };
 
-/** Minutes to look back: 14 days the first time, then since the last good run plus some overlap. Nothing is lost after a failed day. */
-export function lookBack(lastSuccessAt: string | null, now: Date): number {
-  if (!lastSuccessAt) return FIRST_RUN_DAYS * 1440;
+/**
+ * Minutes to look back: 14 days the first time and after the person changed the search, otherwise since the last good run
+ * plus some overlap. Nothing is lost after a failed day, and job_seen stops repeats.
+ */
+export function lookBack(lastSuccessAt: string | null, now: Date, changedAt = ''): number {
+  if (!lastSuccessAt || (changedAt && Date.parse(changedAt) > Date.parse(lastSuccessAt))) return FIRST_RUN_DAYS * 1440;
   const minutes = (now.getTime() - new Date(lastSuccessAt).getTime()) / 60_000 + OVERLAP_MINUTES;
   return Math.min(MAX_GAP_DAYS * 1440, Math.max(OVERLAP_MINUTES, minutes));
 }
@@ -24,7 +27,9 @@ export async function runFor(user: JobUser, kind: 'first' | 'daily'): Promise<Ru
   if (!(await jobsBudgetLeft())) return { state: 'budget' };
   if (!(await claimRun(user.id, kind === 'first' ? null : day))) return { state: 'busy' };
   try {
-    const found = await findAds(user.profile.titles, user.filters, lookBack(user.lastSuccessAt, now), day);
+    // The person's own titles come first, so they always get their share of the ads.
+    const titles = [...user.profile.ownTitles, ...user.profile.titles];
+    const found = await findAds(titles, user.filters, lookBack(user.lastSuccessAt, now, user.profile.changedAt), day);
     const [seen, earlier] = await Promise.all([seenAds(user.id, found.map((ad) => ad.id)), earlierJobs(user.id)]);
     const fresh = [];
     for (const ad of found) {

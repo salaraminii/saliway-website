@@ -90,12 +90,15 @@ export function fits(ad: Ad, f: JobFilters, remoteSearch: boolean, today: string
   return true;
 }
 
-/** New ads for these titles and filters, newest first, without duplicates. */
+/** New ads for these titles and filters, without duplicates. The titles take turns (newest ad first), so a common title does not push out the others. */
 export async function findAds(titles: string[], f: JobFilters, sinceMinutes: number, today: string): Promise<Ad[]> {
-  const found = new Map<string, Ad>();
+  const found = new Set<string>();
+  const perTitle: Ad[][] = [];
   const failures: unknown[] = [];
   let searches = 0;
   for (const title of titles) {
+    const mine: Ad[] = [];
+    perTitle.push(mine);
     for (const remote of f.remote ? [false, true] : [false]) {
       const params = new URLSearchParams({
         q: title,
@@ -108,7 +111,9 @@ export async function findAds(titles: string[], f: JobFilters, sinceMinutes: num
       searches++;
       try {
         for (const ad of await search(params)) {
-          if (!found.has(ad.id) && fits(ad, f, remote, today)) found.set(ad.id, ad);
+          if (found.has(ad.id) || !fits(ad, f, remote, today)) continue;
+          found.add(ad.id);
+          mine.push(ad);
         }
       } catch (err) {
         failures.push(err);
@@ -118,5 +123,7 @@ export async function findAds(titles: string[], f: JobFilters, sinceMinutes: num
   // One failed search is acceptable. If all fail, the run fails and is tried again the next day with a longer window.
   if (searches > 0 && failures.length === searches) throw failures[0];
   if (failures.length) console.warn(`[jobs] ${failures.length} of ${searches} searches failed`);
-  return [...found.values()].sort((a, b) => b.published.localeCompare(a.published));
+  for (const mine of perTitle) mine.sort((a, b) => b.published.localeCompare(a.published));
+  const longest = Math.max(0, ...perTitle.map((mine) => mine.length));
+  return Array.from({ length: longest }, (_, i) => perTitle.flatMap((mine) => mine.slice(i, i + 1))).flat();
 }

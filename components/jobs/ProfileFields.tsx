@@ -1,8 +1,9 @@
 'use client';
 
-// The profile and the filters on the personal page. The AI has already filled them in; changing them is optional.
+// The other filters and the profile on the personal page (the job titles are in SearchTitles.tsx).
+// The AI has already filled them in; changing them is optional.
 import { useId, useState, type ReactNode } from 'react';
-import { ChevronDown, Plus, X } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { JOB_LIMITS, REGIONS, WORKTIMES, type JobFilters, type JobProfile, type Worktime } from '@/lib/jobs/types';
 import { type JobsLabels } from './labels';
 
@@ -40,17 +41,9 @@ function Check({ checked, onChange, children }: { checked: boolean; onChange: (v
 export default function ProfileFields({ labels, value, onChange }: { labels: JobsLabels; value: Settings; onChange: (v: Settings) => void }) {
   const t = labels.profile;
   const id = useId();
-  const [newTitle, setNewTitle] = useState('');
   const { profile, filters } = value;
   const setProfile = (p: Partial<JobProfile>) => onChange({ ...value, profile: { ...profile, ...p } });
   const setFilters = (f: Partial<JobFilters>) => onChange({ ...value, filters: { ...filters, ...f } });
-
-  const addTitle = () => {
-    const title = newTitle.trim().slice(0, JOB_LIMITS.title);
-    if (!title || profile.titles.length >= JOB_LIMITS.titles) return;
-    if (!profile.titles.some((x) => x.toLowerCase() === title.toLowerCase())) setProfile({ titles: [...profile.titles, title] });
-    setNewTitle('');
-  };
 
   const lists = [
     ['skills', JOB_LIMITS.list],
@@ -61,51 +54,6 @@ export default function ProfileFields({ labels, value, onChange }: { labels: Job
 
   return (
     <div className="space-y-6">
-      <div>
-        <label htmlFor={`${id}-title`} className="field-label">{t.titles}</label>
-        <p id={`${id}-title-hint`} className="type-small mb-3 text-muted">{t.titlesHint}</p>
-        {profile.titles.length > 0 && (
-          <ul className="mb-3 flex flex-wrap gap-2">
-            {profile.titles.map((title) => (
-              <li key={title} className="tint-sky flex items-center rounded-control pl-3 font-medium text-primary">
-                {title}
-                <button
-                  type="button"
-                  aria-label={t.remove.replace('{title}', title)}
-                  onClick={() => setProfile({ titles: profile.titles.filter((x) => x !== title) })}
-                  className="inline-flex h-11 w-11 items-center justify-center"
-                >
-                  <X size={18} strokeWidth={2} aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {profile.titles.length < JOB_LIMITS.titles && (
-          <div className="flex gap-2">
-            <input
-              id={`${id}-title`}
-              type="text"
-              lang="sv"
-              className="field-input"
-              aria-describedby={`${id}-title-hint`}
-              maxLength={JOB_LIMITS.title}
-              value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              onBlur={addTitle}
-              onKeyDown={(e) => {
-                if (e.key !== 'Enter') return;
-                e.preventDefault();
-                addTitle();
-              }}
-            />
-            <button type="button" onClick={addTitle} aria-label={t.addTitle} className="btn-secondary shrink-0">
-              <Plus size={20} strokeWidth={2} aria-hidden />
-            </button>
-          </div>
-        )}
-      </div>
-
       <div>
         <label htmlFor={`${id}-goal`} className="field-label">{t.goal}</label>
         <input

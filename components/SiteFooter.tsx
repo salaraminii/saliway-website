@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppPathname } from '@/i18n/routing';
 import { ExternalLink, Mail, MapPin } from 'lucide-react';
+import { jobsEnabled } from '@/lib/jobs/config';
 import { CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 
 const linkClass = 'link-on-dark inline-flex min-h-11 items-center gap-1';
@@ -29,6 +30,7 @@ export default async function SiteFooter() {
   const contact = await getTranslations('contact');
   const services = (await getTranslations('services')).raw('items') as { title: string }[];
   const newTab = contact('form.newTab');
+  const jobs = jobsEnabled() ? (await getMessages()).jobs.promo.name : null;
 
   const company: { href: AppPathname; label: string }[] = [
     { href: '/how-it-works', label: home('how.title') },
@@ -62,6 +64,13 @@ export default async function SiteFooter() {
                 </Link>
               </li>
             ))}
+            {jobs && (
+              <li>
+                <Link href="/jobs" className={linkClass}>
+                  {jobs}
+                </Link>
+              </li>
+            )}
           </Column>
 
           <Column id="footer-company" title={t('company')}>

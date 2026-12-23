@@ -1,6 +1,6 @@
 'use client';
 
-// Sign-up for Job matching in one step (client request 2026-12-23): CV, email, consent.
+// Sign-up for Job matching in one step (client request 2026-12-23): CV, email, consent, and an optional wish for other jobs.
 // The AI chooses the job titles and the filters. The person can change them later on the personal page.
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CircleCheck, ExternalLink, FileText, LoaderCircle } from 'lucide-react';
@@ -12,6 +12,7 @@ import { errorText, post, type JobsLabels } from './labels';
 export default function JobSignup({ labels, locale }: { labels: JobsLabels; locale: 'sv' | 'en' }) {
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState('');
+  const [wish, setWish] = useState('');
   const [email, setEmail] = useState('');
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState('');
@@ -37,6 +38,7 @@ export default function JobSignup({ labels, locale }: { labels: JobsLabels; loca
     const form = new FormData();
     if (file) form.set('file', file);
     else form.set('text', text);
+    form.set('wish', wish.trim());
     form.set('email', email.trim());
     form.set('locale', locale);
     form.set('consent', 'yes');
@@ -87,6 +89,20 @@ export default function JobSignup({ labels, locale }: { labels: JobsLabels; loca
             <textarea id="cv-text" rows={6} maxLength={JOB_LIMITS.cvText} value={text} onChange={(e) => setText(e.target.value)} className="field-input" />
           </details>
         )}
+      </div>
+
+      <div>
+        <label htmlFor="job-wish" className="field-label">{f.wish}</label>
+        <input
+          id="job-wish"
+          type="text"
+          aria-describedby="job-wish-hint"
+          maxLength={JOB_LIMITS.wish}
+          value={wish}
+          onChange={(e) => setWish(e.target.value)}
+          className="field-input"
+        />
+        <p id="job-wish-hint" className="type-small mt-2 text-muted">{f.wishHint}</p>
       </div>
 
       <div>

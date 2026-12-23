@@ -1,7 +1,8 @@
 import Image from 'next/image';
-import { getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations } from 'next-intl/server';
 import HeaderNav from './HeaderNav';
 import { Link } from '@/i18n/navigation';
+import { jobsEnabled } from '@/lib/jobs/config';
 
 // Brand guide 9.1: white, 1 px bottom border, sticky. Optional 4 px orange top line (brand guide 6).
 export default async function SiteHeader() {
@@ -10,6 +11,8 @@ export default async function SiteHeader() {
   const services = await getTranslations('services');
   const home = await getTranslations('home');
   const serviceItems = (services.raw('items') as { title: string }[]).map((s) => s.title);
+
+  const promo = (await getMessages()).jobs.promo;
 
   return (
     // Mobile: full width with the orange top line. Desktop: a floating white card (client mock-up 3, 2026-12-12).
@@ -39,6 +42,7 @@ export default async function SiteHeader() {
             menuClose: nav('menuClose'),
             cta: common('ctaPrimary'),
             serviceItems,
+            jobs: jobsEnabled() ? { name: promo.name, badge: promo.badge } : null,
             how: home('how.title'),
           }}
         />

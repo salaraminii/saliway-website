@@ -86,9 +86,10 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 
 Free test service (client request 2026-12-23): a person uploads a CV and gets at most five fitting jobs a day from Platsbanken. Words: see `GLOSSARY.md`.
 
-- Pages: `/sv/jobbmatchning` (sign-up) and `/sv/jobbmatchning/din-sida` (personal page). Not in the menu or the sitemap, and `noindex`, during the test. Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
+- Pages: `/sv/jobbmatchning` (sign-up) and `/sv/jobbmatchning/din-sida` (personal page). Linked from the Services menu, the footer, the home page and the Services page (client request 2026-12-23, `components/jobs/JobsPromo.tsx`). Still `noindex` and not in the sitemap during the test. All links disappear when `JOBS_ENABLED` is not 1 (after a new deployment). Code: `lib/jobs/`, `app/api/jobs/`, `components/jobs/`.
 - **Closed in production until `JOBS_ENABLED=1`.** The pages are static, so deploy again after you change it.
 - Flow (client request 2026-12-23: as little work as possible): the person gives a CV and an email address -> the AI chooses the profile and the filters (job titles, county, driving licence) -> link by email -> the first search (14 days back) starts when the link is opened -> one search each morning. Changing the filters on the personal page is optional.
+- Two groups of job titles (client request 2026-12-23): `titles` (the AI chose them from the CV) and `ownTitles` (the person added them, in the sign-up as a free wish or on the personal page, at most 4). Both are searched and take turns. After a change of the search, the next run looks back 14 days again (`changedAt`).
 - Languages: only Swedish and English. The explanations have the language of the page where the person signed up.
 - Ads: the open JobSearch API of Arbetsförmedlingen (no key). One search per job title. Hard rules (deadline, driving licence, experience, hours, town) run before the AI. At most 40 ads per person and run go to the AI.
 - AI: Claude Haiku 5.5. Score 1-10; only 7 or higher is shown, at most five. The code accepts only ads that were sent to the AI.

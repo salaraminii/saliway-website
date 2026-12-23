@@ -28,8 +28,15 @@ export function cleanList(v: unknown, maxItems: number, maxChars: number): strin
 export function parseProfile(v: unknown): JobProfile {
   const p = obj(v);
   const years = Number(p.experienceYears);
+  const titles = cleanList(p.titles, L.titles, L.title);
+  const chosen = new Set(titles.map((t) => t.toLowerCase()));
+  const changedAt = clean(p.changedAt, 30);
   return {
-    titles: cleanList(p.titles, L.titles, L.title),
+    titles,
+    ownTitles: cleanList(p.ownTitles, L.titles + L.ownTitles, L.title)
+      .filter((t) => !chosen.has(t.toLowerCase()))
+      .slice(0, L.ownTitles),
+    changedAt: Number.isNaN(Date.parse(changedAt)) ? '' : changedAt,
     goal: clean(p.goal, L.goal),
     summary: clean(p.summary, L.summary),
     skills: cleanList(p.skills, L.list, L.item),
@@ -52,6 +59,18 @@ export function parseFilters(v: unknown): JobFilters {
     licence: f.licence === true,
     noExperience: f.noExperience === true,
   };
+}
+
+/** True when the search itself is different: job titles or filters, not for example skills. */
+export function searchChanged(a: { profile: JobProfile; filters: JobFilters }, b: { profile: JobProfile; filters: JobFilters }): boolean {
+  const key = (s: typeof a) => {
+    const f = s.filters;
+    const list = (v: string[]) => v.map((x) => x.toLowerCase()).sort();
+    return JSON.stringify([
+      list([...s.profile.titles, ...s.profile.ownTitles]), s.profile.goal, list(f.regions), list(f.towns), f.remote, f.worktime, f.licence, f.noExperience,
+    ]);
+  };
+  return key(a) !== key(b);
 }
 
 export function parseEmail(v: unknown): string | null {

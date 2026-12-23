@@ -6,7 +6,7 @@ import { jobsBudgetLeft, jobsEnabled, json, maxUsers, sameOrigin, takeJobsSlot }
 import { sendLinkMail } from '@/lib/jobs/mail';
 import { countUsers, createUser, markLinkSent, saveSettings, userByEmail } from '@/lib/jobs/store';
 import { JOB_LIMITS } from '@/lib/jobs/types';
-import { parseEmail } from '@/lib/jobs/validate';
+import { clean, parseEmail } from '@/lib/jobs/validate';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -55,7 +55,7 @@ export async function POST(request: Request): Promise<Response> {
     // A confirmed person only gets the link again: a stranger must not be able to change somebody's profile.
     if (!user?.confirmed && !(full && !user)) {
       if (!process.env.ANTHROPIC_API_KEY || !(await jobsBudgetLeft())) return json({ error: 'unavailable' }, 503);
-      const read = await readCv(cv);
+      const read = await readCv(cv, clean(form.get('wish'), JOB_LIMITS.wish));
       if (!read) return json({ error: 'not-cv' }, 422);
       const settings = { locale, ...read };
       if (user) {
