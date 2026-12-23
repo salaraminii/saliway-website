@@ -23,7 +23,7 @@
   },
   "meta": {
     "homeDescription": "AI-automatisering för små och medelstora företag i Sverige. Vi visar hur AI kan spara tid i ditt företag, med enkla ord och ett litet steg i taget.",
-    "servicesDescription": "Fyra tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering, utbildning och överlämning samt webbdesign. Börja med en uppgift.",
+    "servicesDescription": "Fem tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering, AI-chattbot, webbdesign och utbildning. Börja med en uppgift.",
     "howDescription": "Så arbetar vi: ett kort samtal, sedan hittar vi rätt uppgift, sedan bygger, testar och lämnar vi över. Du börjar med en uppgift och äger all data.",
     "serviceDescriptions": [
       "AI-kartläggning: en kort genomgång av ditt företag. Vi visar vilka uppgifter AI kan ta över, och vilka inte. Du får ett tydligt första steg.",
@@ -244,7 +244,7 @@
       },
       {
         "title": "AI-automatisering",
-        "summary": "Vi automatiserar en återkommande uppgift och testar den med riktig data.",
+        "summary": "Vi automatiserar en återkommande uppgift och testar den med riktiga data.",
         "forWhom": "Du vill lämna över en återkommande uppgift till AI, till exempel fakturor, e-post eller rapporter.",
         "gets": "En automatisering byggd med verktyg utan kod (n8n eller Make + AI). Testad med riktiga data. Alla konton tillhör dig.",
         "steps": [
@@ -548,7 +548,7 @@
       {
         "title": "Cookies",
         "body": [
-          "Webbplatsen använder inga cookies när du läser den. Om du loggar in på ett konto sparar vi två nödvändiga cookies som håller dig inloggad."
+          "Webbplatsen använder inga cookies om du inte loggar in. När du loggar in på ett konto sparar vi två nödvändiga cookies som håller dig inloggad."
         ]
       },
       {
@@ -644,7 +644,7 @@
     },
     "profile": {
       "titles": "Valt från ditt CV",
-      "titlesHint": "Vår AI valde de här. Ta bort det som inte passar.",
+      "titlesHint": "Vår AI valde de här. Ta bort de som inte passar.",
       "addTitle": "Lägg till jobbtitel",
       "goal": "Vad vill du helst jobba med?",
       "goalHint": "Viktigt om du vill byta yrke.",
@@ -652,12 +652,12 @@
       "certificates": "Certifikat och körkort",
       "education": "Utbildning",
       "languages": "Språk",
-      "listHint": "Skriv ett komma mellan varje.",
-      "years": "År av arbetslivserfarenhet",
+      "listHint": "Skriv ett kommatecken mellan varje.",
+      "years": "Antal års arbetslivserfarenhet",
       "where": "Var vill du jobba?",
       "allSweden": "Hela Sverige, om du inte väljer något län.",
       "towns": "Bara de här orterna",
-      "townsHint": "Lämna tomt för hela länet. Skriv ett komma mellan varje.",
+      "townsHint": "Lämna tomt för hela länet. Skriv ett kommatecken mellan orterna.",
       "remote": "Visa även distansjobb i hela Sverige",
       "worktime": "Arbetstid",
       "worktimes": {
@@ -676,7 +676,7 @@
       "startTitle": "Vi letar efter jobb åt dig",
       "startText": "Det tar ungefär en halv minut. Stäng inte sidan.",
       "today": "Senaste sökningen: {day}",
-      "empty": "Vi hittade inget som passar tillräckligt bra än. Lägg gärna till fler jobbtitlar eller orter.",
+      "empty": "Vi har inte hittat något som passar tillräckligt bra än. Lägg gärna till fler jobbtitlar eller orter.",
       "score": "{score} av 10",
       "why": "Varför det passar",
       "gap": "Tänk på",
@@ -720,35 +720,35 @@
       "not-cv": "Det ser inte ut som ett CV. Prova en annan fil eller klistra in texten.",
       "titles": "Lägg till minst en jobbtitel.",
       "email": "Kontrollera att e-postadressen är rätt skriven.",
-      "limit": "Du har försökt många gånger i dag. Försök igen i morgon.",
-      "full": "Testet är fullt just nu. Har du redan en sida har vi skickat din länk.",
+      "limit": "Du har försökt för många gånger i dag. Försök igen i morgon.",
+      "full": "Testet är fullt just nu. Om du redan har ett konto har vi skickat din länk.",
       "busy": "En sökning pågår redan. Ladda om sidan om några minuter.",
-      "link": "Länken fungerar inte. Skapa en ny sida för att få en ny länk.",
+      "link": "Länken fungerar inte. Logga in med din e-post i stället.",
       "unavailable": "Något gick fel. Försök igen om en stund."
     },
     "mail": {
       "linkSubject": "Din länk till jobbmatchningen",
       "linkIntro": "Klicka på länken, så börjar vi leta efter jobb som passar ditt CV.",
       "linkButton": "Visa jobben",
-      "linkFooter": "Har du inte bett om detta kan du strunta i mejlet. Då raderas uppgifterna efter två dagar.",
+      "linkFooter": "Om du inte har bett om detta kan du bortse från mejlet. Då raderas uppgifterna efter två dagar.",
       "dailySubjectOne": "1 nytt jobb som passar dig",
       "dailySubject": "{count} nya jobb som passar dig",
       "dailyIntro": "Vi har hittat nya jobb som passar ditt CV.",
-      "dailyButton": "Öppna din sida och markera vad du har sökt",
-      "dailyFooter": "På din sida kan du lägga till jobbtitlar, pausa sökningen eller radera allt."
+      "dailyButton": "Öppna ditt konto och markera vad du har sökt",
+      "dailyFooter": "I ditt konto kan du lägga till jobbtitlar, pausa sökningen eller radera allt."
     },
     "privacy": {
       "title": "Jobbmatchningen",
       "body": [
         "Jobbmatchningen är en egen tjänst. Här gör vi en profil av ditt CV, till skillnad från i kontaktformuläret.",
         "Ditt CV skickas till Anthropic, vars AI läser det. Vi sparar inte själva CV:t.",
-        "AI väljer sökord och filter från ditt CV, till exempel ditt län. Du kan ändra dem och lägga till egna.",
+        "AI väljer sökord och filter utifrån ditt CV, till exempel ditt län. Du kan ändra dem och lägga till egna.",
         "Vi sparar din e-post, din profil, dina filter och de jobb vi hittar. Allt ligger i vår databas inom EU.",
         "Varje dag jämför AI din profil med jobbannonser och ger dem poäng. AI får inte din e-postadress.",
         "Poängen är bara förslag till dig. Arbetsgivare ser den inte, och du bestämmer själv vad du söker.",
-        "Den rättsliga grunden är ditt samtycke. Du återkallar det genom att radera allt på din sida.",
+        "Den rättsliga grunden är ditt samtycke. Du återkallar det genom att ta bort ditt konto.",
         "E-posten skickas via Google (Gmail) eller Resend, företag i USA. Mejlen innehåller jobben, förklaringarna och din länk.",
-        "Vi raderar allt om du inte har öppnat din sida på sex månader. Jobben raderas efter sex månader.",
+        "Vi raderar allt om du inte har öppnat ditt konto på sex månader. Jobben raderas efter sex månader.",
         "Skriv inga känsliga uppgifter, till exempel om hälsa eller religion. Vi använder inte dina uppgifter till reklam.",
         "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal."
       ]
@@ -757,7 +757,7 @@
       "name": "Jobbmatchning",
       "badge": "Gratis",
       "eyebrow": "För dig som söker jobb",
-      "title": "Jobb som passar dig, direkt i mejlen",
+      "title": "Jobb som passar dig, direkt i inkorgen",
       "text": "Ladda upp ditt CV en gång. Vår AI söker i Platsbanken och mejlar de jobb som passar bäst, högst fem om dagen.",
       "points": [
         "Ett CV och en e-postadress räcker.",
@@ -778,8 +778,8 @@
           "text": "Vill du byta yrke? Skriv vilka andra jobb du är nyfiken på, så söker vi efter dem också."
         },
         {
-          "title": "Få jobben med e-post",
-          "text": "Efter klockan nio på morgonen får du nya jobb som passar. Hittar vi inget bra skickar vi inget."
+          "title": "Få jobben via mejl",
+          "text": "Efter klockan nio på morgonen får du nya jobb som passar. Om vi inte hittar något bra skickar vi inget mejl."
         }
       ],
       "example": {
@@ -802,15 +802,15 @@
         },
         {
           "q": "Går det att byta yrke?",
-          "a": "Ja. Vi söker efter yrkena som du lägger till, bredvid dem från ditt CV. Kraven i annonsen gäller fortfarande."
+          "a": "Ja. Vi söker efter yrkena som du lägger till, utöver dem från ditt CV. Kraven i annonsen gäller fortfarande."
         },
         {
           "q": "Skickas ansökan automatiskt?",
           "a": "Nej. Du läser annonsen och söker själv."
         },
         {
-          "q": "Hur slutar man?",
-          "a": "Pausa sökningen eller radera allt på din sida, när du vill."
+          "q": "Hur avslutar man tjänsten?",
+          "a": "Pausa sökningen eller ta bort ditt konto när du vill."
         }
       ]
     }
@@ -824,7 +824,7 @@
       "approve": "Godkänn",
       "approveNote": "Inget händer innan du godkänner.",
       "approved": "Godkänt. Nu gör AI klart uppgiften.",
-      "approvedLink": "Gör så med din egen uppgift",
+      "approvedLink": "Gör samma sak med din egen uppgift",
       "ctaDefault": "Berätta om din uppgift",
       "items": [
         {
@@ -920,7 +920,7 @@
             },
             {
               "label": "Kalender",
-              "text": "Ring upp i morgon klockan 10.00"
+              "text": "Ring tillbaka i morgon klockan 10.00"
             },
             {
               "label": "Du skriver in",
@@ -948,8 +948,8 @@
     },
     "signIn": {
       "title": "Logga in",
-      "metaDescription": "Logga in på ditt konto för jobbmatchning med en kod till din e-post.",
-      "lead": "Skriv din e-post, så skickar vi en kod. Du behöver inget lösenord.",
+      "metaDescription": "Logga in på ditt konto för jobbmatchning med en kod som vi skickar till din e-post.",
+      "lead": "Fyll i din e-post, så skickar vi en kod. Du behöver inget lösenord.",
       "email": "Din e-post",
       "submit": "Skicka koden",
       "other": "Har du inget konto?",
@@ -964,10 +964,10 @@
       "other": "Har du redan ett konto?",
       "otherLink": "Logga in"
     },
-    "consent": "Jag godkänner att Saliway sparar mina uppgifter för att driva kontot.",
+    "consent": "Jag godkänner att Saliway sparar mina uppgifter för att hantera mitt konto.",
     "code": {
-      "title": "Skriv koden från mejlet",
-      "text": "Vi skickade sex siffror till {email}.",
+      "title": "Fyll i koden från mejlet",
+      "text": "Vi har skickat sex siffror till {email}.",
       "label": "Kod med sex siffror",
       "hint": "Koden gäller i tio minuter. Titta också i skräpposten.",
       "submit": "Fortsätt",
@@ -977,11 +977,11 @@
     },
     "fresh": {
       "title": "Du har inget konto än",
-      "text": "Koden stämmer, men {email} har inget konto. Vill du skapa ett?"
+      "text": "Koden stämmer, men det finns inget konto för {email}. Vill du skapa ett?"
     },
     "already": {
       "title": "Du är inloggad",
-      "text": "Byt CV och ändra sökningen i ditt konto.",
+      "text": "I ditt konto kan du byta CV och ändra sökningen.",
       "button": "Öppna kontot"
     },
     "why": {
@@ -1014,13 +1014,13 @@
         "settings": "Inställningar"
       },
       "state": {
-        "day": "Sökningen är på. Nya jobb kommer med mejl efter nio på morgonen.",
-        "week": "Sökningen är på. Du får ett mejl i veckan med de bästa jobben.",
-        "never": "Sökningen är på. Nya jobb visas här efter nio på morgonen.",
+        "day": "Sökningen är igång. Nya jobb kommer via mejl efter klockan nio på morgonen.",
+        "week": "Sökningen är igång. Du får ett mejl i veckan med de bästa jobben.",
+        "never": "Sökningen är igång. Nya jobb visas här efter klockan nio på morgonen.",
         "paused": "Sökningen är pausad.",
         "noCv": "Vi börjar söka när du har laddat upp ditt CV."
       },
-      "pathTitle": "Din väg till jobbet",
+      "pathTitle": "Din väg till ett nytt jobb",
       "groups": {
         "new": "Nya",
         "saved": "Sparade",
@@ -1028,7 +1028,7 @@
         "interview": "Intervju",
         "offer": "Erbjudande",
         "rejected": "Avslag",
-        "not_relevant": "Inte för dig",
+        "not_relevant": "Passar inte",
         "all": "Alla"
       },
       "steps": {
@@ -1038,18 +1038,18 @@
         "interview": "Intervju",
         "offer": "Erbjudande",
         "rejected": "Avslag",
-        "not_relevant": "Inte för dig"
+        "not_relevant": "Passar inte"
       },
       "next": {
         "label": "Nästa steg",
         "cv": {
           "title": "Ladda upp ditt CV",
-          "text": "Vår AI läser det och väljer sökord. Den första sökningen startar på en gång.",
+          "text": "Vår AI läser det och väljer sökord. Den första sökningen startar direkt.",
           "button": "Välj CV"
         },
         "deadline": {
           "title": "Sök senast {day}",
-          "text": "Du har sparat {job}. Sök innan tiden går ut.",
+          "text": "Du har sparat jobbet ”{job}”. Sök innan tiden går ut.",
           "button": "Visa jobbet"
         },
         "fresh": {
@@ -1060,7 +1060,7 @@
         },
         "follow": {
           "title": "Har du fått svar?",
-          "text": "Du sökte {job} den {day}. Ett kort mejl är ett bra sätt att följa upp.",
+          "text": "Du sökte jobbet ”{job}” den {day}. Ett kort mejl är ett bra sätt att följa upp.",
           "button": "Visa jobbet"
         },
         "search": {
@@ -1074,58 +1074,58 @@
           "button": "Starta sökningen"
         },
         "done": {
-          "title": "Allt är klart för i dag",
-          "text": "Vi letar vidare i morgon efter nio."
+          "title": "Klart för i dag",
+          "text": "Vi letar vidare i morgon efter klockan nio."
         }
       },
       "deadlines": {
-        "title": "Sista dagen närmar sig",
+        "title": "Sista ansökningsdagen närmar sig",
         "text": "Sparade jobb som du inte har sökt än."
       },
       "latest": {
-        "title": "Senaste jobben",
+        "title": "De senaste jobben",
         "all": "Visa alla jobb"
       },
       "jobsTab": {
-        "sort": "Ordning",
+        "sort": "Sortera",
         "sorts": {
-          "newest": "Nyast först",
-          "score": "Bäst match först",
-          "deadline": "Sista dagen först"
+          "newest": "Nyast",
+          "score": "Bästa matchningen",
+          "deadline": "Kortast tid kvar"
         },
         "save": "Spara",
         "status": "Status",
-        "appliedOn": "Sökt den",
+        "appliedOn": "Datum för ansökan",
         "note": "Anteckning",
         "noteHint": "Till exempel kontaktperson eller tid för intervju.",
         "noteSave": "Spara anteckningen",
         "noteSaved": "Sparad.",
-        "calendar": "Lägg sista dagen i kalendern",
-        "own": "Eget jobb",
+        "calendar": "Lägg till sista dagen i kalendern",
+        "own": "Tillagt av dig",
         "remove": "Ta bort jobbet",
-        "passed": "Tiden gick ut {day}",
-        "found": "Hittat {day}",
+        "passed": "Tiden gick ut den {day}",
+        "found": "Hittat den {day}",
         "empty": {
           "new": "Inga nya jobb just nu. Vi letar vidare i morgon.",
-          "saved": "Inga sparade jobb. Spara ett jobb, så påminner vi om sista dagen här.",
+          "saved": "Inga sparade jobb. Spara ett jobb, så påminner vi dig här när sista dagen närmar sig.",
           "applied": "Inga sökta jobb än. Markera ett jobb när du har sökt det.",
-          "other": "Inget här än."
+          "other": "Det finns inget här än."
         }
       },
       "add": {
         "open": "Lägg till ett eget jobb",
-        "text": "Har du hittat ett jobb på en annan plats? Samla det här med de andra.",
+        "text": "Har du hittat ett jobb någon annanstans? Samla det här med de andra.",
         "headline": "Jobbtitel",
         "employer": "Arbetsgivare",
         "place": "Ort",
         "url": "Länk (frivilligt)",
-        "deadline": "Sista dagen (frivilligt)",
+        "deadline": "Sista ansökningsdag (frivilligt)",
         "submit": "Lägg till",
         "done": "Jobbet är tillagt."
       },
       "report": {
         "title": "Till din aktivitetsrapport",
-        "text": "Arbetsförmedlingen vill ha rapporten mellan den 1 och den 14, för månaden före. Här är jobben du har sökt.",
+        "text": "Arbetsförmedlingen vill ha rapporten mellan den 1 och den 14 varje månad. Den gäller månaden före. Här är jobben du har sökt.",
         "month": "Månad",
         "empty": "Inga sökta jobb den här månaden.",
         "columns": {
@@ -1140,8 +1140,8 @@
       },
       "search": {
         "now": "Sök nu",
-        "nowTitle": "Sökningen är ändrad",
-        "nowText": "Vi kan leta igen direkt, en gång om dagen. Det tar ungefär en halv minut.",
+        "nowTitle": "Du har ändrat sökningen",
+        "nowText": "Vi kan leta igen direkt, men bara en gång om dagen. Det tar ungefär en halv minut.",
         "nowBusy": "Vi letar efter jobb…",
         "filters": "Plats och arbetstid",
         "saved": "Sparat."
@@ -1151,7 +1151,7 @@
         "read": "Vi läste ditt CV den {day}. Själva filen är inte sparad.",
         "replace": "Byt CV",
         "replaceText": "Ladda upp ett nytt CV när något har ändrats. Dina egna jobbtitlar, platser och filter ligger kvar.",
-        "submit": "Läs CV:t",
+        "submit": "Ladda upp CV:t",
         "done": "Klart. Titta igenom profilen och ändra det som inte stämmer."
       },
       "profile": {
@@ -1168,7 +1168,7 @@
         },
         "mail": "Mejl med nya jobb",
         "mails": {
-          "day": "Varje dag det finns nya jobb",
+          "day": "Varje dag när det finns nya jobb",
           "week": "En gång i veckan",
           "never": "Inga mejl"
         },
@@ -1189,8 +1189,8 @@
       "email": "Kontrollera att e-postadressen stämmer.",
       "code": "Koden stämmer inte eller är för gammal. Kontrollera siffrorna eller skicka en ny kod.",
       "consent": "Vi behöver ditt godkännande för att skapa kontot.",
-      "expired": "Det tog för lång tid. Börja om med din e-post.",
-      "limit": "Du har försökt många gånger i dag. Försök igen i morgon.",
+      "expired": "Det tog för lång tid. Börja om från början.",
+      "limit": "Du har försökt för många gånger i dag. Försök igen i morgon.",
       "headline": "Skriv en jobbtitel.",
       "url": "Länken måste börja med https://",
       "signed-out": "Du är utloggad. Logga in igen.",
@@ -1198,14 +1198,14 @@
     },
     "mail": {
       "subject": "{code} är din kod till Saliway",
-      "intro": "Skriv den här koden på webbplatsen för att logga in:",
-      "footer": "Koden gäller i tio minuter. Om du inte bad om den kan du strunta i mejlet."
+      "intro": "Fyll i den här koden på webbplatsen för att logga in:",
+      "footer": "Koden gäller i tio minuter. Om du inte bad om den kan du bortse från mejlet."
     },
     "privacy": {
       "title": "Ditt konto",
       "body": [
-        "Du loggar in med en kod till din e-post. Vi har inget lösenord som kan läcka.",
-        "Vi sparar din e-post, ditt namn om du skriver det, och hur ofta du vill ha mejl.",
+        "Du loggar in med en kod som vi skickar till din e-post. Vi sparar inget lösenord.",
+        "Vi sparar din e-post, ditt namn om du anger det och hur ofta du vill ha mejl.",
         "Vi sparar också jobb som du lägger till, deras status och dina anteckningar. Skriv inga känsliga uppgifter där.",
         "När du loggar in sparar vi två nödvändiga cookies i din webbläsare. De håller dig inloggad i 60 dagar och försvinner när du loggar ut.",
         "Den rättsliga grunden är ditt samtycke. Du kan ladda ner eller ta bort allt i ditt konto.",

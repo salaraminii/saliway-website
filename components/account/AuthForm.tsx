@@ -172,7 +172,7 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
 
       {step === 'code' && (
         <>
-          {top(labels.code.title, labels.code.text.replace('{email}', email.trim()))}
+          {top(labels.code.title, labels.code.text.replace('{email}', () => email.trim()))}
           <div>
             <label htmlFor="account-code" className="field-label">{labels.code.label}</label>
             <input
@@ -224,7 +224,7 @@ export default function AuthForm({ mode, labels, locale }: { mode: 'in' | 'up'; 
 
       {step === 'fresh' && (
         <>
-          {top(labels.fresh.title, labels.fresh.text.replace('{email}', email.trim()))}
+          {top(labels.fresh.title, labels.fresh.text.replace('{email}', () => email.trim()))}
           {nameField}
           {consentField}
           <ErrorNote text={error} />

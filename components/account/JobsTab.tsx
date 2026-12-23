@@ -52,7 +52,7 @@ export default function JobsTab({ t, locale, me, busy, error, act, track, filter
   return (
     <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10">
       <section>
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-4">
           <div role="group" aria-label={t.jobs.page.filterLabel} className="flex flex-wrap gap-2">
             {filters.map((f) => (
               <button

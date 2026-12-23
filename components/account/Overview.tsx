@@ -30,7 +30,7 @@ type Step = { title: string; text: string; button?: string; run?: () => void };
 
 function nextStep({ t, locale, me, act, go, showJobs }: Props): Step {
   const n = t.next;
-  const fill = (text: string, job: JobMatch, day: string) => text.replace('{job}', job.headline).replace('{day}', longDay(locale, day));
+  const fill = (text: string, job: JobMatch, day: string) => text.replace('{day}', longDay(locale, day)).replace('{job}', () => job.headline);
   if (!me.active) return { ...n.paused, run: () => void act('resume') };
   const urgent = me.matches
     .filter((m) => m.status === 'saved' && m.deadline && m.deadline >= me.today && daysBetween(me.today, m.deadline) <= SOON)

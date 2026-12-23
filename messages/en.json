@@ -23,7 +23,7 @@
   },
   "meta": {
     "homeDescription": "AI automation for small and medium businesses in Sweden. We show you how AI can save time in your business, in plain words and one small step at a time.",
-    "servicesDescription": "Four services for small and medium businesses: AI opportunity audit, AI automation, training and handover, and website design. Start with one task.",
+    "servicesDescription": "Five services for small and medium businesses: AI opportunity audit, AI automation, AI chatbot, website design and training. Start with one task.",
     "howDescription": "How we work: a short call, then we find the right task, then we build, test and hand over. You start with one task and own all data.",
     "serviceDescriptions": [
       "AI opportunity audit: a short review of your business. We show which tasks AI can take over, and which it cannot. You get a clear first step.",
@@ -548,7 +548,7 @@
       {
         "title": "Cookies",
         "body": [
-          "This website uses no cookies when you read it. If you sign in to an account, we store two necessary cookies that keep you signed in."
+          "This website uses no cookies unless you sign in. When you sign in to an account, we store two necessary cookies that keep you signed in."
         ]
       },
       {
@@ -630,7 +630,7 @@
       "fileButton": "Choose file",
       "textLabel": "Paste the text from your CV",
       "consent": "I agree that AI reads my CV and that Saliway saves my profile to find jobs.",
-      "consentHint": "The CV itself is never saved. Please remove your personal number and sensitive details first.",
+      "consentHint": "The CV itself is never saved. Please remove your personal identity number and sensitive details first.",
       "privacyLink": "Privacy policy",
       "newTab": "(opens in a new tab)",
       "reading": "Reading your CV…",
@@ -644,9 +644,9 @@
     },
     "profile": {
       "titles": "Chosen from your CV",
-      "titlesHint": "Our AI chose these. Remove what does not fit.",
+      "titlesHint": "Our AI chose these. Remove the ones that do not fit.",
       "addTitle": "Add a job title",
-      "goal": "What would you like to work with?",
+      "goal": "What kind of work would you like to do?",
       "goalHint": "Important if you want to change career.",
       "skills": "Skills",
       "certificates": "Certificates and licences",
@@ -657,7 +657,7 @@
       "where": "Where do you want to work?",
       "allSweden": "All of Sweden, if you do not choose a county.",
       "towns": "Only these towns",
-      "townsHint": "Leave empty for the whole county. Put a comma between each one.",
+      "townsHint": "Leave empty for the whole county. Put a comma between the towns.",
       "remote": "Also show remote jobs in all of Sweden",
       "worktime": "Working hours",
       "worktimes": {
@@ -669,7 +669,7 @@
       "noExperience": "Only show jobs that need no experience",
       "remove": "Remove {title}",
       "own": "Your own choices",
-      "ownHint": "Do you want to change career or try something new? Add at most four job titles in Swedish.",
+      "ownHint": "Do you want to change career or try something new? Add up to four job titles in Swedish.",
       "ownLabel": "New job title"
     },
     "page": {
@@ -677,12 +677,12 @@
       "startText": "It takes about half a minute. Do not close the page.",
       "today": "Last search: {day}",
       "empty": "We have not found a good enough fit yet. Try adding more job titles or towns.",
-      "score": "{score} of 10",
+      "score": "{score} out of 10",
       "why": "Why it fits",
       "gap": "Keep in mind",
       "deadline": "Apply by {day}",
       "swedish": {
-        "fluent": "Needs good Swedish",
+        "fluent": "Good Swedish needed",
         "basic": "Basic Swedish is enough",
         "english_ok": "English is enough",
         "unclear": ""
@@ -720,35 +720,35 @@
       "not-cv": "This does not look like a CV. Try another file or paste the text.",
       "titles": "Add at least one job title.",
       "email": "Check that the email address is correct.",
-      "limit": "You have tried many times today. Try again tomorrow.",
-      "full": "The test is full right now. If you already have a page, we sent your link.",
+      "limit": "You have tried too many times today. Try again tomorrow.",
+      "full": "The test is full right now. If you already have an account, we sent your link.",
       "busy": "A search is already running. Reload the page in a few minutes.",
-      "link": "The link does not work. Create a new page to get a new link.",
+      "link": "The link does not work. Sign in with your email instead.",
       "unavailable": "Something went wrong. Try again in a moment."
     },
     "mail": {
       "linkSubject": "Your link to job matching",
       "linkIntro": "Click the link, and we start to look for jobs that fit your CV.",
       "linkButton": "Show the jobs",
-      "linkFooter": "If you did not ask for this, ignore this email. The details are then deleted after two days.",
+      "linkFooter": "If you did not ask for this, you can ignore this email. The details are then deleted after two days.",
       "dailySubjectOne": "1 new job that fits you",
       "dailySubject": "{count} new jobs that fit you",
       "dailyIntro": "We found new jobs that fit your CV.",
-      "dailyButton": "Open your page and mark what you applied for",
-      "dailyFooter": "On your page you can add job titles, pause the search or delete everything."
+      "dailyButton": "Open your account and mark what you applied for",
+      "dailyFooter": "In your account you can add job titles, pause the search or delete everything."
     },
     "privacy": {
       "title": "Job matching",
       "body": [
         "Job matching is a separate service. Here we make a profile from your CV, unlike in the contact form.",
         "Your CV is sent to Anthropic, whose AI reads it. We do not save the CV itself.",
-        "The AI chooses search words and filters from your CV, for example your county. You can change them and add your own.",
+        "The AI chooses search words and filters based on your CV, for example your county. You can change them and add your own.",
         "We save your email, your profile, your filters and the jobs we find. Everything is in our database in the EU.",
         "Every day, AI compares your profile with job ads and gives them a score. The AI does not get your email address.",
         "The score is only a suggestion for you. Employers do not see it, and you decide what to apply for.",
-        "The legal basis is your consent. You withdraw it by deleting everything on your page.",
+        "The legal basis is your consent. You withdraw it by deleting your account.",
         "The emails are sent through Google (Gmail) or Resend, companies in the USA. They hold the jobs, the explanations and your link.",
-        "We delete everything if you have not opened your page for six months. Jobs are deleted after six months.",
+        "We delete everything if you have not opened your account for six months. Jobs are deleted after six months.",
         "Do not include sensitive details, for example about health or religion. We do not use your details for advertising.",
         "Anthropic is a company in the USA. The transfer is protected by the EU standard contractual clauses in Anthropic's data processing agreement."
       ]
@@ -775,11 +775,11 @@
         },
         {
           "title": "Add your own choices",
-          "text": "Do you want to change career? Write which other jobs you are curious about, and we search for them too."
+          "text": "Do you want to change career? Tell us which other jobs you are curious about, and we search for them too."
         },
         {
           "title": "Get the jobs by email",
-          "text": "After nine in the morning you get new jobs that fit. If we find nothing good, we send nothing."
+          "text": "After nine in the morning you get new jobs that fit. If we find nothing good, we do not send an email."
         }
       ],
       "example": {
@@ -787,7 +787,7 @@
         "label": "Example",
         "headline": "Customer service agent",
         "facts": "Örebro · On site · Good Swedish needed",
-        "reason": "You have worked for three years in a shop and are used to helping customers. The ad does not require earlier experience of customer service.",
+        "reason": "You have worked in a shop for three years and are used to helping customers. The ad does not require previous experience of customer service.",
         "gap": "The work can include evening shifts."
       },
       "faqTitle": "Common questions",
@@ -802,15 +802,15 @@
         },
         {
           "q": "Is it possible to change career?",
-          "a": "Yes. We search for the jobs you add, next to those from your CV. The requirements in the ad still apply."
+          "a": "Yes. We search for the jobs you add, as well as those from your CV. The requirements in the ad still apply."
         },
         {
           "q": "Is the application sent automatically?",
           "a": "No. You read the ad and apply yourself."
         },
         {
-          "q": "How do you stop?",
-          "a": "Pause the search or delete everything on your page, whenever you want."
+          "q": "How do you stop the service?",
+          "a": "Pause the search or delete your account whenever you want."
         }
       ]
     }
@@ -824,7 +824,7 @@
       "approve": "Approve",
       "approveNote": "Nothing happens before you approve.",
       "approved": "Approved. Now AI finishes the task.",
-      "approvedLink": "Do this with your own task",
+      "approvedLink": "Do the same with your own task",
       "ctaDefault": "Tell us about your task",
       "items": [
         {
@@ -840,7 +840,7 @@
             },
             {
               "label": "Reply",
-              "text": "Thank you for your email. We can visit you next week. Does Tuesday at 16:30 work for you?"
+              "text": "Thank you for your email. We can visit you next week. Does Tuesday at 4:30 pm work for you?"
             }
           ]
         },
@@ -868,7 +868,7 @@
         {
           "name": "Reports",
           "cta": "Tell us about your reports",
-          "from": "Numbers from the week",
+          "from": "This week's numbers",
           "input": "Hours, costs and finished jobs, in three different files.",
           "does": "AI writes a short report",
           "rows": [
@@ -920,11 +920,11 @@
             },
             {
               "label": "Calendar",
-              "text": "Call back tomorrow at 10:00"
+              "text": "Call back tomorrow at 10 am"
             },
             {
-              "label": "Your typing",
-              "text": "None"
+              "label": "You type",
+              "text": "Nothing"
             }
           ]
         }
@@ -948,8 +948,8 @@
     },
     "signIn": {
       "title": "Sign in",
-      "metaDescription": "Sign in to your job matching account with a code to your email.",
-      "lead": "Write your email, and we send you a code. You need no password.",
+      "metaDescription": "Sign in to your job matching account with a code that we send to your email.",
+      "lead": "Enter your email, and we will send you a code. You do not need a password.",
       "email": "Your email",
       "submit": "Send the code",
       "other": "No account yet?",
@@ -964,31 +964,31 @@
       "other": "Do you already have an account?",
       "otherLink": "Sign in"
     },
-    "consent": "I agree that Saliway saves my details to run the account.",
+    "consent": "I agree that Saliway saves my details to manage my account.",
     "code": {
-      "title": "Write the code from the email",
-      "text": "We sent six digits to {email}.",
-      "label": "Code with six digits",
-      "hint": "The code works for ten minutes. Please check the spam folder too.",
+      "title": "Enter the code from the email",
+      "text": "We have sent six digits to {email}.",
+      "label": "Six-digit code",
+      "hint": "The code is valid for ten minutes. Please check your spam folder too.",
       "submit": "Continue",
       "again": "Send a new code",
       "sent": "A new code is on its way.",
       "change": "Change email address"
     },
     "fresh": {
-      "title": "You have no account yet",
-      "text": "The code is right, but {email} has no account. Do you want to create one?"
+      "title": "You do not have an account yet",
+      "text": "The code is correct, but there is no account for {email}. Do you want to create one?"
     },
     "already": {
       "title": "You are signed in",
-      "text": "Change your CV and your search in your account.",
+      "text": "In your account you can change your CV and your search.",
       "button": "Open the account"
     },
     "why": {
       "title": "Your whole job search in one place",
       "items": [
         "New jobs that fit you every morning.",
-        "Save, mark and take notes, so you forget nothing.",
+        "Save jobs, mark them and take notes, so you forget nothing.",
         "Change your CV or filters whenever you want."
       ],
       "example": "Example"
@@ -996,7 +996,7 @@
     "link": {
       "title": "We are opening your account",
       "text": "It takes a second.",
-      "dead": "The link does not work any more. Sign in with your email instead."
+      "dead": "The link no longer works. Sign in with your email instead."
     },
     "panel": {
       "title": "Your account",
@@ -1016,11 +1016,11 @@
       "state": {
         "day": "The search is on. New jobs come by email after nine in the morning.",
         "week": "The search is on. You get one email a week with the best jobs.",
-        "never": "The search is on. New jobs show here after nine in the morning.",
+        "never": "The search is on. New jobs appear here after nine in the morning.",
         "paused": "The search is paused.",
-        "noCv": "We start to search when you have uploaded your CV."
+        "noCv": "We start searching when you have uploaded your CV."
       },
-      "pathTitle": "Your way to the job",
+      "pathTitle": "Your way to a new job",
       "groups": {
         "new": "New",
         "saved": "Saved",
@@ -1049,7 +1049,7 @@
         },
         "deadline": {
           "title": "Apply by {day}",
-          "text": "You saved {job}. Apply before the time runs out.",
+          "text": "You saved “{job}”. Apply before the time runs out.",
           "button": "Show the job"
         },
         "fresh": {
@@ -1059,8 +1059,8 @@
           "button": "Show the jobs"
         },
         "follow": {
-          "title": "Did you get an answer?",
-          "text": "You applied for {job} on {day}. A short email is a good way to follow up.",
+          "title": "Have you had a reply?",
+          "text": "You applied for “{job}” on {day}. A short email is a good way to follow up.",
           "button": "Show the job"
         },
         "search": {
@@ -1075,23 +1075,23 @@
         },
         "done": {
           "title": "All done for today",
-          "text": "We keep looking tomorrow after nine."
+          "text": "We will keep looking tomorrow after nine."
         }
       },
       "deadlines": {
-        "title": "The last day is close",
+        "title": "The deadline is close",
         "text": "Saved jobs that you have not applied for yet."
       },
       "latest": {
-        "title": "Latest jobs",
+        "title": "The latest jobs",
         "all": "Show all jobs"
       },
       "jobsTab": {
-        "sort": "Order",
+        "sort": "Sort",
         "sorts": {
-          "newest": "Newest first",
-          "score": "Best match first",
-          "deadline": "Last day first"
+          "newest": "Newest",
+          "score": "Best match",
+          "deadline": "Earliest deadline"
         },
         "save": "Save",
         "status": "Status",
@@ -1100,32 +1100,32 @@
         "noteHint": "For example a contact person or the time of an interview.",
         "noteSave": "Save the note",
         "noteSaved": "Saved.",
-        "calendar": "Put the last day in your calendar",
-        "own": "Own job",
+        "calendar": "Add the deadline to your calendar",
+        "own": "Added by you",
         "remove": "Remove the job",
         "passed": "Closed on {day}",
         "found": "Found on {day}",
         "empty": {
-          "new": "No new jobs right now. We keep looking tomorrow.",
-          "saved": "No saved jobs. Save a job, and we remind you of the last day here.",
+          "new": "No new jobs right now. We will keep looking tomorrow.",
+          "saved": "No saved jobs. Save a job, and we will remind you here when the deadline is close.",
           "applied": "No applications yet. Mark a job when you have applied for it.",
           "other": "Nothing here yet."
         }
       },
       "add": {
         "open": "Add your own job",
-        "text": "Did you find a job in another place? Keep it here with the others.",
+        "text": "Did you find a job somewhere else? Keep it here with the others.",
         "headline": "Job title",
         "employer": "Employer",
         "place": "Town",
         "url": "Link (optional)",
-        "deadline": "Last day (optional)",
+        "deadline": "Deadline (optional)",
         "submit": "Add",
-        "done": "The job is added."
+        "done": "The job has been added."
       },
       "report": {
         "title": "For your activity report",
-        "text": "Arbetsförmedlingen wants the report between the 1st and the 14th, about the month before. Here are the jobs you applied for.",
+        "text": "Arbetsförmedlingen wants the report between the 1st and the 14th of each month. It covers the month before. Here are the jobs you applied for.",
         "month": "Month",
         "empty": "No applications this month.",
         "columns": {
@@ -1135,13 +1135,13 @@
           "place": "Town"
         },
         "copy": "Copy the list",
-        "copied": "The list is copied.",
+        "copied": "The list has been copied.",
         "download": "Download the list"
       },
       "search": {
         "now": "Search now",
-        "nowTitle": "The search has changed",
-        "nowText": "We can look again at once, one time a day. It takes about half a minute.",
+        "nowTitle": "You have changed the search",
+        "nowText": "We can search again at once, but only once a day. It takes about half a minute.",
         "nowBusy": "We are looking for jobs…",
         "filters": "Place and working hours",
         "saved": "Saved."
@@ -1151,8 +1151,8 @@
         "read": "We read your CV on {day}. The file itself is not saved.",
         "replace": "Change CV",
         "replaceText": "Upload a new CV when something has changed. Your own job titles, places and filters stay.",
-        "submit": "Read the CV",
-        "done": "Done. Look through the profile and change what is wrong."
+        "submit": "Upload the CV",
+        "done": "Done. Look through the profile and correct anything that is wrong."
       },
       "profile": {
         "title": "Your profile",
@@ -1168,7 +1168,7 @@
         },
         "mail": "Emails with new jobs",
         "mails": {
-          "day": "Every day with new jobs",
+          "day": "Every day when there are new jobs",
           "week": "Once a week",
           "never": "No emails"
         },
@@ -1183,29 +1183,29 @@
         "deleteText": "We delete the profile, the jobs and the notes forever.",
         "deleteButton": "Delete the account"
       },
-      "discard": "Undo"
+      "discard": "Discard"
     },
     "errors": {
       "email": "Check that the email address is correct.",
-      "code": "The code is wrong or too old. Check the digits or send a new code.",
+      "code": "The code is wrong or too old. Check the digits or ask for a new code.",
       "consent": "We need your consent to create the account.",
-      "expired": "It took too long. Start again with your email.",
-      "limit": "You have tried many times today. Try again tomorrow.",
+      "expired": "It took too long. Please start again.",
+      "limit": "You have tried too many times today. Try again tomorrow.",
       "headline": "Write a job title.",
       "url": "The link must start with https://",
       "signed-out": "You are signed out. Please sign in again.",
-      "copy": "Could not copy. Download the list instead."
+      "copy": "The list could not be copied. Download it instead."
     },
     "mail": {
-      "subject": "{code} is your code for Saliway",
-      "intro": "Write this code on the website to sign in:",
-      "footer": "The code works for ten minutes. If you did not ask for it, ignore this email."
+      "subject": "{code} is your Saliway code",
+      "intro": "Enter this code on the website to sign in:",
+      "footer": "The code is valid for ten minutes. If you did not ask for it, you can ignore this email."
     },
     "privacy": {
       "title": "Your account",
       "body": [
-        "You sign in with a code to your email. We have no password that can leak.",
-        "We save your email, your name if you write it, and how often you want emails.",
+        "You sign in with a code that we send to your email. We do not store a password.",
+        "We save your email, your name if you give it, and how often you want emails.",
         "We also save jobs that you add, their status and your notes. Do not write sensitive details there.",
         "When you sign in, we store two necessary cookies in your browser. They keep you signed in for 60 days and disappear when you sign out.",
         "The legal basis is your consent. You can download or delete everything in your account.",

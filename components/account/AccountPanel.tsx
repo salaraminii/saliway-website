@@ -207,7 +207,7 @@ export default function AccountPanel({ labels: t, locale }: { labels: PanelLabel
       <div className="bg-white">
         <div className="mx-auto flex max-w-site flex-wrap items-start justify-between gap-x-8 gap-y-2 px-5 pt-10 pb-6 lg:px-8 lg:pt-14 lg:pb-8">
           <div className="min-w-0">
-            <h1 className="type-section break-words text-primary">{me.name ? t.hello.replace('{name}', me.name) : t.helloPlain}</h1>
+            <h1 className="type-section break-words text-primary">{me.name ? t.hello.replace('{name}', () => me.name) : t.helloPlain}</h1>
             <p className="mt-3">{status}</p>
           </div>
           <button type="button" disabled={busy !== null} onClick={() => void signOut()} className="link inline-flex min-h-11 cursor-pointer items-center gap-2">
