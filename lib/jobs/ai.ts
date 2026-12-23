@@ -8,7 +8,8 @@ import { clean, parseProfile } from './validate';
 import type { ExplainLang, JobProfile, SwedishLevel, Workplace } from './types';
 
 const MODEL = 'claude-haiku-5-5';
-const AD_CHARS = 3000;
+/** 40 ads of this length are about 55,000 tokens: far below the 100K price step. The requirements often stand late in the ad. */
+const AD_CHARS = 4500;
 
 const strings = { type: 'array', items: { type: 'string' } } as const;
 
@@ -109,9 +110,9 @@ For each returned ad:
 - id: copied exactly.
 - missing: the missing must-have requirements, in English. An empty list for every ad that you return.
 - reason: 1 or 2 short sentences in ${LANGUAGE[lang]}: which facts in the profile match which requirements. Speak to the person as "you". Only job titles and product names stay in the original language; translate all other words.
-- gap: 1 short sentence in ${LANGUAGE[lang]} about the most important thing that is missing or uncertain. Empty string if there is none.
+- gap: 1 short sentence in ${LANGUAGE[lang]} about the most useful thing to know before applying: a nice-to-have that the profile lacks, or a special condition such as night work. Empty string if there is nothing real. Never write that information is missing or unclear in the ad, and never mention that a text is cut.
 - swedish: the Swedish level that the ad requires. "fluent", "basic", "english_ok" (the ad says that English is enough) or "unclear".
-- workplace: "onsite", "hybrid", "remote" or "unclear", only from the ad text.
+- workplace: "hybrid" or "remote" only if the ad says so. "onsite" if the work must be done in a place, such as care, warehouse, shop or building work. Otherwise "unclear".
 - Never promise an interview or a job.`;
 
 const MATCH_SCHEMA = {
