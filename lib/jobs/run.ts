@@ -1,6 +1,6 @@
 // One run for one person: find new ads, compare them with the profile, save the best. Server only.
 import { swedishDay } from '@/lib/sali/db';
-import { scoreAds } from './ai';
+import { scoreAds, type Scored } from './ai';
 import { jobsBudgetLeft, MAX_ADS_FOR_AI } from './config';
 import { findAds } from './platsbanken';
 import { addMatches, addSeen, claimRun, earlierJobs, finishRun, jobKey, releaseRun, seenAds, type JobUser } from './store';
@@ -9,7 +9,7 @@ const FIRST_RUN_DAYS = 14;
 const MAX_GAP_DAYS = 7;
 const OVERLAP_MINUTES = 12 * 60;
 
-export type RunResult = { state: 'done'; matches: number } | { state: 'busy' | 'budget' | 'failed' };
+export type RunResult = { state: 'done'; matches: Scored[] } | { state: 'busy' | 'budget' | 'failed' };
 
 /** Minutes to look back: 14 days the first time, then since the last good run plus some overlap. Nothing is lost after a failed day. */
 export function lookBack(lastSuccessAt: string | null, now: Date): number {
@@ -39,7 +39,7 @@ export async function runFor(user: JobUser, kind: 'first' | 'daily'): Promise<Ru
     await addMatches(user.id, day, matches);
     await addSeen(user.id, fresh.map((ad) => ad.id));
     await finishRun(user.id, day, now);
-    return { state: 'done', matches: matches.length };
+    return { state: 'done', matches };
   } catch (err) {
     // No personal data in the log: only the reason.
     console.error('[jobs] Run failed:', err instanceof Error ? err.message : err);

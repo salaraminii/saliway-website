@@ -751,7 +751,7 @@
       "dailySubjectOne": "1 nytt jobb som passar dig",
       "dailySubject": "{count} nya jobb som passar dig",
       "dailyIntro": "Vi har hittat nya jobb som passar ditt CV.",
-      "dailyButton": "Se jobben",
+      "dailyButton": "Öppna din sida och markera vad du har sökt",
       "dailyFooter": "Du kan pausa sökningen eller radera allt på din sida."
     },
     "privacy": {
@@ -763,7 +763,7 @@
         "Varje dag jämför AI din profil med jobbannonser och ger dem poäng. AI får inte din e-postadress.",
         "Poängen är bara förslag till dig. Arbetsgivare ser den inte, och du bestämmer själv vad du söker.",
         "Den rättsliga grunden är ditt samtycke. Du återkallar det genom att radera allt på din sida.",
-        "E-posten skickas via Google (Gmail) eller Resend, företag i USA. Mejlen innehåller bara antal jobb och din länk.",
+        "E-posten skickas via Google (Gmail) eller Resend, företag i USA. Mejlen innehåller jobben, förklaringarna och din länk.",
         "Vi raderar allt om du inte har öppnat din sida på sex månader. Jobben raderas efter sex månader.",
         "Skriv inga känsliga uppgifter, till exempel om hälsa eller religion. Vi använder inte dina uppgifter till reklam.",
         "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal."

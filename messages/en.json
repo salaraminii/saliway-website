@@ -751,7 +751,7 @@
       "dailySubjectOne": "1 new job that fits you",
       "dailySubject": "{count} new jobs that fit you",
       "dailyIntro": "We found new jobs that fit your CV.",
-      "dailyButton": "See the jobs",
+      "dailyButton": "Open your page and mark what you applied for",
       "dailyFooter": "You can pause the search or delete everything on your page."
     },
     "privacy": {
@@ -763,7 +763,7 @@
         "Every day, AI compares your profile with job ads and gives them a score. The AI does not get your email address.",
         "The score is only a suggestion for you. Employers do not see it, and you decide what to apply for.",
         "The legal basis is your consent. You withdraw it by deleting everything on your page.",
-        "The emails are sent through Google (Gmail) or Resend, companies in the USA. They hold only a number and your link.",
+        "The emails are sent through Google (Gmail) or Resend, companies in the USA. They hold the jobs, the explanations and your link.",
         "We delete everything if you have not opened your page for six months. Jobs are deleted after six months.",
         "Do not include sensitive details, for example about health or religion. We do not use your details for advertising.",
         "Anthropic is a company in the USA. The transfer is protected by the EU standard contractual clauses in Anthropic's data processing agreement."

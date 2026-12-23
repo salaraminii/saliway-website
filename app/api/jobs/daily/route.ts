@@ -35,8 +35,8 @@ export async function GET(request: Request): Promise<Response> {
           const result = await runFor(user, 'daily');
           if (result.state === 'failed') total.failed++;
           if (result.state === 'budget' || result.state === 'busy') total.skipped++;
-          if (result.state !== 'done' || result.matches === 0) continue;
-          total.matches += result.matches;
+          if (result.state !== 'done' || result.matches.length === 0) continue;
+          total.matches += result.matches.length;
           if ((await sendDailyMail(user, result.matches)) === 'sent') total.emails++;
           else total.failed++;
         } catch (err) {

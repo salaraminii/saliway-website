@@ -94,7 +94,7 @@ Free test service (client request 2026-12-23): a person uploads a CV and gets at
 - Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sali's 10 USD), 8 CV readings and 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
 - No password and no cookie: the personal link is signed (`lib/jobs/links.ts`). The code is after `#`, so it is never in a server log.
 - Privacy: the CV is never stored. The AI does not get the email address. Everything is deleted with one button, after 6 months without a visit, or after 2 days if the link is never used.
-- Emails: only when there is a new match. They hold a number and the link. Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) works without a domain, up to 500 a day. Without Gmail, Resend is used, which only reaches the account owner until a domain is verified.
+- Emails: only when there is a new match. They hold the jobs, why they fit, and the link to the personal page (client request 2026-12-23). Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`) works without a domain, up to 500 a day. Without Gmail, Resend is used, which only reaches the account owner until a domain is verified.
 - Daily run: Vercel Cron calls `/api/jobs/daily` at 05:00 UTC (06:00 or 07:00 in Sweden; on Hobby any time within the hour). If something fails, Salar gets a Telegram message with numbers only. The next run looks further back, so no ad is lost.
 
 Before the public launch:

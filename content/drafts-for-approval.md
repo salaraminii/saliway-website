@@ -3087,8 +3087,8 @@ Why: New free service, Job matching (client request 2026-12-23). No source text.
 
 `jobs.mail.dailyButton`
 
-- SV (draft): Se jobben
-- EN (draft): See the jobs
+- SV (draft): Öppna din sida och markera vad du har sökt
+- EN (draft): Open your page and mark what you applied for
 
 `jobs.mail.dailyFooter`
 
@@ -3378,8 +3378,8 @@ Why: New free service, Job matching (client request 2026-12-23). No source text.
 
 `jobs.privacy.body.6`
 
-- SV (draft): E-posten skickas via Google (Gmail) eller Resend, företag i USA. Mejlen innehåller bara antal jobb och din länk.
-- EN (draft): The emails are sent through Google (Gmail) or Resend, companies in the USA. They hold only a number and your link.
+- SV (draft): E-posten skickas via Google (Gmail) eller Resend, företag i USA. Mejlen innehåller jobben, förklaringarna och din länk.
+- EN (draft): The emails are sent through Google (Gmail) or Resend, companies in the USA. They hold the jobs, the explanations and your link.
 
 `jobs.privacy.body.7`
 
