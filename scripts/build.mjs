@@ -38,6 +38,15 @@ function readHashes() {
 }
 
 build('');
+if (process.env.VERCEL) {
+  console.log('DEBUG adapter', process.env.NEXT_ADAPTER_PATH, 'cwd', ROOT);
+  for (const dir of [join(ROOT, '.next'), join(ROOT, '.vercel'), '/vercel/output']) {
+    let list = [];
+    try { list = readdirSync(dir, { recursive: true }).map(String); } catch (e) { console.log('DEBUG', dir, e.code); }
+    const html = list.filter((f) => f.endsWith('.html'));
+    console.log('DEBUG', dir, list.length, 'files', html.length, 'html', html.slice(0, 12).join(' | '), '| about:', list.filter((f) => /about/.test(f)).slice(0, 12).join(' | '));
+  }
+}
 let hashes = readHashes();
 mkdirSync(DIR, { recursive: true });
 for (let attempt = 1; ; attempt += 1) {
