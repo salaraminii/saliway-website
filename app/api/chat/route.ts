@@ -3,6 +3,8 @@
 //   {"t":"booking","summary":"..."} show the booking button, with the Summary for Saliway when not empty
 //   {"t":"stop","reason":"limit" | "unavailable"}  no (further) answer; the widget shows the form link
 // Nothing is stored here except numbers (lib/sali/guards.ts, lib/sali/stats.ts). The conversation itself lives in the visitor's tab.
+import { clientIp } from '@/lib/client-ip';
+import { sameOrigin } from '@/lib/jobs/config';
 import { askSali, MAX_ASSISTANT_CHARS, MAX_USER_CHARS, type ChatTurn } from '@/lib/sali/engine';
 import { MAX_USER_MESSAGES, budgetLeft, hashIp, takeIpSlot } from '@/lib/sali/guards';
 import { count } from '@/lib/sali/stats';
@@ -29,22 +31,6 @@ function parseBody(raw: unknown): Body | null {
   }
   if (turns[0].role !== 'user' || turns[turns.length - 1].role !== 'user') return null;
   return { locale, messages: turns, bookingShown: bookingShown === true };
-}
-
-/** Only this website may call the chat. */
-function sameOrigin(request: Request): boolean {
-  const origin = request.headers.get('origin');
-  if (!origin) return false;
-  try {
-    return new URL(origin).host === request.headers.get('host');
-  } catch {
-    return false;
-  }
-}
-
-function clientIp(request: Request): string {
-  const forwarded = request.headers.get('x-forwarded-for');
-  return forwarded?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
 }
 
 const line = (obj: object) => JSON.stringify(obj) + '\n';
@@ -76,7 +62,7 @@ export async function POST(request: Request): Promise<Response> {
   }
   if (!process.env.ANTHROPIC_API_KEY) return stopResponse('unavailable');
   if (!(await budgetLeft())) return stopResponse('unavailable');
-  if (!(await takeIpSlot(hashIp(clientIp(request))))) {
+  if (!(await takeIpSlot(hashIp(clientIp(request.headers))))) {
     await count('web', { limit_hits: 1 });
     return stopResponse('limit');
   }

@@ -59,8 +59,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: { siteName: common('brand'), type: 'website' },
     twitter: { card: 'summary_large_image' },
-    // Only the production deployment is indexed (client decision 2026-12-14). Previews and local development are not.
-    robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
+    // The switch is SEARCH_ENGINES_OPEN in lib/site.ts. Closed: "noindex", but links may be followed, so a search engine
+    // that already knows one page finds the "noindex" of the others too.
+    robots: isIndexable()
+      ? { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 }
+      : { index: false, follow: true },
+    // The code from Google Search Console and Bing Webmaster Tools, when the site opens for search.
+    verification: {
+      google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.BING_SITE_VERIFICATION ? { 'msvalidate.01': process.env.BING_SITE_VERIFICATION } : undefined,
+    },
   };
 }
 

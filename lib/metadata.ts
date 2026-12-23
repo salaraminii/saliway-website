@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type AppLocale, type AppPathname } from '@/i18n/routing';
-import { getSiteUrl } from './site';
+import { shareName } from './pages';
+import { getSiteUrl, siteHref } from './site';
 import en from '@/messages/en.json';
 import sv from '@/messages/sv.json';
 
@@ -20,11 +21,12 @@ export function languageAlternates(href: AppPathname) {
 }
 
 /**
- * The share image of the page's language, made by app/[locale]/opengraph-image.tsx.
- * Set on every page, because a page's own openGraph settings replace the ones from the layout.
+ * The picture that LinkedIn, Facebook, WhatsApp and others show with a link: the title and the photo of the page
+ * (app/[locale]/share/[file]/route.tsx). Set on every page, because a page's own openGraph settings replace the ones
+ * from the layout.
  */
-export function shareImage(locale: AppLocale) {
-  return { url: `/${locale}/opengraph-image/share`, width: 1200, height: 630, alt: `${BRAND} – ${{ sv, en }[locale].common.tagline}` };
+export function shareImage(locale: AppLocale, href: AppPathname) {
+  return { url: siteHref(`/${locale}/share/${shareName(href)}.jpg`), width: 1200, height: 630, type: 'image/jpeg', alt: `${BRAND} – ${{ sv, en }[locale].common.tagline}` };
 }
 
 /** og:locale of each language (audit 2026-12-15, SEO-03). The English texts use British spelling ("practise"). */
@@ -56,13 +58,13 @@ export function pageMetadata({ locale, href, title, absoluteTitle, description }
       url: absoluteUrl(locale, href),
       locale: OG_LOCALE[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
-      images: [shareImage(locale)],
+      images: [shareImage(locale, href)],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [shareImage(locale)],
+      images: [shareImage(locale, href)],
     },
   };
 }

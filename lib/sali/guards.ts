@@ -6,6 +6,8 @@ import { db } from './db';
 
 export const MAX_USER_MESSAGES = 20; // per Conversation
 export const MAX_MESSAGES_PER_IP_PER_DAY = 60;
+/** All visitors together, website and Telegram: somebody with many addresses can't use up the month in one day. */
+export const MAX_MESSAGES_PER_DAY = 1500;
 export const MONTHLY_BUDGET_MICRO_USD = 10_000_000; // 10 USD
 
 // Claude Haiku 5.5 price per token in micro-dollars (= USD per million tokens), prompts up to 100K tokens.
@@ -68,7 +70,7 @@ export async function countIpUse(ipHash: string, limit: number): Promise<'ok' | 
 /** Counts one message for this IP. False when today's limit is reached. */
 export async function takeIpSlot(ipHash: string): Promise<boolean> {
   // Fail closed: without the counter, nothing stops abuse, and every answer costs money.
-  return (await countIpUse(ipHash, MAX_MESSAGES_PER_IP_PER_DAY)) === 'ok';
+  return (await countIpUse(ipHash, MAX_MESSAGES_PER_IP_PER_DAY)) === 'ok' && (await countIpUse(hashIp('all-visitors'), MAX_MESSAGES_PER_DAY)) === 'ok';
 }
 
 /** True while this month's AI cost is under the budget. */

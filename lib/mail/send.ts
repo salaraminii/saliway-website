@@ -44,7 +44,7 @@ async function viaResend(from: string, { name, ...mail }: Mail): Promise<boolean
 
 async function viaGmail(auth: { user: string; pass: string }, { name, ...mail }: Mail): Promise<boolean> {
   try {
-    const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth });
+    const transport = nodemailer.createTransport({ host: 'smtp.gmail.com', port: 465, secure: true, auth, disableFileAccess: true, disableUrlAccess: true });
     await transport.sendMail({
       from: { name: 'Saliway', address: auth.user },
       ...mail,

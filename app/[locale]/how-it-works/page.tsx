@@ -7,7 +7,7 @@ import StepPhotos, { type Step } from '@/components/photos/StepPhotos';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import FinalCta from '@/components/FinalCta';
 import SectionHeading from '@/components/SectionHeading';
-import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
+import { JsonLd, pageGraph } from '@/lib/jsonld';
 
 // "How it works" as its own page (client request 2026-12-12: every menu item leads to its own place).
 // Approved texts only: the three steps, how we work, the free first call and the common questions.
@@ -16,9 +16,8 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const home = await getTranslations({ locale, namespace: 'home' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
-  return pageMetadata({ locale, href: '/how-it-works', title: home('how.title'), description: meta('howDescription') });
+  return pageMetadata({ locale, href: '/how-it-works', title: meta('howTitle'), description: meta('howDescription') });
 }
 
 export default async function HowItWorksPage({ params }: Props) {
@@ -28,6 +27,7 @@ export default async function HowItWorksPage({ params }: Props) {
   const home = await getTranslations('home');
   const services = await getTranslations('services');
   const contact = await getTranslations('contact');
+  const meta = await getTranslations('meta');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const principles = home.raw('about.principles') as string[];
   const faq = contact.raw('faq.items') as FaqItem[];
@@ -99,8 +99,8 @@ export default async function HowItWorksPage({ params }: Props) {
       </section>
 
       <FinalCta />
-      <JsonLd data={faqJsonLd(faq)} />
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: home('how.title'), href: '/how-it-works' }])} />
+      {/* The questions are marked up on the Contact page only: the same list twice would be a copy. */}
+      <JsonLd data={pageGraph({ locale, href: '/how-it-works', name: meta('howTitle'), description: meta('howDescription'), crumbs: [{ name: home('how.title'), href: '/how-it-works' }] })} />
     </>
   );
 }

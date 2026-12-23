@@ -9,7 +9,7 @@ import Photo from '@/components/photos/Photo';
 import { SERVICE_PHOTOS } from '@/lib/photos';
 import FinalCta from '@/components/FinalCta';
 import JobsPromo from '@/components/jobs/JobsPromo';
-import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
+import { JsonLd, pageGraph } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -35,6 +35,7 @@ export default async function ServicesPage({ params }: Props) {
   const home = await getTranslations('home');
   const common = await getTranslations('common');
   const nav = await getTranslations('nav');
+  const meta = await getTranslations('meta');
   const items = t.raw('items') as Service[];
   const prices = t.raw('prices') as { short: string }[];
   const compare = t.raw('compare.items') as Compare[];
@@ -150,7 +151,7 @@ export default async function ServicesPage({ params }: Props) {
 
       <QuoteBlock text={t('quote')} photo="papers" />
       <FinalCta />
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('services'), href: '/services' }])} />
+      <JsonLd data={pageGraph({ locale, href: '/services', name: meta('servicesTitle'), description: meta('servicesDescription'), crumbs: [{ name: nav('services'), href: '/services' }] })} />
     </>
   );
 }

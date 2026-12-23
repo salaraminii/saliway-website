@@ -44,9 +44,13 @@ export function siteHref(path: string): string {
 }
 
 /**
- * True only on the Vercel production deployment (client decision 2026-12-14).
- * Previews and local development stay out of search engines: noindex, nofollow and "Disallow: /".
+ * THE SWITCH FOR GOOGLE. false = no page, picture or file of the site may be in a search engine (client decision
+ * 2026-12-23: "not in the Google index for now"). Change it to true and deploy to open the site for search engines.
+ * What it changes, and what to do on that day: docs/PROJECT-NOTES.md, "Search engines".
  */
+export const SEARCH_ENGINES_OPEN: boolean = false;
+
+/** Search engines may list only the production deployment, and only when the switch above is on. */
 export function isIndexable(): boolean {
-  return process.env.VERCEL_ENV === 'production';
+  return SEARCH_ENGINES_OPEN && process.env.VERCEL_ENV === 'production';
 }

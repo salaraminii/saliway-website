@@ -36,7 +36,7 @@ export default function ServiceList({ rows, className = '' }: { rows: ServiceRow
       <div aria-hidden className="relative hidden min-h-[560px] overflow-hidden rounded-card bg-primary lg:block">
         {rows.map((row, i) => (
           <div key={row.photo} data-on={i === active} className={`shot shot-switch absolute inset-0 transition-opacity duration-500 ${i === active ? 'opacity-100' : 'opacity-0'}`}>
-            <PhotoImage name={row.photo} alt="" sizes="460px" />
+            <PhotoImage name={row.photo} alt="" sizes="460px" tall />
           </div>
         ))}
       </div>

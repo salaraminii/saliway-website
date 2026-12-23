@@ -26,7 +26,8 @@ that answers visitor questions on the website and in Telegram.
 - GDPR: request data is deleted after 12 months by a nightly database job.
 - Content checks: a script makes sure both languages have the same keys and
   that texts follow the style rules (short sentences, no hype words).
-- SEO: canonical URLs, hreflang, sitemap, JSON-LD and `llms.txt`.
+- SEO: canonical URLs, hreflang, sitemap, one JSON-LD graph per page, a share image per page and `llms.txt`.
+- Security: a strict Content Security Policy with script hashes, made by a two-step build (`scripts/build.mjs`).
 
 ## Tech stack
 

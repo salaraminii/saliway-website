@@ -8,14 +8,14 @@ import { LINKEDIN_URL } from '@/lib/site';
 import PhotoBand from '@/components/photos/PhotoBand';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
-import { JsonLd, breadcrumbJsonLd, founderJsonLd } from '@/lib/jsonld';
+import { JsonLd, founderJsonLd, pageGraph } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const meta = await getTranslations({ locale, namespace: 'meta' });
-  return pageMetadata({ locale, href: '/about', title: meta('aboutTitle'), description: meta('aboutDescription') });
+  return pageMetadata({ locale, href: '/about', absoluteTitle: meta('aboutTitle'), description: meta('aboutDescription') });
 }
 
 // "Om oss" speaks as the team (decision 2026-12-11). Order (client decision 2026-12-16, audit V-06: the top of the
@@ -29,6 +29,7 @@ export default async function AboutPage({ params }: Props) {
   const home = await getTranslations('home');
   const common = await getTranslations('common');
   const nav = await getTranslations('nav');
+  const meta = await getTranslations('meta');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const intro = t.raw('intro') as string[];
   const values = t.raw('values') as { title: string; text: string }[];
@@ -117,8 +118,16 @@ export default async function AboutPage({ params }: Props) {
 
       <QuoteBlock text={t('quote')} photo="craft" />
       <FinalCta />
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('about'), href: '/about' }])} />
-      <JsonLd data={founderJsonLd(locale, common('founderName'))} />
+      <JsonLd
+        data={pageGraph({
+          locale,
+          href: '/about',
+          name: meta('aboutTitle'),
+          description: meta('aboutDescription'),
+          crumbs: [{ name: nav('about'), href: '/about' }],
+          parts: [founderJsonLd(locale, common('founderName'))],
+        })}
+      />
     </>
   );
 }

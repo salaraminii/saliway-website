@@ -1,4 +1,5 @@
 // Settings and guards for Job matching. Server only.
+import { clientIp } from '@/lib/client-ip';
 import { countIpUse, hashIp } from '@/lib/sali/guards';
 import { db } from '@/lib/sali/db';
 
@@ -57,8 +58,7 @@ export function sameOrigin(request: Request): boolean {
 
 /** Counts one use for this IP today. False at the limit, and also when the counter can't be reached (each use costs money). */
 export async function takeJobsSlot(request: Request, kind: string, limit: number): Promise<boolean> {
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || request.headers.get('x-real-ip') || 'unknown';
-  return (await countIpUse(hashIp(`${kind}:${ip}`), limit)) === 'ok';
+  return (await countIpUse(hashIp(`${kind}:${clientIp(request.headers)}`), limit)) === 'ok';
 }
 
 /** The same for something else than an IP address, for example a person or an email address. Only a hash is stored. */

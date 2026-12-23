@@ -63,9 +63,43 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
    `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ADMIN_CHAT_ID` and `CRON_SECRET` (see below).
    Add the custom domain.
 5. **Site address and search engines** – `NEXT_PUBLIC_SITE_URL` is the one place for the site address (canonical, hreflang, sitemap, robots.txt, Open Graph, JSON-LD, llms.txt). Without it the code uses https://saliway-website.vercel.app (`lib/site.ts`).
-   Only the production deployment (`VERCEL_ENV=production`) may be indexed; previews and local runs send `noindex, nofollow` and `Disallow: /`.
+   Search engines are closed for now: see "Search engines" below. Previews and local runs always send `noindex` and `Disallow: /`.
    Moving to the custom domain: add the domain in Vercel, set `NEXT_PUBLIC_SITE_URL` to it, redeploy, then redirect saliway-website.vercel.app to the domain (Vercel → Domains → Redirect, 308).
 6. **Test on production** – send one form in Swedish and one in English. Check the row in Supabase and the email.
+
+## Search engines
+
+**The site is closed for search engines** (client decision 2026-12-23). The switch is `SEARCH_ENGINES_OPEN` in `lib/site.ts`. While it is `false`:
+
+- Every page has `<meta name="robots" content="noindex, follow">`, and every answer (also pictures and files) has the header `X-Robots-Tag: noindex`.
+- `robots.txt` lets search engines in. They must read the "noindex": a page that is only blocked in `robots.txt` can still be listed. AI crawlers are blocked, and the sitemap is not named.
+
+To open the site:
+
+1. First connect the own domain and set `NEXT_PUBLIC_SITE_URL` (see "Deploy"). Moving a site that is already in Google costs time.
+2. Set `SEARCH_ENGINES_OPEN = true` and deploy.
+3. Google Search Console: add the domain, put the code in the Vercel variable `GOOGLE_SITE_VERIFICATION` (Bing: `BING_SITE_VERIFICATION`), deploy, and send `/sitemap.xml`. Leave "Search generative AI" on its default, so the site can be shown in AI Overviews and AI Mode.
+4. Make a Google Business Profile for Saliway in Örebro. For local searches it is as important as the website.
+
+What is built in:
+
+- Titles and descriptions: `meta` in `messages/`. One title per page, at most about 60 characters.
+- Facts per page (photo, kind of page, day of the last change): `lib/pages.ts`. **Change `updated` when the text of a page changes.** The sitemap and the structured data use it.
+- Structured data: `lib/jsonld.tsx`, one graph per page. Real facts only, with the same words as the page.
+- Share images (LinkedIn, WhatsApp and others): `app/[locale]/share/[file]/route.tsx`, made at build time from the title and the photo of the page.
+- File names of photos say what the photo shows.
+
+## Security
+
+Review 2026-12-23 (client request: the highest level). Rules for new code:
+
+- **Only our own scripts run.** `npm run build` builds twice (`scripts/build.mjs`): the first build makes the pages, then a hash of every script in the HTML goes to `proxy.ts`, which sends a Content Security Policy with each page. A new script, style, font, picture or connection from another website is blocked until `lib/security-headers.ts` allows it. Prefer to host it here.
+- Other headers for the whole site: `lib/security-headers.ts`. Report address: `/.well-known/security.txt`.
+- **Database:** only the server (service role) reads and writes. Row level security is on for every table, without policies. New tables are closed for the public keys from the first moment (`supabase/migrations/20261225000000_safe_defaults.sql`). A new table needs `grant ... to service_role` only.
+- **Limits** count the network of the visitor (`lib/client-ip.ts`), as a hash. Sali has a limit per visitor, per day for all visitors, and per month in money (`lib/sali/guards.ts`).
+- A link in an email that signs a person in works for 30 days (`lib/jobs/links.ts`).
+- Secrets are only in Vercel, marked "sensitive". The whole Git history was searched on 2026-12-23: no secrets.
+- Packages: `npm audit` had no findings on 2026-12-23. Wait some days before you take a brand new version of a package.
 
 ## Before launch
 

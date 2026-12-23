@@ -22,9 +22,18 @@
     "menuClose": "Close the menu"
   },
   "meta": {
-    "homeDescription": "Saliway builds AI that works for you: AI automation, AI chatbots and websites. Start with a free 30-minute call.",
+    "homeTitle": "AI consultant in Örebro: automation and chatbots | Saliway",
+    "homeDescription": "Saliway in Örebro, Sweden, builds AI that works for you: AI automation, AI chatbots and websites. Start with a free 30-minute call.",
     "servicesDescription": "Five services with clear starting prices: AI opportunity audit, AI automation, AI chatbot, website design and training. Start with one task.",
     "howDescription": "How we work: a short call, then we find the right task, then we build, test and hand over. You start with one task and own all data.",
+    "howTitle": "How it works: from a call to a finished AI solution",
+    "serviceTitles": [
+      "AI opportunity audit: find the right task for AI",
+      "AI automation with n8n and Make",
+      "AI training and handover for your staff",
+      "Website design in Örebro, Sweden",
+      "AI chatbot for your website and Telegram"
+    ],
     "serviceDescriptions": [
       "AI opportunity audit: a short review of your business. We show which tasks AI can take over, and which it cannot. You get a clear first step.",
       "AI automation: we automate one repetitive task with no-code tools (n8n or Make + AI) and test it with real data. All accounts belong to you.",
@@ -35,8 +44,8 @@
     "aboutDescription": "We are Saliway, based in Örebro. We work with AI, from the first idea to a solution that does the job: automations, assistants and websites.",
     "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
     "privacyDescription": "How Saliway handles your personal data from the form, the chat and the calendar. We explain what we store, why, how long, who processes it and your rights.",
-    "servicesTitle": "Our services: AI automation and website design",
-    "aboutTitle": "About Saliway: we build AI that works for you",
+    "servicesTitle": "AI services with clear starting prices",
+    "aboutTitle": "About Saliway in Örebro and its founder Salar Amini",
     "contactTitle": "Book a free call about AI in your business"
   },
   "home": {
@@ -1282,12 +1291,12 @@
     "automation": "A hand on the keyboard of a laptop. The screen shows a list.",
     "training": "One person points at a screen. Another person takes notes.",
     "website": "The Sali Foods website on a laptop.",
-    "chatbot": "A hand holds a phone with a chat with Sali, our AI assistant.",
+    "chatbot": "A hand holds a phone with a chat with Sali, our AI assistant. Next to it, a speech bubble with a friendly face glows.",
     "talk": "Two people talk by a window.",
     "find": "A person points at one note on a wall with many notes.",
     "build": "Two people work at the same computer.",
     "jobs": "A person sits by a window and looks at a phone.",
-    "desk": "A person leans over papers at a full desk.",
+    "desk": "A fair-haired man at a desk with three screens, seen from behind.",
     "papers": "A pile of receipts and papers.",
     "craft": "Two hands shape wood on a lathe.",
     "vision": "People in the dark look at lines of blue light."

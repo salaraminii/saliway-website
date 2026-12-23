@@ -265,7 +265,7 @@ The PDF says: much white space, no gradients, no heavy shadows, no neon. These r
 Client decision 2026-12-23: the website uses large real photos and no drawings. These points replace 7.1-7.3 on the website:
 
 - The photos are dark, with deep shadows and one warm or blue light. The darkest tone in every photo is the brand navy `#0F1B33`, so the photo runs into a navy section.
-- The hero may show an idea of AI (a person whose head is a shape of light). Robots, matrix code and circuits stay forbidden.
+- The hero may show an idea of AI (a person whose head is a shape of light). Robots, matrix code and circuits stay forbidden. One exception (client request 2026-12-23): the chatbot photo has a light symbol of a speech bubble with a face, our own drawing.
 - No photo shows a person who can be recognised, except the founder. In Sweden, advertising with a picture of a person needs that person's consent (lag 1978:800 om namn och bild i reklam).
 - A photo is never shown as our team or our customer.
 - Photos, photographers and the grade: `docs/PHOTOS.md`. Motion: a photo comes closer, one band of light runs over it, and its title gets bolder when the pointer is on it (`.lively` and `.shot` in `app/globals.css`).

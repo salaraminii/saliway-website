@@ -22,9 +22,18 @@
     "menuClose": "Stäng menyn"
   },
   "meta": {
-    "homeDescription": "Saliway bygger AI som jobbar åt dig: AI-automatisering, AI-chattbotar och webbplatser. Börja med ett gratis samtal på 30 minuter.",
+    "homeTitle": "AI-konsult i Örebro: automatisering och chattbotar | Saliway",
+    "homeDescription": "Saliway i Örebro bygger AI som jobbar åt dig: AI-automatisering, AI-chattbotar och webbplatser. Börja med ett gratis samtal på 30 minuter.",
     "servicesDescription": "Fem tjänster med tydliga startpriser: AI-kartläggning, AI-automatisering, AI-chattbot, webbdesign och utbildning. Börja med en uppgift.",
     "howDescription": "Så arbetar vi: ett kort samtal, sedan hittar vi rätt uppgift, sedan bygger, testar och lämnar vi över. Du börjar med en uppgift och äger all data.",
+    "howTitle": "Så fungerar det: från samtal till färdig AI-lösning",
+    "serviceTitles": [
+      "AI-kartläggning: hitta rätt uppgift för AI",
+      "AI-automatisering med n8n och Make",
+      "AI-utbildning och överlämning för din personal",
+      "Webbdesign och tydliga hemsidor i Örebro",
+      "AI-chattbot för webbplats och Telegram"
+    ],
     "serviceDescriptions": [
       "AI-kartläggning: en kort genomgång av ditt företag. Vi visar vilka uppgifter AI kan ta över, och vilka inte. Du får ett tydligt första steg.",
       "AI-automatisering: vi automatiserar en återkommande uppgift med verktyg utan kod (n8n eller Make + AI) och testar den med riktiga data. Alla konton tillhör dig.",
@@ -35,8 +44,8 @@
     "aboutDescription": "Vi är Saliway och finns i Örebro. Vi arbetar med AI, från första idé till en lösning som gör jobbet: automatiseringar, assistenter och webbplatser.",
     "contactDescription": "Boka ett gratis samtal på 30 minuter om var AI kan spara tid i ditt företag. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "privacyDescription": "Så hanterar Saliway dina personuppgifter från formulär, chatt och kalender. Vad vi sparar, varför, hur länge, vem som behandlar dem och dina rättigheter.",
-    "servicesTitle": "Våra tjänster: AI-automatisering och webbdesign",
-    "aboutTitle": "Om Saliway: vi bygger AI som jobbar åt dig",
+    "servicesTitle": "AI-tjänster med tydliga startpriser",
+    "aboutTitle": "Om Saliway i Örebro och grundaren Salar Amini",
     "contactTitle": "Boka ett gratis samtal om AI i ditt företag"
   },
   "home": {
@@ -1282,12 +1291,12 @@
     "automation": "En hand på tangentbordet till en bärbar dator. Skärmen visar en lista.",
     "training": "En person pekar på en skärm. En annan person antecknar.",
     "website": "Webbplatsen för Sali Foods på en bärbar dator.",
-    "chatbot": "En hand håller en telefon med en chatt med Sali, vår AI-assistent.",
+    "chatbot": "En hand håller en telefon med en chatt med Sali, vår AI-assistent. Bredvid lyser en pratbubbla med ett vänligt ansikte.",
     "talk": "Två personer pratar vid ett fönster.",
     "find": "En person pekar på en lapp på en vägg med många lappar.",
     "build": "Två personer arbetar vid samma dator.",
     "jobs": "En person sitter vid ett fönster och tittar på sin telefon.",
-    "desk": "En person lutar sig över papper vid ett fullt skrivbord.",
+    "desk": "En ljushårig man sitter vid ett skrivbord med tre skärmar, sedd bakifrån.",
     "papers": "En hög med kvitton och papper.",
     "craft": "Två händer formar trä i en svarv.",
     "vision": "Personer i mörkret tittar på linjer av blått ljus."

@@ -6,7 +6,7 @@ import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/si
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import Photo from '@/components/photos/Photo';
-import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
+import { JsonLd, faqJsonLd, pageGraph } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -23,6 +23,7 @@ export default async function ContactPage({ params }: Props) {
   const t = await getTranslations('contact');
   const faq = t.raw('faq.items') as FaqItem[];
   const nav = await getTranslations('nav');
+  const meta = await getTranslations('meta');
   const labels: ContactFormLabels = (await getMessages()).contact.form;
 
   return (
@@ -105,8 +106,16 @@ export default async function ContactPage({ params }: Props) {
           <FaqList items={faq} className="mt-6" />
         </div>
       </div>
-      <JsonLd data={faqJsonLd(faq)} />
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('contact'), href: '/contact' }])} />
+      <JsonLd
+        data={pageGraph({
+          locale,
+          href: '/contact',
+          name: meta('contactTitle'),
+          description: meta('contactDescription'),
+          crumbs: [{ name: nav('contact'), href: '/contact' }],
+          parts: [faqJsonLd(locale, '/contact', faq)],
+        })}
+      />
     </section>
   );
 }

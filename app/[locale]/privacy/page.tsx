@@ -4,7 +4,7 @@ import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { BOOKING_PRIVACY_URL, LINKEDIN_URL } from '@/lib/site';
-import { JsonLd, breadcrumbJsonLd } from '@/lib/jsonld';
+import { JsonLd, pageGraph } from '@/lib/jsonld';
 import { jobsEnabled } from '@/lib/jobs/config';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
@@ -58,6 +58,7 @@ export default async function PrivacyPage({ params }: Props) {
   const t = await getTranslations('privacy');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const nav = await getTranslations('nav');
+  const meta = await getTranslations('meta');
   type Section = { title: string; body: string[] };
   const { jobs, account } = await getMessages();
   // The sections about Job matching and accounts are shown only while the service is open.
@@ -80,7 +81,7 @@ export default async function PrivacyPage({ params }: Props) {
           ))}
         </div>
       </div>
-      <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('privacy'), href: '/privacy' }])} />
+      <JsonLd data={pageGraph({ locale, href: '/privacy', name: t('title'), description: meta('privacyDescription'), crumbs: [{ name: nav('privacy'), href: '/privacy' }] })} />
     </section>
   );
 }

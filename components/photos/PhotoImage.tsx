@@ -7,13 +7,17 @@ export default function PhotoImage({
   alt,
   sizes,
   priority = false,
+  tall = false,
 }: {
   name: PhotoName;
   alt: string;
   sizes: string;
   /** Only for a photo at the top of a page. */
   priority?: boolean;
+  /** For a narrow, high frame: uses the tall version of the photo, if there is one. */
+  tall?: boolean;
 }) {
-  const { src, position } = PHOTOS[name];
-  return <Image src={src} alt={alt} fill sizes={sizes} preload={priority} className="object-cover" style={{ objectPosition: position }} />;
+  const photo = PHOTOS[name];
+  const { position } = photo;
+  return <Image src={tall && 'tall' in photo ? photo.tall : photo.src} alt={alt} fill sizes={sizes} preload={priority} fetchPriority={priority ? 'high' : undefined} className="object-cover" style={{ objectPosition: position }} />;
 }

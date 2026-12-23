@@ -28,6 +28,7 @@ export default async function SiteFooter() {
   const common = await getTranslations('common');
   const home = await getTranslations('home');
   const contact = await getTranslations('contact');
+  const area = (await getTranslations('llms'))('area');
   const services = (await getTranslations('services')).raw('items') as { title: string }[];
   const newTab = contact('form.newTab');
   const jobs = jobsEnabled() ? (await getMessages()).jobs.promo.name : null;
@@ -54,6 +55,8 @@ export default async function SiteFooter() {
               className="h-auto w-60"
             />
             <p className="mt-8 max-w-sm">{common('eyebrow')}</p>
+            {/* Said on every page, for people and for local search. */}
+            <p className="mt-3 max-w-sm">{area}</p>
           </div>
 
           <Column id="footer-services" title={nav('services')}>

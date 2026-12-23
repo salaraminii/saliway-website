@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { JsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
+import { SERVICE_PRICES_SEK } from '@/lib/pages';
+import { JsonLd, faqJsonLd, pageGraph, serviceJsonLd } from '@/lib/jsonld';
 import FinalCta from '@/components/FinalCta';
 import PhotoBand from '@/components/photos/PhotoBand';
 import ServiceCard from '@/components/ServiceCard';
@@ -24,8 +25,6 @@ type Price = { short: string; long: string };
 /** The real examples (Sali, Culture Connect Academy) are chatbots, so they belong to AI chatbot (client decision
     2026-12-22); our websites belong to website design. */
 const EXAMPLE_SERVICE = '/services/chatbot';
-/** Starting prices in SEK excl. VAT, in SERVICE_PAGES order, for the JSON-LD (the texts are in services.prices). */
-const SERVICE_PRICES_SEK = [995, 2595, undefined, 3995, 2995];
 /** Training and handover has no price of its own: it is included in AI automation and AI chatbot (2026-12-22). */
 const INCLUDED_SERVICE = '/services/training';
 const WEBSITE_SERVICE = '/services/website';
@@ -50,11 +49,10 @@ function indexOf(service: string) {
 export async function generateMetadata({ params }: Props) {
   const { locale, service } = await params;
   const i = indexOf(service);
-  const t = await getTranslations({ locale, namespace: 'services' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
-  const item = (t.raw('items') as Service[])[i];
+  const title = (meta.raw('serviceTitles') as string[])[i];
   const description = (meta.raw('serviceDescriptions') as string[])[i];
-  return pageMetadata({ locale, href: SERVICE_PAGES[i], title: item.title, description });
+  return pageMetadata({ locale, href: SERVICE_PAGES[i], title, description });
 }
 
 export default async function ServicePageView({ params }: Props) {
@@ -65,6 +63,7 @@ export default async function ServicePageView({ params }: Props) {
   const t = await getTranslations('services');
   const home = await getTranslations('home');
   const nav = await getTranslations('nav');
+  const meta = await getTranslations('meta');
   const common = await getTranslations('common');
   const contact = await getTranslations('contact');
   const messages = await getMessages();
@@ -203,13 +202,21 @@ export default async function ServicePageView({ params }: Props) {
       </section>
 
       <FinalCta />
-      <JsonLd data={serviceJsonLd(locale, SERVICE_PAGES[i], item.title, item.summary, SERVICE_PRICES_SEK[i])} />
-      <JsonLd data={faqJsonLd(item.faq)} />
       <JsonLd
-        data={breadcrumbJsonLd(locale, [
-          { name: nav('services'), href: '/services' },
-          { name: item.title, href: SERVICE_PAGES[i] },
-        ])}
+        data={pageGraph({
+          locale,
+          href: SERVICE_PAGES[i],
+          name: (meta.raw('serviceTitles') as string[])[i],
+          description: (meta.raw('serviceDescriptions') as string[])[i],
+          crumbs: [
+            { name: nav('services'), href: '/services' },
+            { name: item.title, href: SERVICE_PAGES[i] },
+          ],
+          parts: [
+            serviceJsonLd(locale, { name: item.title, description: item.summary, href: SERVICE_PAGES[i], price: SERVICE_PRICES_SEK[i] }),
+            faqJsonLd(locale, SERVICE_PAGES[i], item.faq),
+          ],
+        })}
       />
     </>
   );

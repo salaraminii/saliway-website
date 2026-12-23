@@ -4,8 +4,9 @@ import { ExternalLink } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
+import { SERVICE_PRICES_SEK } from '@/lib/pages';
 import { LINKEDIN_URL } from '@/lib/site';
-import { JsonLd, organizationJsonLd } from '@/lib/jsonld';
+import { JsonLd, founderJsonLd, organizationJsonLd, pageGraph, websiteJsonLd } from '@/lib/jsonld';
 import HeroTitle from '@/components/home/HeroTitle';
 import MindPhoto from '@/components/home/MindPhoto';
 import TaskDemo, { TaskCtaTitle, TaskProvider } from '@/components/home/TaskDemo';
@@ -21,13 +22,12 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
-  const common = await getTranslations({ locale, namespace: 'common' });
   const meta = await getTranslations({ locale, namespace: 'meta' });
   return pageMetadata({
     locale,
     href: '/',
     // Keyword first for search (client decision 2026-12-12).
-    absoluteTitle: `${common('eyebrow')} | ${common('brand')}`,
+    absoluteTitle: meta('homeTitle'),
     description: meta('homeDescription'),
   });
 }
@@ -43,6 +43,7 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations('home');
   const common = await getTranslations('common');
   const nav = await getTranslations('nav');
+  const meta = await getTranslations('meta');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const services = await getTranslations('services');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
@@ -85,14 +86,14 @@ export default async function HomePage({ params }: Props) {
             </a>
           </p>
         </div>
-        <div className="shot relative">
+        {/* The photo has extra wall on the left and right, so a wide box never cuts the head or the tie. */}
+        <div className="shot relative aspect-square md:aspect-auto md:min-h-[440px] lg:min-h-[max(500px,20vw)]">
           <Image
-            src="/images/salar-amini.jpg"
+            src="/images/salar-amini-saliway-founder.jpg"
             alt={common('founderName')}
-            width={1024}
-            height={1024}
-            sizes="(min-width: 768px) 38vw, 100vw"
-            className="aspect-square h-auto w-full object-cover object-[50%_20%] md:aspect-auto md:h-full md:min-h-[440px] lg:h-[500px]"
+            fill
+            sizes="(min-width: 2560px) 42vw, (min-width: 768px) 1050px, 210vw"
+            className="object-cover"
           />
         </div>
       </section>
@@ -146,7 +147,23 @@ export default async function HomePage({ params }: Props) {
         button={t('hero.ctaFree')}
       />
 
-      <JsonLd data={organizationJsonLd({ locale, description: t('hero.lead'), services: serviceItems.map((s) => s.title) })} />
+      <JsonLd
+        data={pageGraph({
+          locale,
+          href: '/',
+          name: meta('homeTitle'),
+          description: meta('homeDescription'),
+          parts: [
+            websiteJsonLd(locale, t('hero.lead')),
+            organizationJsonLd({
+              locale,
+              description: t('hero.lead'),
+              services: SERVICE_ORDER.map((i) => ({ name: serviceItems[i].title, description: serviceItems[i].summary, href: SERVICE_PAGES[i], price: SERVICE_PRICES_SEK[i] })),
+            }),
+            founderJsonLd(locale, common('founderName')),
+          ],
+        })}
+      />
     </TaskProvider>
   );
 }
