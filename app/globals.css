@@ -112,6 +112,156 @@ body {
   }
 }
 
+/* Photos that answer the pointer (client request 2026-12-23). The parent has .lively, the photo frame .shot:
+   the photo comes a little closer and gets brighter, one band of light runs over it, and its title gets bolder.
+   The title uses a stroke, not a heavier font weight, so no line of text moves. */
+.shot {
+  overflow: hidden;
+}
+.shot img {
+  transition:
+    scale 900ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 500ms;
+}
+.shot:not(.shot-calm)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, color-mix(in srgb, var(--color-white) 34%, transparent) 50%, transparent 62%);
+  translate: -110% 0;
+}
+.lively-title {
+  -webkit-text-stroke: 0 currentColor;
+  transition:
+    color 200ms,
+    -webkit-text-stroke-width 250ms;
+}
+.lively-arrow {
+  transition: translate 250ms;
+}
+.shot-switch img {
+  scale: 1.1;
+}
+.shot-switch[data-on='true'] img {
+  scale: 1;
+}
+@media (hover: hover) {
+  .lively:is(:hover, :focus-within) .shot:not(.shot-switch) img {
+    scale: 1.06;
+    filter: brightness(1.14) saturate(1.08);
+  }
+  .lively:is(:hover, :focus-within) .shot-calm:not(.shot-switch) img {
+    scale: 1.03;
+    filter: brightness(1.06);
+  }
+  .lively:is(:hover, :focus-within) .lively-title {
+    -webkit-text-stroke-width: 0.03em;
+  }
+  .lively:is(:hover, :focus-within) .lively-title.type-section {
+    -webkit-text-stroke-width: 0.014em;
+  }
+  .lively:is(:hover, :focus-within) .lively-arrow {
+    translate: 5px 0;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .lively:is(:hover, :focus-within) .shot:not(.shot-switch, .shot-calm)::after,
+  .shot-switch[data-on='true']::after {
+    animation: sheen 950ms ease-out;
+  }
+  .lively:is(:hover, :focus-within) .lively-dot {
+    animation: dot-ring 900ms ease-out;
+  }
+}
+/* Phones have no pointer: there the light runs over the photo while it scrolls past the middle of the screen. */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .shot:not(.shot-calm)::after {
+      animation: sheen linear both;
+      animation-timeline: view();
+      animation-range: cover 30% cover 62%;
+    }
+  }
+}
+@keyframes sheen {
+  from {
+    translate: -110% 0;
+  }
+  to {
+    translate: 110% 0;
+  }
+}
+@keyframes dot-ring {
+  from {
+    box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 0%, var(--color-secondary-light));
+  }
+  to {
+    box-shadow: 0 0 0 16px transparent;
+  }
+}
+
+/* The home hero (components/home/MindPhoto.tsx and HeroTitle.tsx). The frame keeps the shape of the photo,
+   so the light stays on the head at every screen size. */
+.mind {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.mind-frame {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  translate: 0 -50%;
+}
+.mind-light {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  filter: brightness(1.38) saturate(1.25);
+  mask-image: radial-gradient(ellipse 20% 21% at 30.5% 24%, black 48%, transparent);
+}
+.rise {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.12em;
+}
+.rise > span {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise > span {
+    animation: rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i) * 110ms);
+  }
+  .mind-light {
+    animation: think 4600ms ease-in-out 500ms;
+  }
+  section:hover > .photo-fade .mind-light {
+    animation: think-more 3200ms ease-in-out infinite;
+  }
+}
+@keyframes rise {
+  from {
+    translate: 0 112%;
+  }
+}
+@keyframes think {
+  0%, 100% { opacity: 0; }
+  18% { opacity: 0.75; }
+  32% { opacity: 0.25; }
+  55% { opacity: 1; }
+  74% { opacity: 0.4; }
+}
+@keyframes think-more {
+  0%, 100% { opacity: 0; }
+  22% { opacity: 0.8; }
+  38% { opacity: 0.3; }
+  64% { opacity: 1; }
+}
+
 @keyframes reveal {
   from {
     opacity: 0;
@@ -135,16 +285,23 @@ body {
   /* Hero title only: larger and heavier than type-display (client mock-up, 2026-12-12). */
   .type-hero {
     font-size: 2.75rem;
-    line-height: 1.04;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    line-height: 1.02;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+  }
+  /* The statement in the home hero (client request 2026-12-23): large, tight and not too heavy. */
+  .type-statement {
+    font-size: clamp(3.5rem, 7.5vw, 6.75rem);
+    line-height: 0.96;
+    font-weight: 620;
+    letter-spacing: -0.05em;
   }
   /* Section titles on the home page (design of 2026-12-23): between type-hero and type-h2. */
   .type-section {
     font-size: clamp(2rem, 3.34vw, 3rem);
-    line-height: 1.12;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    line-height: 1.1;
+    font-weight: 700;
+    letter-spacing: -0.04em;
   }
   .type-h2 {
     font-size: 1.75rem;
@@ -296,6 +453,16 @@ body {
      cut at the top reads as a conversation that goes on above. */
   .chat-fade {
     mask-image: linear-gradient(to bottom, transparent 0, black 16%);
+  }
+
+  /* A photo in a navy band (components/photos/PhotoBand.tsx): its edge next to the text runs into the navy. */
+  .photo-fade {
+    mask-image: linear-gradient(to top, transparent 0, black 42%);
+  }
+  @media (min-width: 768px) {
+    .photo-fade {
+      mask-image: linear-gradient(to right, transparent 0, black var(--fade, 46%));
+    }
   }
 
   /* Text links */

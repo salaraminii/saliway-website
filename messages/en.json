@@ -2,7 +2,7 @@
   "common": {
     "brand": "Saliway",
     "tagline": "Your way into AI",
-    "eyebrow": "AI automation for small and medium businesses",
+    "eyebrow": "AI automation and AI assistants",
     "ctaPrimary": "Book a call",
     "ctaSecondary": "See how it works",
     "founderName": "Salar Amini",
@@ -22,8 +22,8 @@
     "menuClose": "Close the menu"
   },
   "meta": {
-    "homeDescription": "AI automation for small and medium businesses in Sweden. We show you how AI can save time in your business, in plain words and one small step at a time.",
-    "servicesDescription": "Five services for small and medium businesses: AI opportunity audit, AI automation, AI chatbot, website design and training. Start with one task.",
+    "homeDescription": "Saliway builds AI that works for you: AI automation, AI chatbots and websites. Start with a free 30-minute call.",
+    "servicesDescription": "Five services with clear starting prices: AI opportunity audit, AI automation, AI chatbot, website design and training. Start with one task.",
     "howDescription": "How we work: a short call, then we find the right task, then we build, test and hand over. You start with one task and own all data.",
     "serviceDescriptions": [
       "AI opportunity audit: a short review of your business. We show which tasks AI can take over, and which it cannot. You get a clear first step.",
@@ -32,17 +32,18 @@
       "Website design: we design and build a clear website that works well on mobile phones. It can have a contact form and an AI assistant. You own all accounts.",
       "AI chatbot: we build a chatbot for your website or Telegram that answers customer questions from your own information. You own all accounts."
     ],
-    "aboutDescription": "We are Saliway, based in Örebro. We find the tasks in your business that AI can take over. Then we set them up in a simple and correct way.",
+    "aboutDescription": "We are Saliway, based in Örebro. We work with AI, from the first idea to a solution that does the job: automations, assistants and websites.",
     "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
     "privacyDescription": "How Saliway handles your personal data from the form, the chat and the calendar. We explain what we store, why, how long, who processes it and your rights.",
     "servicesTitle": "Our services: AI automation and website design",
-    "aboutTitle": "About Saliway: AI automation for small businesses",
+    "aboutTitle": "About Saliway: we build AI that works for you",
     "contactTitle": "Book a free call about AI in your business"
   },
   "home": {
     "hero": {
+      "titleLines": ["We build AI", "that works", "for you."],
       "badge": "AI automation & smart assistants",
-      "lead": "We show you how AI can save time in your business. In plain words and one small step at a time.",
+      "lead": "We build AI that works for you: automations, assistants and websites. You get straight answers in plain language.",
       "ctaFree": "Book a free 30-minute call",
       "note": "Get started easily. No technical expertise needed.",
       "flow": {
@@ -77,7 +78,7 @@
     "about": {
       "eyebrow": "About us",
       "title": "We always start with your business",
-      "text": "We help small and medium businesses let AI take over repetitive tasks, in small and safe steps. You get straight answers in plain language.",
+      "text": "We work with AI from the first idea to a finished solution, in clear and safe steps. You get straight answers in plain language.",
       "founderCaption": "Salar Amini, founder of Saliway",
       "principlesTitle": "How we work",
       "principles": [
@@ -382,8 +383,8 @@
   "about": {
     "title": "About us",
     "intro": [
-      "We are Saliway. We help small and medium businesses use AI in their daily work.",
-      "Maybe you have already tried AI and got no result. We help you find the tasks that AI can really do. Then we set it up in a simple and correct way, so you save time and money."
+      "We are Saliway. We work with AI, from the first idea to a solution that does the job.",
+      "AI changes how all of us work. We turn it into something you can use today: automations, assistants and websites. It does not matter who you are or how big the task is."
     ],
     "howTitle": "How we work",
     "valuesTitle": "Values",
@@ -589,7 +590,7 @@
     "telegram": "Sali on Telegram"
   },
   "llms": {
-    "area": "We are based in Örebro, Sweden. We also work remotely with businesses all over Sweden.",
+    "area": "We are based in Örebro, Sweden. We also work remotely with clients all over Sweden.",
     "languages": "We work in Swedish and English.",
     "pagesTitle": "Pages"
   },
@@ -1274,5 +1275,21 @@
         "We delete accounts that nobody has opened for six months."
       ]
     }
+  },
+  "photos": {
+    "mind": "A person in the dark. The head is a shape of blue light.",
+    "audit": "Two people go through papers at a table.",
+    "automation": "A hand on the keyboard of a laptop. The screen shows a list.",
+    "training": "One person points at a screen. Another person takes notes.",
+    "website": "The Sali Foods website on a laptop.",
+    "chatbot": "A hand holds a phone with a chat with Sali, our AI assistant.",
+    "talk": "Two people talk by a window.",
+    "find": "A person points at one note on a wall with many notes.",
+    "build": "Two people work at the same computer.",
+    "jobs": "A person sits by a window and looks at a phone.",
+    "desk": "A person leans over papers at a full desk.",
+    "papers": "A pile of receipts and papers.",
+    "craft": "Two hands shape wood on a lathe.",
+    "vision": "People in the dark look at lines of blue light."
   }
 }

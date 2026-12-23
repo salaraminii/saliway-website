@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import { ArrowRight, Bot, Clock, GraduationCap, ListChecks, MessageCircle, UserCheck, Wrench } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
+import ChatExcerpt, { type ChatTexts } from '@/components/ChatExcerpt';
 import { TELEGRAM_URL } from '@/lib/site';
 
 export type ExampleItem = {
@@ -26,8 +27,8 @@ export type ExampleTexts = {
   items: ExampleItem[];
 };
 
-/** One icon per example, in the order of home.examples.items: Sali, then the Culture Connect Academy assistant. */
-const ICONS = [Bot, GraduationCap];
+/** Index in demo.chats per example, in the order of home.examples.items: Sali, then the Culture Connect Academy assistant. */
+const CHATS = [1, 0];
 
 /** "text <link>Telegram</link> text" -> text with a link to Sali in Telegram. */
 function withTelegramLink(text: string): ReactNode {
@@ -44,16 +45,11 @@ function withTelegramLink(text: string): ReactNode {
   );
 }
 
-function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
+function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="flex gap-4">
-      <span className="tint-sky flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-secondary" aria-hidden>
-        {icon}
-      </span>
-      <div>
-        <h4 className="font-semibold text-primary">{label}</h4>
-        <p className="mt-1">{children}</p>
-      </div>
+    <div className="border-t border-line pt-5 sm:grid sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-5">
+      <h4 className="font-semibold text-primary">{label}</h4>
+      <p className="mt-1 sm:mt-0">{children}</p>
     </div>
   );
 }
@@ -63,7 +59,7 @@ function Row({ icon, label, children }: { icon: ReactNode; label: string; childr
  * Per example: the task, the tools, before and after, and where a person takes over. Only facts the client gave;
  * no invented numbers.
  */
-export default function ExampleCase({ t, className = '' }: { t: ExampleTexts; className?: string }) {
+export default function ExampleCase({ t, chats, className = '' }: { t: ExampleTexts; chats: ChatTexts; className?: string }) {
   return (
     <section id="examples" aria-labelledby="examples-title" className={className}>
       <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
@@ -79,54 +75,37 @@ export default function ExampleCase({ t, className = '' }: { t: ExampleTexts; cl
         </div>
 
         <ul className="mt-10 grid gap-6 lg:grid-cols-2">
-          {t.items.map((item, i) => {
-            const Icon = ICONS[i] ?? Bot;
-            return (
-              <li key={item.title} className="card-soft flex flex-col gap-6 p-6 lg:p-8">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-secondary text-white" aria-hidden>
-                    <Icon size={24} strokeWidth={2} />
-                  </span>
-                  <div>
-                    <h3 className="type-h3 text-primary">{item.title}</h3>
-                    <p className="mt-2">{item.lead}</p>
-                  </div>
+          {t.items.map((item, i) => (
+            <li key={item.title} className="card-soft flex flex-col gap-6 p-3 pb-6 lg:pb-8">
+              <ChatExcerpt chat={chats[CHATS[i]]} className="min-h-[260px]" />
+              <div className="flex flex-1 flex-col gap-6 px-3 lg:px-5">
+                <div>
+                  <h3 className="type-h3 text-primary">{item.title}</h3>
+                  <p className="mt-2">{item.lead}</p>
                 </div>
 
-                <Row icon={<ListChecks size={20} strokeWidth={2} />} label={t.taskLabel}>
-                  {item.task}
-                </Row>
-                <Row icon={<Wrench size={20} strokeWidth={2} />} label={t.toolsLabel}>
-                  {item.tools}
-                </Row>
+                <Row label={t.taskLabel}>{item.task}</Row>
+                <Row label={t.toolsLabel}>{item.tools}</Row>
 
                 {/* Before and after: side by side on tablets, one under the other in the half-width desktop card */}
                 <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center lg:grid-cols-1">
                   <div className="rounded-control bg-bg p-5">
-                    <h4 className="flex items-center gap-2 font-semibold text-primary">
-                      <Clock size={18} strokeWidth={2} className="text-muted" aria-hidden />
-                      {t.beforeLabel}
-                    </h4>
+                    <h4 className="font-semibold text-primary">{t.beforeLabel}</h4>
                     <p className="mt-2">{item.before}</p>
                   </div>
                   <ArrowRight size={24} strokeWidth={2} className="mx-auto rotate-90 text-secondary sm:rotate-0 lg:rotate-90" aria-hidden />
                   <div className="tint-sky rounded-control p-5">
-                    <h4 className="flex items-center gap-2 font-semibold text-primary">
-                      <MessageCircle size={18} strokeWidth={2} className="text-secondary" aria-hidden />
-                      {t.afterLabel}
-                    </h4>
+                    <h4 className="font-semibold text-primary">{t.afterLabel}</h4>
                     <p className="mt-2">{item.after}</p>
                   </div>
                 </div>
 
-                <Row icon={<UserCheck size={20} strokeWidth={2} />} label={t.approveLabel}>
-                  {item.approve}
-                </Row>
+                <Row label={t.approveLabel}>{item.approve}</Row>
 
                 {item.tryText && <p className="mt-auto border-t border-line pt-5">{withTelegramLink(item.tryText)}</p>}
-              </li>
-            );
-          })}
+              </div>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

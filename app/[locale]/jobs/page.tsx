@@ -1,16 +1,14 @@
 import { notFound } from 'next/navigation';
-import { Check, FileText, Mail, UserPen } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import FaqList from '@/components/FaqList';
-import JobsArt from '@/components/illustrations/JobsArt';
+import Photo from '@/components/photos/Photo';
 import SectionHeading from '@/components/SectionHeading';
 import JobSignup from '@/components/jobs/JobSignup';
 import { pickLabels } from '@/components/jobs/labels';
 import type { AppLocale } from '@/i18n/routing';
 import { jobsEnabled } from '@/lib/jobs/config';
 import { pageMetadata } from '@/lib/metadata';
-
-const STEP_ICONS = [FileText, UserPen, Mail];
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -54,8 +52,10 @@ export default async function JobsPage({ params }: Props) {
               ))}
             </ul>
             <p className="mt-6 text-muted">{labels.free}</p>
-            <div className="tint-sky mt-10 hidden rounded-[20px] p-8 lg:block">
-              <JobsArt className="mx-auto h-auto w-full max-w-[380px]" />
+            <div className="lively mt-10 hidden lg:block">
+              <div className="shot relative aspect-[4/3] rounded-[20px]">
+                <Photo name="jobs" sizes="560px" />
+              </div>
             </div>
           </div>
           <JobSignup labels={labels} account={{ ...account.already, code: account.code, errors: account.errors, question: account.signUp.other, signIn: account.signUp.otherLink }} locale={locale} />
@@ -66,18 +66,14 @@ export default async function JobsPage({ params }: Props) {
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <SectionHeading id="jobs-steps" title={t.stepsTitle} />
           <ol className="mt-12 grid gap-6 md:grid-cols-3">
-            {t.steps.map((step, i) => {
-              const Icon = STEP_ICONS[i];
-              return (
-                <li key={step.title} className="card-soft p-6">
-                  <span className="tint-sky flex h-12 w-12 items-center justify-center rounded-control text-secondary">
-                    <Icon size={24} strokeWidth={2} aria-hidden />
-                  </span>
-                  <h3 className="type-h3 mt-5 text-primary">{i + 1}. {step.title}</h3>
-                  <p className="mt-2">{step.text}</p>
-                </li>
-              );
-            })}
+            {t.steps.map((step, i) => (
+              <li key={step.title} className="card-soft p-6">
+                <h3 className="type-h3 text-primary">
+                  {i + 1}. {step.title}
+                </h3>
+                <p className="mt-2">{step.text}</p>
+              </li>
+            ))}
           </ol>
         </div>
       </section>

@@ -4,6 +4,16 @@ Swedish (default) and English website for Saliway. One goal: the visitor sends t
 
 Sources of truth: `assets/client-brief.md` and `assets/saliway-brand-guide.md`.
 
+
+## Photos, hero and position (2026-12-23)
+
+- The client asked for real photos instead of drawings, a hero that shows AI at first sight, and motion when the pointer is on a photo. He approved the preview on 2026-12-23.
+- The website and Sali do not name a type or size of customer any more (no "small and medium businesses"). Saliway works with AI for everyone.
+- Hero: `HeroTitle` (the lines are in `home.hero.titleLines`), `MindPhoto` and `PointerDrift` in `components/home/`. The light on the head plays once when the page opens and again while the pointer is on the hero.
+- Photos: `lib/photos.ts` (file and crop), `components/photos/` (bands, steps, call to action), `messages/*.json` under `photos` (alt texts), `docs/PHOTOS.md` (sources).
+- Large titles use the optical size of Inter (`axes: ['opsz']` in `app/[locale]/layout.tsx`).
+- `prefers-reduced-motion` turns all of this motion off. Phones have no pointer: there the band of light runs over a photo while it scrolls past the middle of the screen (only browsers with scroll-driven animations).
+
 ## Stack
 
 Next.js 16 (App Router, TypeScript) · next-intl (`/sv`, `/en`) · Tailwind CSS v4 · Supabase (EU) · Resend · Vercel

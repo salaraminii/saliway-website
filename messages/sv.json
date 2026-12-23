@@ -2,7 +2,7 @@
   "common": {
     "brand": "Saliway",
     "tagline": "Din väg in i AI",
-    "eyebrow": "AI-automatisering för små och medelstora företag",
+    "eyebrow": "AI-automatisering och AI-assistenter",
     "ctaPrimary": "Boka ett samtal",
     "ctaSecondary": "Se hur det fungerar",
     "founderName": "Salar Amini",
@@ -22,8 +22,8 @@
     "menuClose": "Stäng menyn"
   },
   "meta": {
-    "homeDescription": "AI-automatisering för små och medelstora företag i Sverige. Vi visar hur AI kan spara tid i ditt företag, med enkla ord och ett litet steg i taget.",
-    "servicesDescription": "Fem tjänster för små och medelstora företag: AI-kartläggning, AI-automatisering, AI-chattbot, webbdesign och utbildning. Börja med en uppgift.",
+    "homeDescription": "Saliway bygger AI som jobbar åt dig: AI-automatisering, AI-chattbotar och webbplatser. Börja med ett gratis samtal på 30 minuter.",
+    "servicesDescription": "Fem tjänster med tydliga startpriser: AI-kartläggning, AI-automatisering, AI-chattbot, webbdesign och utbildning. Börja med en uppgift.",
     "howDescription": "Så arbetar vi: ett kort samtal, sedan hittar vi rätt uppgift, sedan bygger, testar och lämnar vi över. Du börjar med en uppgift och äger all data.",
     "serviceDescriptions": [
       "AI-kartläggning: en kort genomgång av ditt företag. Vi visar vilka uppgifter AI kan ta över, och vilka inte. Du får ett tydligt första steg.",
@@ -32,17 +32,18 @@
       "Webbdesign: vi designar och bygger en tydlig webbplats som fungerar bra i mobilen. Den kan ha kontaktformulär och AI-assistent. Du äger alla konton.",
       "AI-chattbot: vi bygger en chattbot för din webbplats eller Telegram som svarar på kundernas frågor utifrån dina egna uppgifter. Du äger alla konton."
     ],
-    "aboutDescription": "Vi är Saliway och finns i Örebro. Vi hittar uppgifterna i ditt företag som AI kan ta över. Sedan sätter vi upp dem enkelt och rätt.",
+    "aboutDescription": "Vi är Saliway och finns i Örebro. Vi arbetar med AI, från första idé till en lösning som gör jobbet: automatiseringar, assistenter och webbplatser.",
     "contactDescription": "Boka ett gratis samtal på 30 minuter om var AI kan spara tid i ditt företag. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "privacyDescription": "Så hanterar Saliway dina personuppgifter från formulär, chatt och kalender. Vad vi sparar, varför, hur länge, vem som behandlar dem och dina rättigheter.",
     "servicesTitle": "Våra tjänster: AI-automatisering och webbdesign",
-    "aboutTitle": "Om Saliway: AI-automatisering för små företag",
+    "aboutTitle": "Om Saliway: vi bygger AI som jobbar åt dig",
     "contactTitle": "Boka ett gratis samtal om AI i ditt företag"
   },
   "home": {
     "hero": {
+      "titleLines": ["Vi bygger AI", "som jobbar", "åt dig."],
       "badge": "AI-automatisering & smarta assistenter",
-      "lead": "Vi visar hur AI kan spara tid i ditt företag. Med enkla ord och ett litet steg i taget.",
+      "lead": "Vi bygger AI som jobbar åt dig: automatiseringar, assistenter och webbplatser. Du får raka svar på ett enkelt språk.",
       "ctaFree": "Boka ett gratis samtal på 30 minuter",
       "note": "Kom igång enkelt. Inga tekniska kunskaper behövs.",
       "flow": {
@@ -77,7 +78,7 @@
     "about": {
       "eyebrow": "Om oss",
       "title": "Vi börjar alltid med ditt företag",
-      "text": "Vi hjälper små och medelstora företag att låta AI ta över återkommande uppgifter, i små och säkra steg. Du får raka svar på ett enkelt språk.",
+      "text": "Vi arbetar med AI från första idé till färdig lösning, i tydliga och säkra steg. Du får raka svar på ett enkelt språk.",
       "founderCaption": "Salar Amini, grundare av Saliway",
       "principlesTitle": "Så arbetar vi",
       "principles": [
@@ -382,8 +383,8 @@
   "about": {
     "title": "Om oss",
     "intro": [
-      "Vi är Saliway. Vi hjälper små och medelstora företag att använda AI i det dagliga arbetet.",
-      "Kanske har du redan testat AI utan att få resultat. Vi hjälper dig att hitta de uppgifter som AI faktiskt kan göra. Sedan sätter vi upp det enkelt och rätt, så att du sparar tid och pengar."
+      "Vi är Saliway. Vi arbetar med AI, från första idé till en lösning som gör jobbet.",
+      "AI förändrar hur vi alla arbetar. Vi gör det till något du kan använda redan i dag: automatiseringar, assistenter och webbplatser. Det spelar ingen roll vem du är eller hur stor uppgiften är."
     ],
     "howTitle": "Så arbetar vi",
     "valuesTitle": "Värderingar",
@@ -589,7 +590,7 @@
     "telegram": "Sali på Telegram"
   },
   "llms": {
-    "area": "Vi finns i Örebro. Vi arbetar också på distans med företag i hela Sverige.",
+    "area": "Vi finns i Örebro. Vi arbetar också på distans med kunder i hela Sverige.",
     "languages": "Vi arbetar på svenska och engelska.",
     "pagesTitle": "Sidor"
   },
@@ -1274,5 +1275,21 @@
         "Vi tar bort konton som ingen har öppnat på sex månader."
       ]
     }
+  },
+  "photos": {
+    "mind": "En person i mörkret. Huvudet är en form av blått ljus.",
+    "audit": "Två personer går igenom papper vid ett bord.",
+    "automation": "En hand på tangentbordet till en bärbar dator. Skärmen visar en lista.",
+    "training": "En person pekar på en skärm. En annan person antecknar.",
+    "website": "Webbplatsen för Sali Foods på en bärbar dator.",
+    "chatbot": "En hand håller en telefon med en chatt med Sali, vår AI-assistent.",
+    "talk": "Två personer pratar vid ett fönster.",
+    "find": "En person pekar på en lapp på en vägg med många lappar.",
+    "build": "Två personer arbetar vid samma dator.",
+    "jobs": "En person sitter vid ett fönster och tittar på sin telefon.",
+    "desk": "En person lutar sig över papper vid ett fullt skrivbord.",
+    "papers": "En hög med kvitton och papper.",
+    "craft": "Två händer formar trä i en svarv.",
+    "vision": "Personer i mörkret tittar på linjer av blått ljus."
   }
 }

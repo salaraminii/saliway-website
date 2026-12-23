@@ -1,12 +1,13 @@
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowLeft, ArrowRight, Check, Tag } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { JsonLd, breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/jsonld';
 import FinalCta from '@/components/FinalCta';
-import ServiceArt from '@/components/illustrations/ServiceArt';
-import ServiceCard, { SERVICE_TINTS } from '@/components/ServiceCard';
+import PhotoBand from '@/components/photos/PhotoBand';
+import ServiceCard from '@/components/ServiceCard';
+import { SERVICE_PHOTOS } from '@/lib/photos';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import ExampleCase, { type ExampleTexts } from '@/components/ExampleCase';
 import WorkGrid, { type WorkTexts } from '@/components/WorkGrid';
@@ -76,25 +77,19 @@ export default async function ServicePageView({ params }: Props) {
 
   return (
     <>
+      {/* Title and summary next to a photo of the work (client request 2026-12-23). */}
+      <PhotoBand photo={SERVICE_PHOTOS[i]} priority>
+        <Link href="/services" className="link-on-dark inline-flex min-h-11 items-center gap-2 font-medium">
+          <ArrowLeft size={18} strokeWidth={2} aria-hidden />
+          {home('services.more')}
+        </Link>
+        <h1 className="type-hero mt-3 max-lg:text-[2.25rem]">{item.title}</h1>
+        <p className="type-body-lg mt-5 max-w-[34ch] text-on-dark-muted">{item.summary}</p>
+      </PhotoBand>
+
       <section className="bg-bg">
-        <div className="mx-auto max-w-site px-5 pt-10 pb-16 lg:px-8 lg:pt-16 lg:pb-24">
-          <Link href="/services" className="link inline-flex min-h-11 items-center gap-2">
-            <ArrowLeft size={18} strokeWidth={2} aria-hidden />
-            {home('services.more')}
-          </Link>
-
-          {/* Title and summary next to the service picture (client mock-up "Services", 2026-12-12). */}
-          <div className="mt-6 grid items-center gap-8 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
-            <div>
-              <h1 className="type-display text-primary">{item.title}</h1>
-              <p className="type-body-lg mt-6 max-w-[60ch]">{item.summary}</p>
-            </div>
-            <div className={`card-soft rounded-[20px] border-0 p-5 ${SERVICE_TINTS[i]}`}>
-              <ServiceArt index={i} className="mx-auto h-auto w-full max-w-[420px]" />
-            </div>
-          </div>
-
-          <div className="mt-10 grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+        <div className="mx-auto max-w-site px-5 py-12 lg:px-8 lg:py-20">
+          <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
             <dl className="card-soft space-y-6 p-6 lg:p-8">
               <div>
                 <dt className="type-h3 text-primary">{t('forWhomLabel')}</dt>
@@ -119,15 +114,10 @@ export default async function ServicePageView({ params }: Props) {
 
             {/* Starting price and delivery time (client decision 2026-12-22), and the free first call. */}
             <div className="card-soft flex flex-col justify-between gap-6 p-6 lg:p-8">
-              <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full tint-sky text-secondary">
-                  <Tag size={24} strokeWidth={2} aria-hidden />
-                </span>
-                <div>
-                  <h2 className="type-h3 text-primary">{t('priceTitle')}</h2>
-                  <p className="mt-1 font-semibold text-primary">{prices[i].long}</p>
-                  {SERVICE_PAGES[i] !== INCLUDED_SERVICE && <p className="mt-2">{t('priceText')}</p>}
-                </div>
+              <div>
+                <h2 className="type-h3 text-primary">{t('priceTitle')}</h2>
+                <p className="mt-3 text-2xl leading-tight font-bold tracking-[-0.02em] text-balance text-primary lg:text-[1.75rem]">{prices[i].long}</p>
+                {SERVICE_PAGES[i] !== INCLUDED_SERVICE && <p className="mt-3">{t('priceText')}</p>}
               </div>
               <Link href="/contact" className="btn-blue self-start" data-cta>
                 {home('hero.ctaFree')}
@@ -165,7 +155,7 @@ export default async function ServicePageView({ params }: Props) {
         </div>
       </section>
 
-      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={examples} className="bg-white" />}
+      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={examples} chats={messages.demo.chats} className="bg-white" />}
 
       {/* Websites we have built (client message 2026-12-14) */}
       {SERVICE_PAGES[i] === WEBSITE_SERVICE && (
@@ -196,7 +186,7 @@ export default async function ServicePageView({ params }: Props) {
           <h2 id="other-title" className="type-h2 text-primary">
             {t('otherTitle')}
           </h2>
-          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {others.map(({ href, j }) => (
               <ServiceCard
                 key={href}

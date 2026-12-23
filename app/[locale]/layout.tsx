@@ -19,6 +19,8 @@ import '../globals.css';
 // (Swedish å, ä, ö, é are in "latin"), instead of preloading both files.
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
+  // Optical size: large titles use the finer "Inter Display" letters, small text stays as it was.
+  axes: ['opsz'],
   display: 'swap',
   variable: '--font-inter',
   preload: false,

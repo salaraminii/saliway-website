@@ -1,16 +1,21 @@
 import Image from 'next/image';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import { ArrowRight, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { LINKEDIN_URL } from '@/lib/site';
 import { JsonLd, organizationJsonLd } from '@/lib/jsonld';
-import type { Step } from '@/components/ProcessSteps';
+import HeroTitle from '@/components/home/HeroTitle';
+import MindPhoto from '@/components/home/MindPhoto';
 import TaskDemo, { TaskCtaTitle, TaskProvider } from '@/components/home/TaskDemo';
 import WorkShowcase from '@/components/home/WorkShowcase';
 import JobsPromo from '@/components/jobs/JobsPromo';
-import StepLine from '@/components/home/StepLine';
+import ServiceList from '@/components/home/ServiceList';
+import CtaBand from '@/components/photos/CtaBand';
+import PhotoBand from '@/components/photos/PhotoBand';
+import StepPhotos, { type Step } from '@/components/photos/StepPhotos';
+import { SERVICE_PHOTOS } from '@/lib/photos';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -38,7 +43,6 @@ export default async function HomePage({ params }: Props) {
   const t = await getTranslations('home');
   const common = await getTranslations('common');
   const nav = await getTranslations('nav');
-  const cta = await getTranslations('cta');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const services = await getTranslations('services');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
@@ -48,24 +52,22 @@ export default async function HomePage({ params }: Props) {
 
   return (
     <TaskProvider>
-      {/* Hero: the question, one blue button, and the demo. All of it fits a 1440 x 900 screen. */}
-      <section className="bg-white">
-        <div className="mx-auto max-w-site px-5 pt-10 pb-14 lg:px-8 lg:pt-12 lg:pb-18">
-          <div className="grid items-end gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-            <h1 className="type-hero text-primary lg:text-[clamp(3.25rem,5vw,4.5rem)]">{cta('title')}</h1>
-            <div>
-              <p className="type-body-lg text-balance">{t('hero.intro')}</p>
-              <Link href="/contact" className="btn-blue mt-5 lg:text-base">
-                {t('hero.ctaFree')}
-              </Link>
-            </div>
-          </div>
-          <TaskDemo t={demo.tasks} className="mt-8 lg:mt-10" />
+      {/* Hero: what we do in one sentence, a photo of the idea, one blue button, and the demo on the edge of the photo. */}
+      <PhotoBand media={<MindPhoto />} size="home">
+        <HeroTitle lines={t.raw('hero.titleLines') as string[]} />
+        <p className="type-body-lg mt-6 max-w-[34ch] text-on-dark-muted">{t('hero.intro')}</p>
+        <Link href="/contact" className="btn-blue mt-7 lg:text-base">
+          {t('hero.ctaFree')}
+        </Link>
+      </PhotoBand>
+      <section className="flow-root bg-white">
+        <div className="mx-auto max-w-site px-5 pb-14 lg:px-8 lg:pb-20">
+          <TaskDemo t={demo.tasks} className="relative -mt-8 md:-mt-12 lg:-mt-24" />
         </div>
       </section>
 
       {/* The honesty promise and the founder. The photo runs to the right edge of the screen. */}
-      <section aria-labelledby="founder-title" className="on-dark grid bg-primary text-white md:grid-cols-[minmax(0,1fr)_38%]">
+      <section aria-labelledby="founder-title" className="lively on-dark grid bg-primary text-white md:grid-cols-[minmax(0,1fr)_38%]">
         <div className="self-center px-5 pt-16 pb-12 md:py-14 md:pr-10 lg:py-18 lg:pr-16 lg:pl-[max(2rem,calc((100%/0.62-1200px)/2+2rem))]">
           <span aria-hidden className="block h-1.5 w-12 rounded-[3px] bg-accent" />
           <h2 id="founder-title" className="type-section mt-6 max-w-[17em]">
@@ -83,14 +85,16 @@ export default async function HomePage({ params }: Props) {
             </a>
           </p>
         </div>
-        <Image
-          src="/images/salar-amini.jpg"
-          alt={common('founderName')}
-          width={1024}
-          height={1024}
-          sizes="(min-width: 768px) 38vw, 100vw"
-          className="aspect-square h-auto w-full object-cover object-[50%_20%] md:aspect-auto md:h-full md:min-h-[440px] lg:h-[500px]"
-        />
+        <div className="shot relative">
+          <Image
+            src="/images/salar-amini.jpg"
+            alt={common('founderName')}
+            width={1024}
+            height={1024}
+            sizes="(min-width: 768px) 38vw, 100vw"
+            className="aspect-square h-auto w-full object-cover object-[50%_20%] md:aspect-auto md:h-full md:min-h-[440px] lg:h-[500px]"
+          />
+        </div>
       </section>
 
       <section id="work" aria-labelledby="work-title" className="bg-white">
@@ -103,27 +107,22 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* A price list, not cards. The whole row is the link. */}
+      {/* A price list, not cards. The whole row is the link, and the photo shows the service. */}
       <section aria-labelledby="services-title" className="border-y border-line bg-bg">
         <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="services-title" className="type-section text-primary">
             {t('services.pricesTitle')}
           </h2>
-          <ul className="mt-6 border-b border-line lg:mt-8">
-            {SERVICE_ORDER.map((i) => (
-              <li key={serviceItems[i].title} className="border-t border-line">
-                <Link
-                  href={SERVICE_PAGES[i]}
-                  className="group grid items-center gap-1 py-5 lg:grid-cols-[300px_minmax(0,1fr)_230px_24px] lg:gap-8"
-                >
-                  <span className="type-h3 text-primary transition-colors group-hover:text-secondary">{serviceItems[i].title}</span>
-                  <span>{serviceItems[i].summary}</span>
-                  <span className="font-bold text-primary">{servicePrices[i].short}</span>
-                  <ArrowRight size={20} strokeWidth={2} className="hidden text-secondary lg:block" aria-hidden />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <ServiceList
+            className="mt-6 lg:mt-10"
+            rows={SERVICE_ORDER.map((i) => ({
+              href: SERVICE_PAGES[i],
+              title: serviceItems[i].title,
+              summary: serviceItems[i].summary,
+              price: servicePrices[i].short,
+              photo: SERVICE_PHOTOS[i],
+            }))}
+          />
           <p className="mt-5 text-base">{t('services.note')}</p>
           {/* The free service for job seekers (client request 2026-12-23). */}
           <JobsPromo className="mt-14 lg:mt-20" />
@@ -136,23 +135,16 @@ export default async function HomePage({ params }: Props) {
             {t('how.title')}
           </h2>
           <p className="type-body-lg mt-4 max-w-[60ch]">{t('how.lead')}</p>
-          <StepLine steps={steps} className="mt-8 lg:mt-12" />
+          <StepPhotos steps={steps} className="mt-8 lg:mt-12" />
         </div>
       </section>
 
-      <section aria-labelledby="home-cta-title" className="on-blue bg-secondary text-white">
-        <div className="mx-auto flex max-w-site flex-col items-start gap-8 px-5 py-14 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-20">
-          <div>
-            <h2 id="home-cta-title" className="type-section">
-              <TaskCtaTitle fallback={demo.tasks.ctaDefault} titles={demo.tasks.items.map((item) => item.cta)} />
-            </h2>
-            <p className="type-body-lg mt-3">{t('cta.text')}</p>
-          </div>
-          <Link href="/contact" className="btn-light shrink-0">
-            {t('hero.ctaFree')}
-          </Link>
-        </div>
-      </section>
+      <CtaBand
+        id="home-cta-title"
+        title={<TaskCtaTitle fallback={demo.tasks.ctaDefault} titles={demo.tasks.items.map((item) => item.cta)} />}
+        text={t('cta.text')}
+        button={t('hero.ctaFree')}
+      />
 
       <JsonLd data={organizationJsonLd({ locale, description: t('hero.lead'), services: serviceItems.map((s) => s.title) })} />
     </TaskProvider>

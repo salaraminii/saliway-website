@@ -4,7 +4,7 @@
 
 ![Saliway home page](docs/screenshot.jpg)
 
-Saliway helps small and medium-sized companies use AI for recurring tasks.
+Saliway works with AI: automations, assistants and websites, for every type of client.
 This repository contains the company website and **Sali**, an AI assistant
 that answers visitor questions on the website and in Telegram.
 

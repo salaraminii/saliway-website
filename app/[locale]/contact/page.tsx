@@ -5,6 +5,7 @@ import { CalendarDays, Clock, ExternalLink, Mail, MapPin } from 'lucide-react';
 import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
+import Photo from '@/components/photos/Photo';
 import { JsonLd, breadcrumbJsonLd, faqJsonLd } from '@/lib/jsonld';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
@@ -42,6 +43,12 @@ export default async function ContactPage({ params }: Props) {
               ),
             })}
           </p>
+          {/* Not on phones: there the booking comes first (audit 2026-12-15, UX-01). */}
+          <div className="lively mt-8 hidden lg:block">
+            <div className="shot relative aspect-[16/9] rounded-card bg-primary">
+              <Photo name="talk" sizes="540px" />
+            </div>
+          </div>
         </div>
 
         {/* Booking and form right after the intro on mobile, right column on desktop */}

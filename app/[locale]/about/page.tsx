@@ -5,6 +5,7 @@ import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { LINKEDIN_URL } from '@/lib/site';
+import PhotoBand from '@/components/photos/PhotoBand';
 import QuoteBlock from '@/components/QuoteBlock';
 import FinalCta from '@/components/FinalCta';
 import { JsonLd, breadcrumbJsonLd, founderJsonLd } from '@/lib/jsonld';
@@ -36,13 +37,12 @@ export default async function AboutPage({ params }: Props) {
 
   return (
     <>
-      <section className="bg-bg">
-        <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-24 lg:pb-16">
-          <h1 className="type-display text-primary">{t('title')}</h1>
-          <p className="type-body-lg mt-6 max-w-[60ch]">{intro[0]}</p>
-          <p className="mt-4 max-w-[60ch]">{intro[1]}</p>
-        </div>
-      </section>
+      {/* A photo of an idea, not of our team or our customers (brief 5, brand guide 7.3). */}
+      <PhotoBand photo="vision" priority>
+        <h1 className="type-hero">{t('title')}</h1>
+        <p className="type-body-lg mt-6 max-w-[36ch]">{intro[0]}</p>
+        <p className="mt-4 max-w-[40ch] text-on-dark-muted">{intro[1]}</p>
+      </PhotoBand>
 
       {/* The founder: real photo and real facts only (brief 1) */}
       <section aria-labelledby="founder-title" className="border-t border-line bg-white">
@@ -115,7 +115,7 @@ export default async function AboutPage({ params }: Props) {
         </div>
       </section>
 
-      <QuoteBlock text={t('quote')} />
+      <QuoteBlock text={t('quote')} photo="craft" />
       <FinalCta />
       <JsonLd data={breadcrumbJsonLd(locale, [{ name: nav('about'), href: '/about' }])} />
       <JsonLd data={founderJsonLd(locale, common('founderName'))} />

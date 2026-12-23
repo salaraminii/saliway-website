@@ -3,7 +3,7 @@ import { ArrowRight, Check, CircleCheck, PhoneCall } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import ProcessSteps, { type Step } from '@/components/ProcessSteps';
+import StepPhotos, { type Step } from '@/components/photos/StepPhotos';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import FinalCta from '@/components/FinalCta';
 import SectionHeading from '@/components/SectionHeading';
@@ -38,9 +38,7 @@ export default async function HowItWorksPage({ params }: Props) {
       <section className="section-soft">
         <div className="mx-auto max-w-site px-5 pt-12 pb-16 lg:px-8 lg:pt-20 lg:pb-24">
           <SectionHeading level={1} title={home('how.title')} lead={home('how.lead')} />
-          <div className="mt-16">
-            <ProcessSteps steps={steps} headingLevel={2} />
-          </div>
+          <StepPhotos steps={steps} layout="stairs" headingLevel={2} className="mt-12 lg:mt-16" />
           <div className="mt-14 flex flex-col items-center gap-4 text-center">
             <Link href="/contact" className="btn-blue" data-cta>
               {home('hero.ctaFree')}

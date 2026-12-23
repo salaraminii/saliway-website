@@ -74,6 +74,8 @@ Saliway is for businesses that are tired of the noise and complexity of AI. I ex
 ## 2. Audience
 
 ### 2.1 Target audience
+> Client decision 2026-12-23: the website and Sali do not name a type or size of customer any more. Saliway works with AI for everyone.
+
 Owners, managers and specialists in small and medium businesses, about 30–40 years old. They want to use AI in their work. They do not know where to start.
 
 ### 2.2 Persona — "Alex"
@@ -259,7 +261,16 @@ The PDF says: much white space, no gradients, no heavy shadows, no neon. These r
 - Every image has `alt` text in the page language. Decorative images have `alt=""`.
 - Until real photos exist, use illustrations or no image. Do not use stock photos of fake teams.
 
-### 7.6 Exception: the hero picture **[changed]**
+### 7.6 Real photos on the website **[changed]**
+Client decision 2026-12-23: the website uses large real photos and no drawings. These points replace 7.1-7.3 on the website:
+
+- The photos are dark, with deep shadows and one warm or blue light. The darkest tone in every photo is the brand navy `#0F1B33`, so the photo runs into a navy section.
+- The hero may show an idea of AI (a person whose head is a shape of light). Robots, matrix code and circuits stay forbidden.
+- No photo shows a person who can be recognised, except the founder. In Sweden, advertising with a picture of a person needs that person's consent (lag 1978:800 om namn och bild i reklam).
+- A photo is never shown as our team or our customer.
+- Photos, photographers and the grade: `docs/PHOTOS.md`. Motion: a photo comes closer, one band of light runs over it, and its title gets bolder when the pointer is on it (`.lively` and `.shot` in `app/globals.css`).
+
+### 7.7 Exception: the old hero picture **[changed]**
 Client decision 2026-12-12: the hero picture on the home page (`components/HeroIllustration.tsx`) is drawn exactly like the client's mock-up. Only this picture may break 6 and 7.1–7.3: it uses glass, soft glow, color gradients and violet.
 **[changed 2026-12-14]** Client's new mock-up ("exactly like this, keep only the logo"): the cube is replaced by a flow picture. Three kinds of work flow into the real Saliway logo and come out as three results. Same exception and colors.
 Extra colors, allowed in that file only (`npm run check:content` checks this):

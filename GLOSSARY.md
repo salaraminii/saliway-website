@@ -1,11 +1,11 @@
 # Saliway website
 
-The public website of Saliway, the business founded by Salar Amini for no-code AI automation for small and medium-sized businesses. Its one goal is that the right Visitor sends a Consultation request.
+The public website of Saliway, the business founded by Salar Amini for AI automation, AI assistants and websites. Its one goal is that the right Visitor sends a Consultation request.
 
 ## People
 
 **Visitor**:
-A person on the website, usually an owner, manager or specialist at a small or medium-sized business, mostly in Sweden.
+A person on the website, mostly in Sweden. Every type of client is welcome (client decision 2026-12-23).
 _Avoid_: User, lead, customer
 
 **Salar**:

@@ -43,8 +43,8 @@ export default function WorkGrid({
   return (
     <ul className={`grid gap-6 sm:grid-cols-2 ${only ? '' : 'lg:grid-cols-4'} ${className}`}>
       {items.map(({ work, url, text }) => (
-        <li key={text.title} className="card-soft flex flex-col overflow-hidden">
-          <div className="aspect-[16/10] overflow-hidden border-b border-line bg-bg">
+        <li key={text.title} className="lively card-soft flex flex-col overflow-hidden">
+          <div className="shot relative aspect-[16/10] border-b border-line bg-bg">
             {/* Decorative (alt=""): the card's own title and text say what it shows. The chats fade in at the top,
                 like a conversation that goes on above. */}
             <Image
@@ -58,7 +58,7 @@ export default function WorkGrid({
           </div>
           <div className="flex flex-1 flex-col p-6">
             <p className="type-eyebrow text-secondary">{work.kind === 'website' ? t.website : t.assistant}</p>
-            <h3 className="type-h3 mt-2 text-primary">{text.title}</h3>
+            <h3 className="lively-title type-h3 mt-2 text-primary">{text.title}</h3>
             <p className="mt-2 flex-1">{text.text}</p>
             {url && (
               <a href={url} target="_blank" rel="noopener noreferrer" className="link mt-5 inline-flex min-h-11 items-center gap-2 self-start">
