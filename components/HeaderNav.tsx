@@ -272,7 +272,7 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               {accountLabel}
             </Link>
           )}
-          <Link href="/contact" className="btn-blue">
+          <Link href="/contact" className="btn-blue whitespace-nowrap">
             {labels.cta}
           </Link>
         </div>
