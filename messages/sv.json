@@ -14,6 +14,7 @@
   "nav": {
     "label": "Huvudmeny",
     "services": "Tjänster",
+    "articles": "Artiklar",
     "about": "Om oss",
     "contact": "Kontakt",
     "privacy": "Integritetspolicy",
@@ -389,6 +390,20 @@
     },
     "quote": "Fler verktyg ger inte bättre resultat. Mät resultatet i sparade timmar och kronor."
   },
+  "articles": {
+    "title": "Artiklar",
+    "lead": "Vi förklarar AI och automatisering med enkla ord och exempel från små och medelstora företag.",
+    "metaDescription": "Artiklar om AI, automatisering och AI-chattbotar för små och medelstora företag, förklarade med enkla ord.",
+    "readMore": "Läs artikeln",
+    "minutes": "{minutes} minuters läsning",
+    "published": "Publicerad {date}",
+    "updated": "Uppdaterad {date}",
+    "toc": "I den här artikeln",
+    "faqTitle": "Vanliga frågor",
+    "related": "Relaterad tjänst",
+    "more": "Fler artiklar",
+    "back": "Alla artiklar"
+  },
   "about": {
     "title": "Om oss",
     "intro": [
@@ -584,6 +599,14 @@
           "Vi använder uppgifterna bara för att hålla samtalet och svara dig. Den rättsliga grunden är åtgärder som du begär innan ett eventuellt avtal.",
           "Cal.com behandlar uppgifterna åt oss i USA. Överföringen skyddas av ramverket för dataskydd mellan EU och USA och av EU:s standardavtalsklausuler.",
           "Vi raderar bokningen 12 månader efter samtalet, som med förfrågningar via formuläret. Läs mer i <calcom>Cal.coms integritetspolicy</calcom>."
+        ]
+      },
+      {
+        "title": "Besöksstatistik",
+        "body": [
+          "Vi använder Vercel Web Analytics för att se hur många som besöker webbplatsen och vilka sidor som läses.",
+          "Verktyget använder inga cookies. Besök räknas med en kod som byts ut varje dag, så vi kan inte följa dig mellan dagar.",
+          "Vi ser bara sammanlagda siffror, aldrig vem du är. Den rättsliga grunden är vårt berättigade intresse av att förbättra webbplatsen."
         ]
       }
     ]

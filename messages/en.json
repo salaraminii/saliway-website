@@ -14,6 +14,7 @@
   "nav": {
     "label": "Main menu",
     "services": "Services",
+    "articles": "Articles",
     "about": "About us",
     "contact": "Contact",
     "privacy": "Privacy policy",
@@ -389,6 +390,20 @@
     },
     "quote": "More tools do not give more results. Measure results in hours and money saved."
   },
+  "articles": {
+    "title": "Articles",
+    "lead": "We explain AI and automation in plain words, with examples from small and medium-sized businesses.",
+    "metaDescription": "Articles about AI, automation and AI chatbots for small and medium-sized businesses, explained in plain words.",
+    "readMore": "Read the article",
+    "minutes": "{minutes} min read",
+    "published": "Published {date}",
+    "updated": "Updated {date}",
+    "toc": "In this article",
+    "faqTitle": "Common questions",
+    "related": "Related service",
+    "more": "More articles",
+    "back": "All articles"
+  },
   "about": {
     "title": "About us",
     "intro": [
@@ -584,6 +599,14 @@
           "We use the data only to hold the call and to reply to you. The legal basis is steps that you ask for before a possible agreement.",
           "Cal.com processes the data for us in the USA. The transfer is protected by the EU-U.S. Data Privacy Framework and the EU Standard Contractual Clauses.",
           "We delete the booking 12 months after the call, the same as form requests. Read more in <calcom>Cal.com’s privacy policy</calcom>."
+        ]
+      },
+      {
+        "title": "Visitor statistics",
+        "body": [
+          "We use Vercel Web Analytics to see how many people visit the website and which pages they read.",
+          "The tool uses no cookies. Visits are counted with a code that changes every day, so we cannot follow you from day to day.",
+          "We only see combined numbers, never who you are. The legal basis is our legitimate interest in improving the website."
         ]
       }
     ]

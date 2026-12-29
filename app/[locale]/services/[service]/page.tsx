@@ -111,7 +111,7 @@ export default async function ServicePageView({ params }: Props) {
               </div>
             </dl>
 
-            {/* Starting price and delivery time (client decision 2026-12-22), and the free first call. */}
+            {/* Starting price (client decision 2026-12-22, no delivery time since 2026-12-22) and the free first call. */}
             <div className="card-soft flex flex-col justify-between gap-6 p-6 lg:p-8">
               <div>
                 <h2 className="type-h3 text-primary">{t('priceTitle')}</h2>

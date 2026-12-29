@@ -6,6 +6,7 @@ import { SERVICE_PAGES, type AppPathname } from '@/i18n/routing';
 import { ExternalLink, Mail, MapPin } from 'lucide-react';
 import { jobsEnabled } from '@/lib/jobs/config';
 import { CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
+import { visibleArticles } from '@/lib/articles/content';
 
 const linkClass = 'link-on-dark inline-flex min-h-11 items-center gap-1';
 
@@ -35,6 +36,8 @@ export default async function SiteFooter() {
 
   const company: { href: AppPathname; label: string }[] = [
     { href: '/how-it-works', label: home('how.title') },
+    // Articles (client decision 2026-12-29), once an approved article exists.
+    ...(visibleArticles().length ? [{ href: '/articles' as AppPathname, label: nav('articles') }] : []),
     { href: '/about', label: nav('about') },
     { href: '/privacy', label: nav('privacy') },
   ];

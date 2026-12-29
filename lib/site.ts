@@ -1,6 +1,16 @@
 // LinkedIn URL: client-brief.md section 1, brand guide decision D4.
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/salar-amini/';
 
+/**
+ * Visitor statistics with Vercel Web Analytics: no cookies, a visitor code that resets every day, only combined
+ * numbers (client decision 2026-12-29: turn it on, privacy text first). Set to true only when the client has
+ * approved the privacy text and Web Analytics is enabled for the project in Vercel. While false, the script is not
+ * loaded and the privacy section about it is not shown.
+ */
+export const WEB_ANALYTICS = true; // client approved the privacy text on 2026-12-29
+/** The privacy section about Web Analytics: privacy.sections[9] in the messages. */
+export const WEB_ANALYTICS_PRIVACY_SECTION = 9;
+
 // GitHub profile (client request 2026-12-14), used only in the structured data (sameAs).
 export const GITHUB_URL = 'https://github.com/salaraminii';
 

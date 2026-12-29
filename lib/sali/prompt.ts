@@ -3,10 +3,14 @@
 import sv from '@/messages/sv.json';
 import en from '@/messages/en.json';
 import { jobsEnabled } from '@/lib/jobs/config';
+import { WEB_ANALYTICS, WEB_ANALYTICS_PRIVACY_SECTION } from '@/lib/site';
 
 // Website texts Sali may answer from. UI labels, SEO texts and the chat's own texts are left out.
 const KNOWLEDGE_SECTIONS = ['common', 'home', 'steps', 'services', 'about', 'cta', 'contact', 'privacy'] as const;
-const SKIP = /^(common\.(skipToContent|linkedin)|contact\.form|about\.photoAlt)/;
+// The privacy section about visitor statistics is left out while Web Analytics is off (lib/site.ts).
+const SKIP = new RegExp(
+  `^(common\\.(skipToContent|linkedin)|contact\\.form|about\\.photoAlt${WEB_ANALYTICS ? '' : `|privacy\\.sections\\.${WEB_ANALYTICS_PRIVACY_SECTION}\\.`})`,
+);
 
 function flatten(value: unknown, prefix: string, out: string[]) {
   if (typeof value === 'string') {

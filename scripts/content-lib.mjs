@@ -1,10 +1,27 @@
 // Shared helpers for the content scripts. No dependencies.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const LOCALES = ['sv', 'en'];
+
+/**
+ * The article list (lib/articles/registry.ts). Node reads the TypeScript file directly; its note that package.json
+ * has no "type" is hidden, because the file is meant for Next.js too.
+ */
+export async function loadArticles() {
+  const emit = process.emitWarning;
+  process.emitWarning = (warning, ...rest) => {
+    if (String(rest[0]?.code ?? rest[1] ?? '').includes('MODULE_TYPELESS_PACKAGE_JSON')) return;
+    emit.call(process, warning, ...rest);
+  };
+  try {
+    return (await import(pathToFileURL(join(ROOT, 'lib/articles/registry.ts')).href)).ARTICLES;
+  } finally {
+    process.emitWarning = emit;
+  }
+}
 
 export const read = (rel) => readFileSync(join(ROOT, rel), 'utf8');
 export const readJson = (rel) => JSON.parse(read(rel));

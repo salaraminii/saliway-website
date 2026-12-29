@@ -1,7 +1,7 @@
 // Builds content/drafts-for-approval.md from content/drafts.json and the message files.
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, LOCALES, loadMessages, loadDrafts, keyMatches } from './content-lib.mjs';
+import { ROOT, LOCALES, loadMessages, loadDrafts, keyMatches, loadArticles } from './content-lib.mjs';
 
 const messages = loadMessages();
 const drafts = loadDrafts();
@@ -45,6 +45,18 @@ for (const d of drafts.items) {
     }
     lines.push('');
   }
+}
+
+// Articles (client decision 2026-12-29): the whole text is in content/articles/<id>.<lang>.md.
+const ARTICLES = await loadArticles();
+lines.push('## articles (whole texts)', '');
+for (const a of ARTICLES) {
+  total++;
+  if (!a.approved) open++;
+  lines.push(`### \`${a.id}\` ${a.approved ? '— approved' : '— waiting for approval'}`, '');
+  lines.push(`Why: ${a.basis}`, '');
+  for (const lang of LOCALES) lines.push(`- ${label[lang]}: content/articles/${a.id}.${lang}.md (/${lang}/${lang === 'sv' ? 'artiklar' : 'articles'}/${a.slug[lang]})`);
+  lines.push('');
 }
 
 lines.splice(8, 0, `Status: ${open} of ${total} items are waiting for approval.`, '');

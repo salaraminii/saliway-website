@@ -2,6 +2,7 @@ import en from '@/messages/en.json';
 import sv from '@/messages/sv.json';
 import { PAGES, SERVICE_PAGES, type AppLocale, type AppPathname } from '@/i18n/routing';
 import { absoluteUrl } from '@/lib/metadata';
+import { loadArticle, visibleArticles } from '@/lib/articles/content';
 import { BOOKING_URL, CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, TELEGRAM_URL, WORK_LINKS } from '@/lib/site';
 
 // /llms.txt (llmstxt.org): a short plain-text summary of Saliway for AI answer engines (client request 2026-12-14).
@@ -28,6 +29,8 @@ function pageName(m: Messages, href: AppPathname): string {
       return m.nav.contact;
     case '/privacy':
       return m.nav.privacy;
+    case '/articles':
+      return m.articles.title;
     default:
       return services[SERVICE_PAGES.indexOf(href as (typeof SERVICE_PAGES)[number])].title;
   }
@@ -44,6 +47,9 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
     `- Telegram: ${TELEGRAM_URL}`,
   ].filter((line): line is string => line !== null);
 
+  // Approved articles (client decision 2026-12-29), newest first.
+  const articles = visibleArticles().map((a) => ({ href: `/articles/${a.id}` as AppPathname, article: loadArticle(a, locale) }));
+
   return [
     m.llms.area,
     m.llms.languages,
@@ -58,6 +64,9 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
     ),
     m.services.priceText,
     '',
+    ...(articles.length
+      ? [`${h} ${m.articles.title}`, '', ...articles.map(({ href, article }) => `- [${article.title}](${absoluteUrl(locale, href)}): ${article.description}`), '']
+      : []),
     `${h} ${m.home.how.title}`,
     '',
     ...m.steps.items.map((s, i) => `${i + 1}. ${s.title}: ${s.text}`),
@@ -76,6 +85,7 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
     `${h} ${m.llms.pagesTitle}`,
     '',
     ...PAGES.map((href) => `- [${pageName(m, href)}](${absoluteUrl(locale, href)})`),
+    ...(articles.length ? [`- [${m.articles.title}](${absoluteUrl(locale, '/articles')})`] : []),
   ];
 }
 

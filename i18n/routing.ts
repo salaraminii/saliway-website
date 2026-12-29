@@ -1,4 +1,10 @@
 import { defineRouting } from 'next-intl/routing';
+import { ARTICLES, type ArticleId } from '@/lib/articles/registry';
+
+/** One address per article and language, from lib/articles/registry.ts (client decision 2026-12-29). */
+const ARTICLE_PATHNAMES = Object.fromEntries(
+  ARTICLES.map((a) => [`/articles/${a.id}`, { sv: `/artiklar/${a.slug.sv}`, en: `/articles/${a.slug.en}` }]),
+) as Record<`/articles/${ArticleId}`, { sv: string; en: string }>;
 
 // Swedish is the default language. English is the second language.
 // brand guide, section 11: the root "/" redirects to "/sv".
@@ -37,6 +43,9 @@ export const routing = defineRouting({
     '/account': { sv: '/konto', en: '/account' },
     '/account/sign-in': { sv: '/konto/logga-in', en: '/account/sign-in' },
     '/account/sign-up': { sv: '/konto/skapa', en: '/account/sign-up' },
+    // Articles (client decision 2026-12-29). The page exists only when an approved article exists.
+    '/articles': { sv: '/artiklar', en: '/articles' },
+    ...ARTICLE_PATHNAMES,
   },
 });
 

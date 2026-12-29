@@ -2,7 +2,7 @@ import type { AppLocale, AppPathname } from '@/i18n/routing';
 import en from '@/messages/en.json';
 import sv from '@/messages/sv.json';
 import { absoluteUrl } from './metadata';
-import { pageInfo } from './pages';
+import { pageInfo, type PageInfo } from './pages';
 import { LICENSES, PHOTO_CREDITS } from './photo-credits';
 import { PHOTOS, type PhotoName } from './photos';
 import { CONTACT_EMAIL, CONTACT_PHONE, GITHUB_URL, LINKEDIN_URL, siteHref } from './site';
@@ -49,6 +49,8 @@ export function pageGraph({
   description,
   crumbs = [],
   parts = [],
+  info: own,
+  image,
 }: {
   locale: AppLocale;
   href: AppPathname;
@@ -57,9 +59,13 @@ export function pageGraph({
   /** The path from the home page to this page, without the home page. */
   crumbs?: { name: string; href: AppPathname }[];
   parts?: Json[];
+  /** Pages without an entry in lib/pages.ts (the articles): their own date and kind of page. */
+  info?: Partial<Omit<PageInfo, 'photo'>>;
+  /** Pages without a photo (the articles): the address of their own share image. */
+  image?: string;
 }): Json {
   const url = absoluteUrl(locale, href);
-  const info = pageInfo(href);
+  const info = { ...pageInfo(href), ...own };
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -74,7 +80,7 @@ export function pageGraph({
         isPartOf: { '@type': 'WebSite', '@id': WEBSITE_ID, name: 'Saliway', url: absoluteUrl(locale, '/') },
         about: { '@id': ORGANIZATION_ID },
         publisher: saliway(locale),
-        primaryImageOfPage: photo(locale, info.photo),
+        primaryImageOfPage: image ? { '@type': 'ImageObject', contentUrl: siteHref(image), width: 1200, height: 630 } : photo(locale, info.photo),
         ...(crumbs.length ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
       },
       ...(crumbs.length ? [breadcrumbs(locale, url, crumbs)] : []),
@@ -201,5 +207,32 @@ export function faqJsonLd(locale: AppLocale, href: AppPathname, items: { q: stri
     inLanguage: locale,
     isPartOf: { '@id': `${absoluteUrl(locale, href)}#webpage` },
     mainEntity: items.map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+  };
+}
+
+/** One article (client decision 2026-12-29), as a part of pageGraph. Salar is the author, Saliway the publisher. */
+export function articleJsonLd(input: {
+  locale: AppLocale;
+  href: AppPathname;
+  title: string;
+  description: string;
+  published: string;
+  updated?: string;
+  image: string;
+}): Json {
+  const url = absoluteUrl(input.locale, input.href);
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#article`,
+    headline: input.title,
+    description: input.description,
+    url,
+    mainEntityOfPage: { '@id': `${url}#webpage` },
+    inLanguage: input.locale,
+    datePublished: input.published,
+    dateModified: input.updated ?? input.published,
+    image: siteHref(input.image),
+    author: { '@type': 'Person', '@id': FOUNDER_ID, name: 'Salar Amini', url: absoluteUrl(input.locale, '/about'), sameAs: [LINKEDIN_URL] },
+    publisher: { ...saliway(input.locale), logo: { '@type': 'ImageObject', url: siteHref('/brand/saliway-icon-512.png'), width: 512, height: 512 } },
   };
 }

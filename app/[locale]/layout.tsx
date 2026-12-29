@@ -5,13 +5,14 @@ import { Inter } from 'next/font/google';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { getSiteUrl, isIndexable } from '@/lib/site';
+import { WEB_ANALYTICS, getSiteUrl, isIndexable } from '@/lib/site';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ChatWidget from '@/components/ChatWidget';
 import BackToTop from '@/components/BackToTop';
 import SamePageScroll from '@/components/SamePageScroll';
 import LanguageScroll from '@/components/LanguageScroll';
+import { Analytics } from '@vercel/analytics/next';
 import '../globals.css';
 
 // Brand guide 10.2: Inter only, loaded by next/font (no runtime CDN).
@@ -102,6 +103,8 @@ export default async function LocaleLayout({ children, params }: Props) {
           <LanguageScroll />
           <ChatWidget labels={(await getMessages()).chat} locale={locale} bookLabel={common('ctaPrimary')} />
         </NextIntlClientProvider>
+        {/* Visitor statistics (lib/site.ts, WEB_ANALYTICS): only on Vercel, where the script exists. */}
+        {WEB_ANALYTICS && process.env.VERCEL === '1' && <Analytics />}
       </body>
     </html>
   );

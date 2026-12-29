@@ -3,7 +3,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { BOOKING_PRIVACY_URL, LINKEDIN_URL } from '@/lib/site';
+import { BOOKING_PRIVACY_URL, LINKEDIN_URL, WEB_ANALYTICS, WEB_ANALYTICS_PRIVACY_SECTION } from '@/lib/site';
 import { JsonLd, pageGraph } from '@/lib/jsonld';
 import { jobsEnabled } from '@/lib/jobs/config';
 
@@ -61,8 +61,12 @@ export default async function PrivacyPage({ params }: Props) {
   const meta = await getTranslations('meta');
   type Section = { title: string; body: string[] };
   const { jobs, account } = await getMessages();
+  // The section about visitor statistics is shown only while Web Analytics is on (lib/site.ts).
   // The sections about Job matching and accounts are shown only while the service is open.
-  const sections = [...(t.raw('sections') as Section[]), ...(jobsEnabled() ? [jobs.privacy, account.privacy] : [])];
+  const sections = [
+    ...(t.raw('sections') as Section[]).filter((_, i) => WEB_ANALYTICS || i !== WEB_ANALYTICS_PRIVACY_SECTION),
+    ...(jobsEnabled() ? [jobs.privacy, account.privacy] : []),
+  ];
 
   return (
     <section className="bg-bg">

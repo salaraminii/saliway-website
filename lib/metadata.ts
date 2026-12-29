@@ -39,10 +39,15 @@ type PageMetaInput = {
   title?: string;
   absoluteTitle?: string;
   description: string;
+  /** Article pages: dates and author for og:type article (client decision 2026-12-29). */
+  article?: { published: string; modified?: string; author: string };
+  /** Own share image, for example an article's (app/[locale]/articles/[article]/opengraph-image.tsx). */
+  image?: { url: string; width: number; height: number; alt: string };
 };
 
-export function pageMetadata({ locale, href, title, absoluteTitle, description }: PageMetaInput): Metadata {
+export function pageMetadata({ locale, href, title, absoluteTitle, description, article, image }: PageMetaInput): Metadata {
   const fullTitle = absoluteTitle ?? `${title} | ${BRAND}`;
+  const images = [image ?? shareImage(locale, href)];
   return {
     title: absoluteTitle ? { absolute: absoluteTitle } : title,
     description,
@@ -51,20 +56,22 @@ export function pageMetadata({ locale, href, title, absoluteTitle, description }
       languages: languageAlternates(href),
     },
     openGraph: {
-      type: 'website',
+      ...(article
+        ? { type: 'article', publishedTime: article.published, modifiedTime: article.modified ?? article.published, authors: [article.author] }
+        : { type: 'website' }),
       siteName: BRAND,
       title: fullTitle,
       description,
       url: absoluteUrl(locale, href),
       locale: OG_LOCALE[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
-      images: [shareImage(locale, href)],
+      images,
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [shareImage(locale, href)],
+      images,
     },
   };
 }

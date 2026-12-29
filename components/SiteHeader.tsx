@@ -3,6 +3,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import HeaderNav from './HeaderNav';
 import { Link } from '@/i18n/navigation';
 import { jobsEnabled } from '@/lib/jobs/config';
+import { visibleArticles } from '@/lib/articles/content';
 
 // Brand guide 9.1: white, 1 px bottom border, sticky. Optional 4 px orange top line (brand guide 6).
 export default async function SiteHeader() {
@@ -47,6 +48,8 @@ export default async function SiteHeader() {
             jobs: jobsEnabled() ? { name: promo.name, badge: promo.badge } : null,
             account: jobsEnabled() ? account.nav : null,
             how: home('how.title'),
+            // Only when an approved article exists (client decision 2026-12-29).
+            articles: visibleArticles().length ? nav('articles') : undefined,
           }}
         />
       </div>

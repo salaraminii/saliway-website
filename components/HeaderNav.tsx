@@ -25,6 +25,8 @@ type Labels = {
   account: { signIn: string; account: string } | null;
   /** "How it works": its own page (client request 2026-12-12). */
   how: string;
+  /** "Articles" (client decision 2026-12-29). Missing until an approved article exists. */
+  articles?: string;
 };
 
 const ITEMS: { href: AppPathname; key: 'services' | 'about' | 'contact' }[] = [
@@ -108,9 +110,12 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
 
   const close = () => setOpen(false);
   // Desktop: a short blue bar under the current menu item, on the bottom edge of the header (client mock-up, 2026-12-12).
+  // whitespace-nowrap: with "Articles" the menu has five items, so no item may wrap at 1024 px (2026-12-29).
   const bar =
-    "relative after:absolute after:inset-x-0 after:-bottom-4 after:h-[3px] after:rounded-full after:bg-secondary after:opacity-0 after:content-['']";
+    "relative whitespace-nowrap after:absolute after:inset-x-0 after:-bottom-4 after:h-[3px] after:rounded-full after:bg-secondary after:opacity-0 after:content-['']";
   const current = (href: AppPathname) => (pathname === href ? 'page' : undefined);
+  // The Articles item is also current on an article.
+  const articlesCurrent = pathname === '/articles' || pathname.startsWith('/articles/') ? 'page' : undefined;
 
   // Language switch keeps the visitor on the same page (brand guide 11).
   const languageLink = (className: string) => (
@@ -135,7 +140,8 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
       {/* Desktop (client mock-up 3, 2026-12-12): links in the middle with a Services menu,
           the language switch as a small pill and "Book a call" as a solid blue button on the right. */}
       <nav aria-label={labels.nav} className="hidden flex-1 items-center lg:flex">
-        <ul className="mx-auto flex items-center gap-5 whitespace-nowrap xl:gap-9">
+        {/* Smaller gaps between 1024 and 1280 px, so the menu items fit next to the logo and the buttons. */}
+        <ul className="mx-auto flex items-center gap-4 whitespace-nowrap xl:gap-9">
           <li
             ref={servicesRef}
             className="relative"
@@ -212,6 +218,17 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
               {labels.how}
             </Link>
           </li>
+          {labels.articles && (
+            <li>
+              <Link
+                href="/articles"
+                aria-current={articlesCurrent}
+                className={`${bar} inline-flex min-h-11 items-center font-medium text-ink transition-colors hover:text-secondary aria-[current=page]:text-secondary aria-[current=page]:after:opacity-100`}
+              >
+                {labels.articles}
+              </Link>
+            </li>
+          )}
           {ITEMS.filter((item) => item.key !== 'services').map((item) => (
             <li key={item.href}>
               <Link
@@ -322,6 +339,18 @@ export default function HeaderNav({ labels }: { labels: Labels }) {
                       className="type-h3 flex min-h-14 items-center text-primary aria-[current=page]:text-secondary"
                     >
                       {labels.how}
+                    </Link>
+                  </li>
+                )}
+                {item.key === 'services' && labels.articles && (
+                  <li className="border-b border-line">
+                    <Link
+                      href="/articles"
+                      aria-current={articlesCurrent}
+                      onClick={close}
+                      className="type-h3 flex min-h-14 items-center text-primary aria-[current=page]:text-secondary"
+                    >
+                      {labels.articles}
                     </Link>
                   </li>
                 )}
