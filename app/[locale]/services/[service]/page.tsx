@@ -22,8 +22,8 @@ type Props = { params: Promise<{ locale: AppLocale; service: string }> };
 type Service = { title: string; summary: string; forWhom: string; gets: string; steps: string[]; faq: FaqItem[] };
 type Price = { short: string; long: string };
 
-/** The real examples (Sali, Culture Connect Academy) are chatbots, so they belong to AI chatbot (client decision
-    2026-12-22); our websites belong to website design. */
+/** The real examples (Sewa and the client cases) are on AI chatbot (client decisions 2026-12-22 and 2027-01-02);
+    our websites are on website design. */
 const EXAMPLE_SERVICE = '/services/chatbot';
 /** Training and handover has no price of its own: it is included in AI automation and AI chatbot (2026-12-22). */
 const INCLUDED_SERVICE = '/services/training';
@@ -154,7 +154,7 @@ export default async function ServicePageView({ params }: Props) {
         </div>
       </section>
 
-      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={examples} chats={messages.demo.chats} className="bg-white" />}
+      {SERVICE_PAGES[i] === EXAMPLE_SERVICE && <ExampleCase t={examples} chats={messages.demo.chats} chatsNote={messages.demo.chatsNote} className="bg-white" />}
 
       {/* Websites we have built (client message 2026-12-14) */}
       {SERVICE_PAGES[i] === WEBSITE_SERVICE && (
@@ -163,7 +163,7 @@ export default async function ServicePageView({ params }: Props) {
             <h2 id="work-title" className="type-h2 text-primary">
               {work.title}
             </h2>
-            <WorkGrid t={work} newTab={contact('form.newTab')} only="website" className="mt-10 max-w-4xl" />
+            <WorkGrid t={work} examples={examples} newTab={contact('form.newTab')} only="website" className="mt-10 max-w-4xl" />
           </div>
         </section>
       )}

@@ -107,13 +107,15 @@ export default async function SiteFooter() {
               <MapPin size={16} strokeWidth={2} className="shrink-0" aria-hidden />
               {contact('info.location')}
             </li>
-            <li>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
-                {common('linkedin')}
-                <span className="sr-only"> {newTab}</span>
-                <ExternalLink size={14} strokeWidth={2} aria-hidden />
-              </a>
-            </li>
+            {LINKEDIN_URL && (
+              <li>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  {common('linkedin')}
+                  <span className="sr-only"> {newTab}</span>
+                  <ExternalLink size={14} strokeWidth={2} aria-hidden />
+                </a>
+              </li>
+            )}
             <li>
               <a href={TELEGRAM_URL} className={linkClass}>
                 {t('telegram')}

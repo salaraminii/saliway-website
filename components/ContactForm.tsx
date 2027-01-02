@@ -30,30 +30,29 @@ export type ContactFormLabels = {
   successTitle: string;
   successText: string;
   failedText: string;
-  failedLinkedin: string;
+  failedEmail: string;
 };
 
-type Props = { labels: ContactFormLabels; locale: string; linkedinUrl: string; replyNote: string };
+type Props = { labels: ContactFormLabels; locale: string; contactEmail: string | null; replyNote: string };
 
 const FOCUS_ORDER: FieldName[] = ['name', 'email', 'company', 'message', 'consent'];
 
-/** Turns "text <link>LinkedIn</link> text" into text with a real link. */
-function withLink(text: string, href: string, newTab: string): ReactNode {
+/** Turns "text <link>email</link> text" into text with a real link. */
+function withLink(text: string, href: string): ReactNode {
   const match = text.match(/^(.*)<link>(.*)<\/link>(.*)$/);
   if (!match) return text;
   return (
     <>
       {match[1]}
-      <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+      <a href={href} className="link">
         {match[2]}
-        <span className="sr-only"> {newTab}</span>
       </a>
       {match[3]}
     </>
   );
 }
 
-export default function ContactForm({ labels, locale, linkedinUrl, replyNote }: Props) {
+export default function ContactForm({ labels, locale, contactEmail, replyNote }: Props) {
   const [state, dispatch, pending] = useActionState(submitConsultation, initialFormState);
   const [values, setValues] = useState({ name: '', email: '', company: '', companySize: '', message: '' });
   const [consent, setConsent] = useState(false);
@@ -283,7 +282,7 @@ export default function ContactForm({ labels, locale, linkedinUrl, replyNote }: 
             <CircleAlert size={20} strokeWidth={2} className="mt-0.5 shrink-0" aria-hidden />
             <span>{labels.failedText}</span>
           </p>
-          <p className="mt-2">{withLink(labels.failedLinkedin, linkedinUrl, labels.newTab)}</p>
+          {contactEmail && <p className="mt-2">{withLink(labels.failedEmail, `mailto:${contactEmail}`)}</p>}
         </div>
       )}
 

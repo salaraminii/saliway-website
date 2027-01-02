@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { ExternalLink } from 'lucide-react';
 import { WORK_LINKS } from '@/lib/site';
+import { CaseParts, WORK_CASES } from './CaseParts';
+import type { ExampleTexts } from './ExampleCase';
 
 export type WorkTexts = {
   title: string;
@@ -30,19 +32,21 @@ const WORK: Work[] = [
 /** Cards for our real work: a picture, the kind (website or AI assistant), the name, one line and a link. */
 export default function WorkGrid({
   t,
+  examples,
   newTab,
   only,
   className = '',
 }: {
   t: WorkTexts;
+  examples: ExampleTexts;
   newTab: string;
   only?: Work['kind'];
   className?: string;
 }) {
-  const items = WORK.map((work, i) => ({ work, url: WORK_LINKS[i], text: t.items[i] })).filter(({ work }) => !only || work.kind === only);
+  const items = WORK.map((work, i) => ({ work, url: WORK_LINKS[i], text: t.items[i], example: examples.items[WORK_CASES[i]] })).filter(({ work }) => !only || work.kind === only);
   return (
     <ul className={`grid gap-6 sm:grid-cols-2 ${only ? '' : 'lg:grid-cols-4'} ${className}`}>
-      {items.map(({ work, url, text }) => (
+      {items.map(({ work, url, text, example }) => (
         <li key={text.title} className="lively card-soft flex flex-col overflow-hidden">
           <div className="shot relative aspect-[16/10] border-b border-line bg-bg">
             {/* Decorative (alt=""): the card's own title and text say what it shows. The chats fade in at the top,
@@ -58,8 +62,8 @@ export default function WorkGrid({
           </div>
           <div className="flex flex-1 flex-col p-6">
             <p className="type-eyebrow text-secondary">{work.kind === 'website' ? t.website : t.assistant}</p>
-            <h3 className="lively-title type-h3 mt-2 text-primary">{text.title}</h3>
-            <p className="mt-2 flex-1">{text.text}</p>
+            <h3 className="lively-title type-h3 mt-2 text-primary">{example?.title ?? text.title}</h3>
+            {example ? <CaseParts t={examples} item={example} className="mt-3 flex-1" /> : <p className="mt-2 flex-1">{text.text}</p>}
             {url && (
               <a href={url} target="_blank" rel="noopener noreferrer" className="link mt-5 inline-flex min-h-11 items-center gap-2 self-start">
                 {work.kind === 'website' ? t.visit : t.open}

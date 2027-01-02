@@ -1,5 +1,6 @@
-// LinkedIn URL: client-brief.md section 1, brand guide decision D4.
-export const LINKEDIN_URL = 'https://www.linkedin.com/in/salar-amini/';
+// Saliway's own LinkedIn page. null = the link is hidden everywhere (client decision 2027-01-02: no links to personal
+// profiles; the company page comes later).
+export const LINKEDIN_URL: string | null = null;
 
 /**
  * Visitor statistics with Vercel Web Analytics: no cookies, a visitor code that resets every day, only combined
@@ -11,15 +12,12 @@ export const WEB_ANALYTICS = true; // client approved the privacy text on 2026-1
 /** The privacy section about Web Analytics: privacy.sections[9] in the messages. */
 export const WEB_ANALYTICS_PRIVACY_SECTION = 9;
 
-// GitHub profile (client request 2026-12-14), used only in the structured data (sameAs).
-export const GITHUB_URL = 'https://github.com/salaraminii';
-
-// Sali in Telegram (GLOSSARY.md), the bot @Saliway_bot.
+// Sewa in Telegram (GLOSSARY.md), the bot @Saliway_bot.
 export const TELEGRAM_URL = 'https://t.me/Saliway_bot';
 
 // Business email shown on the contact page, in the footer and in the structured data.
-// Client decision 2026-12-14: Salar's Gmail for now; change it here when there is an address on the own domain.
-export const CONTACT_EMAIL: string | null = 'salaramini1993@gmail.com';
+// Client decision 2027-01-02: the brand's Gmail for now; change it here when there is an address on the own domain.
+export const CONTACT_EMAIL: string | null = 'hello.saliway@gmail.com';
 // No phone number on the site (client decision 2026-12-14).
 export const CONTACT_PHONE: string | null = null;
 
@@ -31,7 +29,7 @@ export const BOOKING_URL: string | null = 'https://cal.com/salar-amini/30min';
 export const BOOKING_PRIVACY_URL = 'https://cal.com/privacy';
 
 /**
- * Links for our real work, in the order of home.work.items (client message 2026-12-14): two websites, Sali and the
+ * Links for our real work, in the order of home.work.items (client message 2026-12-14): two websites, Sewa and the
  * Culture Connect Academy assistant. The CCA assistant has no public link: it belongs to the customer, and every message
  * costs the customer money.
  */

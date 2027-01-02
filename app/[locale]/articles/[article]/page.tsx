@@ -13,7 +13,7 @@ import FaqList from '@/components/FaqList';
 import ServiceCard from '@/components/ServiceCard';
 import FinalCta from '@/components/FinalCta';
 
-// One article (client decision 2026-12-29): title, short description, Salar as the author, the date and reading time,
+// One article (client decision 2026-12-29): title, short description, Saliway as the author, the date and reading time,
 // "In this article", the text, the questions, the service it leads to, other articles and the call to action.
 // Only approved articles get a page (lib/articles/content.ts); any other address is a 404.
 
@@ -41,7 +41,7 @@ export async function generateMetadata({ params }: Props) {
     href: `/articles/${meta.id}`,
     title: a.title,
     description: a.description,
-    article: { published: meta.published, modified: 'updated' in meta ? (meta.updated as string) : undefined, author: common('founderName') },
+    article: { published: meta.published, modified: 'updated' in meta ? (meta.updated as string) : undefined, author: common('brand') },
     image: { url: shareImageUrl(locale, meta.id), width: 1200, height: 630, alt: a.title },
   });
 }
@@ -57,7 +57,6 @@ export default async function ArticlePage({ params }: Props) {
   const updated = 'updated' in meta ? (meta.updated as string) : undefined;
   const t = await getTranslations('articles');
   const common = await getTranslations('common');
-  const about = await getTranslations('about');
   const services = await getTranslations('services');
   const contact = await getTranslations('contact');
   const serviceIndex = SERVICE_PAGES.indexOf(meta.service as (typeof SERVICE_PAGES)[number]);
@@ -86,22 +85,21 @@ export default async function ArticlePage({ params }: Props) {
           <div className="mt-6 max-w-[48rem]">
             <h1 className="type-display text-balance text-primary">{a.title}</h1>
             <p className="type-body-lg mt-6">{a.description}</p>
-            {/* Author: Salar, the founder (client decision 2026-12-29). The text speaks as "we", as the rest of the site. */}
+            {/* Author: Saliway, one brand (client decision 2027-01-02). */}
             <div className="mt-8 flex items-center gap-4">
               <Image
-                src="/images/salar-amini.jpg"
+                src="/brand/saliway-icon.svg"
                 alt=""
-                width={1024}
-                height={1024}
-                sizes="56px"
-                className="h-14 w-14 shrink-0 rounded-full border border-line object-cover"
+                width={48}
+                height={48}
+                unoptimized
+                className="h-12 w-12 shrink-0"
               />
               <div>
                 <p className="font-semibold text-primary">
                   <Link href="/about" className="hover:text-secondary hover:underline">
-                    {common('founderName')}
+                    {common('brand')}
                   </Link>
-                  <span className="font-normal text-muted">, {about('founder.role')}</span>
                 </p>
                 <p className="type-small text-muted">{dateLine}</p>
               </div>

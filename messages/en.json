@@ -5,9 +5,7 @@
     "eyebrow": "AI automation and AI assistants",
     "ctaPrimary": "Book a call",
     "ctaSecondary": "See how it works",
-    "founderName": "Salar Amini",
     "linkedin": "LinkedIn",
-    "linkedinProfile": "Salar's profile on LinkedIn",
     "skipToContent": "Skip to content",
     "backToTop": "Back to the top of the page"
   },
@@ -46,8 +44,9 @@
     "contactDescription": "Book a free 30-minute call about where AI can save time in your business. It does not commit you to anything. After the call, you get a clear proposal.",
     "privacyDescription": "How Saliway handles your personal data from the form, the chat and the calendar. We explain what we store, why, how long, who processes it and your rights.",
     "servicesTitle": "AI services with clear starting prices",
-    "aboutTitle": "About Saliway in Örebro and its founder Salar Amini",
-    "contactTitle": "Book a free call about AI in your business"
+    "aboutTitle": "About Saliway in Örebro: AI automation and assistants",
+    "contactTitle": "Book a free call about AI in your business",
+    "articlesTitle": "Articles about AI and automation"
   },
   "home": {
     "hero": {
@@ -89,7 +88,6 @@
       "eyebrow": "About us",
       "title": "We always start with your business",
       "text": "We work with AI from the first idea to a finished solution, in clear and safe steps. You get straight answers in plain language.",
-      "founderCaption": "Salar Amini, founder of Saliway",
       "principlesTitle": "How we work",
       "principles": [
         "Clear steps: talk, find the right task, build and hand over.",
@@ -131,8 +129,8 @@
     },
     "examples": {
       "label": "Examples",
-      "title": "Two AI assistants we have built",
-      "lead": "Both are real and in use today.",
+      "title": "Three examples of our work",
+      "lead": "All of them are real and in use today.",
       "taskLabel": "The task",
       "toolsLabel": "Tools",
       "beforeLabel": "Before",
@@ -140,23 +138,30 @@
       "approveLabel": "A person approves",
       "items": [
         {
-          "title": "Sali, our own AI assistant",
-          "lead": "This is a real example. We built Sali for Saliway, and you can try it on this website.",
+          "title": "Sewa, our own AI assistant",
+          "lead": "This is a real example. We built Sewa for Saliway, and you can try it on this website.",
           "task": "Visitors have questions about our services and want to know where to start.",
           "tools": "Claude (AI), Telegram, Supabase and Vercel.",
           "before": "The visitor sent the form and waited for our reply.",
-          "after": "Sali answers at once, in Swedish or English, on the website and in Telegram.",
-          "approve": "Sali never books or sends anything by itself. The visitor checks the summary and sends the form. Then we reply.",
-          "tryText": "Try Sali: use the chat button at the bottom of the page, or open Sali in <link>Telegram</link>."
+          "after": "Sewa answers at once, in Swedish or English, on the website and in Telegram.",
+          "approve": "Sewa never books or sends anything by itself. The visitor checks the summary and sends the form. Then we reply.",
+          "tryText": "Try Sewa: use the chat button at the bottom of the page, or open Sewa in <link>Telegram</link>."
         },
         {
-          "title": "The AI assistant for Culture Connect Academy",
-          "lead": "This is a real customer example. The teachers, students and manager of Culture Connect Academy use the assistant in Telegram.",
-          "task": "Students and teachers have questions about classes, times and prices.",
-          "tools": "Claude (AI), n8n, Telegram and Google Sheets.",
-          "before": "The questions came to the academy one by one, and a person answered each one by hand.",
-          "after": "The assistant answers at once in Telegram, from the academy’s own classes, schedule and prices.",
-          "approve": "When the assistant does not know the answer, it does not guess. A person at the academy answers instead."
+          "title": "Culture Connect Academy: questions answered at once",
+          "before": "Students and teachers asked the same questions about classes, times and prices. A person answered each one by hand.",
+          "builtLabel": "What we built",
+          "built": "An AI assistant in Telegram, built with n8n, Claude and Google Sheets. It reads the academy's own classes, schedule and prices.",
+          "after": "Questions get an answer at once. When the assistant does not know, it does not guess: a person at the academy answers.",
+          "quote": ""
+        },
+        {
+          "title": "HAMED: a website that Google can find",
+          "before": "HAMED's website was hard to find on Google. It did not show well in the search results.",
+          "builtLabel": "What we did",
+          "built": "We improved the website for search engines, so that Google can read it and show it.",
+          "after": "Now the website shows up better in Google searches.",
+          "quote": ""
         }
       ]
     },
@@ -177,7 +182,7 @@
           "text": "Website for a maker of fruit concentrates and purées for the food industry."
         },
         {
-          "title": "Sali",
+          "title": "Sewa",
           "text": "Our own AI assistant. It answers questions about our services on this website and in Telegram."
         },
         {
@@ -320,7 +325,7 @@
         "faq": [
           {
             "q": "Can my website have an AI assistant?",
-            "a": "Yes. For example an assistant like Sali, which answers your visitors’ questions. You decide what it may answer."
+            "a": "Yes. For example an assistant like Sewa, which answers your visitors’ questions. You decide what it may answer."
           },
           {
             "q": "Can I see the website before it goes live?",
@@ -332,7 +337,7 @@
           },
           {
             "q": "Did you build this website?",
-            "a": "Yes. We designed and built this website ourselves, together with Sali."
+            "a": "Yes. We designed and built this website ourselves, together with Sewa."
           }
         ]
       },
@@ -357,7 +362,7 @@
           },
           {
             "q": "Have you built chatbots before?",
-            "a": "Yes. We built Sali, our own AI assistant on this website and in Telegram. We also built an AI assistant in Telegram for Culture Connect Academy."
+            "a": "Yes. We built Sewa, our own AI assistant on this website and in Telegram. We also built an AI assistant in Telegram for Culture Connect Academy."
           },
           {
             "q": "Who owns the chatbot?",
@@ -392,8 +397,8 @@
   },
   "articles": {
     "title": "Articles",
-    "lead": "We explain AI and automation in plain words, with examples from small and medium-sized businesses.",
-    "metaDescription": "Articles about AI, automation and AI chatbots for small and medium-sized businesses, explained in plain words.",
+    "lead": "We explain AI and automation in plain words, with real examples.",
+    "metaDescription": "Articles about AI, automation and AI chatbots, explained in plain words with real examples.",
     "readMore": "Read the article",
     "minutes": "{minutes} min read",
     "published": "Published {date}",
@@ -434,12 +439,12 @@
         "text": "AI is an opportunity, not a threat."
       }
     ],
-    "founder": {
-      "title": "The founder",
-      "role": "Founder of Saliway",
+    "who": {
+      "title": "Who we are",
       "text": [
-        "I'm an IT engineer, with AI automation and AI consulting as my speciality.",
-        "At Saliway, we help you see where AI brings real value to your business. Then we automate the repetitive work in a simple and safe way."
+        "Saliway is based in Örebro, Sweden. We work with AI automation, AI assistants and websites.",
+        "We have a background in IT, web design and practical measurement work in construction. So we know how real work looks, and where time is lost.",
+        "We start with one task. We build it, test it with real data and hand it over. You own all accounts and data."
       ]
     },
     "quote": "AI does not replace you or your staff. It frees time for the important work."
@@ -450,9 +455,9 @@
   },
   "contact": {
     "title": "Book a call",
-    "lead": "Tell us briefly about your business and which task takes the most time. We will contact you to book a call.",
+    "lead": "Tell us briefly about your work and which task takes the most time. We will contact you to book a call.",
     "firstCall": "The first call takes 30 minutes and is free. It does not commit you to anything. After the call, you get a clear proposal.",
-    "telegram": "You can also chat with Sali, our AI assistant, on <link>Telegram</link>.",
+    "telegram": "You can also chat with Sewa, our AI assistant, on <link>Telegram</link>.",
     "info": {
       "title": "Contact details",
       "location": "Örebro, Sweden",
@@ -489,7 +494,7 @@
       "successTitle": "Thank you! Your request has been sent.",
       "successText": "We will contact you by email.",
       "failedText": "Something went wrong and the request was not sent. Please try again in a moment.",
-      "failedLinkedin": "You can also contact us on <link>LinkedIn</link>."
+      "failedEmail": "You can also send us an <link>email</link>."
     },
     "faq": {
       "title": "Common questions",
@@ -523,8 +528,8 @@
       {
         "title": "Who is responsible for your data?",
         "body": [
-          "Saliway is responsible for the personal data that you give on this website. Saliway is run by Salar Amini in Örebro, Sweden.",
-          "You can reach us through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>."
+          "Saliway is responsible for the personal data that you give on this website. The data controller is Salar Amini (Saliway), Örebro, Sweden.",
+          "You can reach us through the <contact>contact form</contact> or by <email>email</email>."
         ]
       },
       {
@@ -566,7 +571,7 @@
           "You have the right to know which data we have about you. You can ask us to correct or delete it.",
           "You can also ask us to restrict the processing, or to get your data in a machine-readable format.",
           "You can object to Vercel processing your technical data.",
-          "You can withdraw your consent at any time. Contact us through the <contact>contact form</contact> or on <linkedin>LinkedIn</linkedin>.",
+          "You can withdraw your consent at any time. Contact us through the <contact>contact form</contact> or by <email>email</email>.",
           "If you think we handle your data wrongly, you can complain to the Swedish Authority for Privacy Protection (IMY)."
         ]
       },
@@ -577,17 +582,17 @@
         ]
       },
       {
-        "title": "The chat with Sali",
+        "title": "The chat with Sewa",
         "body": [
-          "Sali is an AI assistant, not a person. The answers are written by AI and can be wrong.",
+          "Sewa is an AI assistant, not a person. The answers are written by AI and can be wrong.",
           "When you write in the chat, your messages are sent to Anthropic, which creates the AI answers. Anthropic does not use the messages to train its AI models.",
           "We do not store the chat on the website. It exists only in your browser tab and disappears when you close the tab.",
           "Do not write sensitive personal data in the chat. The legal basis is our legitimate interest in answering your questions.",
           "To stop misuse, we count messages per IP address. The address is stored only as a hashed code and is deleted after one day.",
           "Anthropic is a company in the USA. The transfer is protected by the EU Standard Contractual Clauses in Anthropic’s data processing agreement.",
           "If you send the summary with the form, it is stored like the rest of your request.",
-          "You can also chat with Sali in Telegram. Your messages then go through Telegram, which has its own terms and privacy policy.",
-          "In Telegram, we keep the conversation and your Telegram ID in our EU database, so Sali can remember it. Everything is deleted one day after your last message.",
+          "You can also chat with Sewa in Telegram. Your messages then go through Telegram, which has its own terms and privacy policy.",
+          "In Telegram, we keep the conversation and your Telegram ID in our EU database, so Sewa can remember it. Everything is deleted one day after your last message.",
           "In Telegram, we count messages per Telegram ID in the same way as per IP address."
         ]
       },
@@ -619,7 +624,7 @@
   "footer": {
     "copyright": "© {year} Saliway",
     "company": "Company",
-    "telegram": "Sali on Telegram"
+    "telegram": "Sewa on Telegram"
   },
   "llms": {
     "area": "We are based in Örebro, Sweden. We also work remotely with clients all over Sweden.",
@@ -627,11 +632,11 @@
     "pagesTitle": "Pages"
   },
   "chat": {
-    "open": "Chat with Sali",
+    "open": "Chat with Sewa",
     "close": "Close the chat",
-    "name": "Sali",
+    "name": "Sewa",
     "role": "Saliway's AI assistant",
-    "welcome": "Hi! I'm Sali, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over.",
+    "welcome": "Hi! I'm Sewa, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over.",
     "privacyHint": "Don't write personal data here. Read more in the <link>privacy policy</link>.",
     "quick": [
       "What does Saliway do?",
@@ -640,7 +645,7 @@
     ],
     "inputLabel": "Write your message",
     "send": "Send",
-    "typing": "Sali is writing …",
+    "typing": "Sewa is writing …",
     "summaryTitle": "Summary for Saliway",
     "summaryNote": "It goes with you to the form. You can change it there before you send it.",
     "unavailable": "I can't answer right now. Book a call and we will get back to you.",
@@ -650,7 +655,7 @@
     "onlyText": "I can only read text messages. Feel free to type your question here.",
     "commandStart": "Start a new conversation",
     "about": "Saliway's AI assistant. Answers questions about AI in your business.",
-    "description": "I'm Sali, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over. Please don't write personal data here."
+    "description": "I'm Sewa, Saliway's AI assistant. I answer questions about Saliway and help you find a task that AI can take over. Please don't write personal data here."
   },
   "jobs": {
     "title": "Jobs that fit your CV",
@@ -993,7 +998,8 @@
         "question": "Sometimes we waste a lot of time searching through folders for the right information before we can even start writing a report.",
         "answer": "A good first task could be drafting the measurement report from the project numbers you already have. This is a suggestion for our first call, not a promise."
       }
-    ]
+    ],
+    "chatsNote": ""
   },
   "account": {
     "nav": {
@@ -1314,7 +1320,7 @@
     "automation": "A hand on the keyboard of a laptop. The screen shows a list.",
     "training": "One person points at a screen. Another person takes notes.",
     "website": "The Sali Foods website on a laptop.",
-    "chatbot": "A hand holds a phone with a chat with Sali, our AI assistant. Next to it, a speech bubble with a friendly face glows.",
+    "chatbot": "A hand holds a phone with a chat with Sewa, our AI assistant. Next to it, a speech bubble with a friendly face glows.",
     "talk": "Two people talk by a window.",
     "find": "A person points at one note on a wall with many notes.",
     "build": "Two people work at the same computer.",

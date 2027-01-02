@@ -11,7 +11,7 @@ Google does not lower a page because its photos are also on other websites. Such
 | `ai-automation-on-laptop.jpg` | Zac Gudakov (@zacgudakov) | https://unsplash.com/photos/LztTDLo71gc | AI automation |
 | `ai-training-for-staff.jpg` | Карина Низаметдинова (@nizametdinova) | https://unsplash.com/photos/TtAHLsnbz3o | Training and handover |
 | `website-design-sali-foods.jpg` | James McKinven (@jmckinven) | https://unsplash.com/photos/B3FwR-Hf9w8 | Website design. The screen shows our own work, Sali Foods |
-| `ai-chatbot-sali-on-phone.jpg` | Ice Family (@ice_family) | https://unsplash.com/photos/fckPJQ8b6Ec | AI chatbot. The screen shows a real chat with Sali. `-tall` is another crop for the narrow frame on the home page |
+| `ai-chatbot-sali-on-phone.jpg` | Ice Family (@ice_family) | https://unsplash.com/photos/fckPJQ8b6Ec | AI chatbot. The screen shows a real chat with our assistant, under its old name Sali. `-tall` is another crop for the narrow frame on the home page |
 | `first-call-by-the-window.jpg` | Christian Agbede (@chriscreations__) | https://unsplash.com/photos/fhTc9n1FHMM | Step 1 and Contact |
 | `find-the-right-ai-task.jpg` | Startaê Team (@startaeteam) | https://unsplash.com/photos/7tXA8xwe4W4 | Step 2. Cut on the left, so that no face shows |
 | `build-and-test-together.jpg` | X (@disruptxn) | https://unsplash.com/photos/BVr3XaBiWLU | Step 3 |
@@ -19,16 +19,15 @@ Google does not lower a page because its photos are also on other websites. Such
 | `man-at-desk-with-three-screens.jpg` | olia danilevich | https://www.pexels.com/photo/4974916/ | Call to action at the end of the pages |
 | `receipts-and-papers.jpg` | Camilo Rueda López (@kozumel) | https://unsplash.com/photos/3CLPBgNuX40 | Services, quote |
 | `hands-at-work-on-a-lathe.jpg` | Rebekah Blocker (@rebekahblocker) | https://unsplash.com/photos/yR6495ad5Y4 | About, quote |
-| `people-in-blue-light.jpg` | Martin (@tintinburgh) | https://unsplash.com/photos/_GZqrVAFpAY | About, top |
+| `people-in-blue-light.jpg` | Martin (@tintinburgh) | https://unsplash.com/photos/_GZqrVAFpAY | About, top. Home, next to our honesty promise |
 
 ## Changes to the photos
 
 - Size: at most 2600 x 1733 pixels, sRGB, JPEG quality 86. `next/image` makes the smaller AVIF and WebP files.
 - One grade for all: a black point, then the darkest tone becomes the brand navy (`out = navy + (255 - navy) * in`), and greens are calmer.
 - `website-design-sali-foods.jpg`: our website for Sali Foods is on the screen, and the name of the maker of the laptop is removed.
-- `ai-chatbot-sali-on-phone.jpg`: a real question and answer from Sali is on the screen. The light symbol (a speech bubble with a face) is our own drawing, and the blue is the brand blue.
+- `ai-chatbot-sali-on-phone.jpg`: a real question and answer from our assistant is on the screen, with its old name Sali (Sewa since 2027-01-02). The light symbol (a speech bubble with a face) is our own drawing, and the blue is the brand blue.
 - `man-at-desk-with-three-screens.jpg`: the hair is a little lighter, the wall is darker, and the name of the maker of the laptop is removed. The man is seen from behind.
-- `salar-amini-founder-of-saliway.jpg` (in `public/images`): the founder photo with more wall on the left and right, so a wide frame does not cut the head. The person is not changed.
 
 ## Add or change a photo
 

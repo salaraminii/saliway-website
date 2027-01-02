@@ -26,9 +26,10 @@ export const ARTICLES = [
     id: 'webhook',
     slug: { sv: 'vad-ar-en-webhook', en: 'what-is-a-webhook' },
     published: '2026-12-29',
+    updated: '2027-01-02',
     service: '/services/automation',
     approved: true,
-    basis: 'First article (client decision 2026-12-29: topic "webhook"). Client approved both texts on 2026-12-29 (answer: "yes i do").',
+    basis: 'First article (client decision 2026-12-29: topic "webhook"). Client approved both texts on 2026-12-29 (answer: "yes i do"). Client request 2027-01-02: the assistant is called Sewa, and no customer size in the description.',
   },
   {
     id: 'crm',

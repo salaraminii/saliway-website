@@ -3,7 +3,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import { Link } from '@/i18n/navigation';
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
-import { BOOKING_PRIVACY_URL, LINKEDIN_URL, WEB_ANALYTICS, WEB_ANALYTICS_PRIVACY_SECTION } from '@/lib/site';
+import { BOOKING_PRIVACY_URL, CONTACT_EMAIL, WEB_ANALYTICS, WEB_ANALYTICS_PRIVACY_SECTION } from '@/lib/site';
 import { JsonLd, pageGraph } from '@/lib/jsonld';
 import { jobsEnabled } from '@/lib/jobs/config';
 
@@ -17,11 +17,11 @@ export async function generateMetadata({ params }: Props) {
 }
 
 /**
- * Turns <contact>…</contact>, <linkedin>…</linkedin> and <calcom>…</calcom> into links.
+ * Turns <contact>…</contact>, <email>…</email> and <calcom>…</calcom> into links.
  * Open facts ([[TBD: …]]) are highlighted, so they cannot be missed before launch.
  */
 function renderText(text: string, newTab: string) {
-  return text.split(/(<contact>.*?<\/contact>|<linkedin>.*?<\/linkedin>|<calcom>.*?<\/calcom>|\[\[TBD:[^\]]*\]\])/).map((part, i) => {
+  return text.split(/(<contact>.*?<\/contact>|<email>.*?<\/email>|<calcom>.*?<\/calcom>|\[\[TBD:[^\]]*\]\])/).map((part, i) => {
     const contact = part.match(/^<contact>(.*)<\/contact>$/);
     if (contact) {
       return (
@@ -30,12 +30,21 @@ function renderText(text: string, newTab: string) {
         </Link>
       );
     }
-    const linkedin = part.match(/^<linkedin>(.*)<\/linkedin>$/);
+    const email = part.match(/^<email>(.*)<\/email>$/);
+    if (email) {
+      return CONTACT_EMAIL ? (
+        <a key={i} href={`mailto:${CONTACT_EMAIL}`} className="link">
+          {email[1]}
+        </a>
+      ) : (
+        <Fragment key={i}>{email[1]}</Fragment>
+      );
+    }
     const calcom = part.match(/^<calcom>(.*)<\/calcom>$/);
-    if (linkedin || calcom) {
+    if (calcom) {
       return (
-        <a key={i} href={linkedin ? LINKEDIN_URL : BOOKING_PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="link">
-          {(linkedin ?? calcom)![1]}
+        <a key={i} href={BOOKING_PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="link">
+          {calcom[1]}
           <span className="sr-only"> {newTab}</span>
         </a>
       );

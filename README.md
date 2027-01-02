@@ -5,7 +5,7 @@
 ![Saliway home page](docs/screenshot.jpg)
 
 Saliway works with AI: automations, assistants and websites, for every type of client.
-This repository contains the company website and **Sali**, an AI assistant
+This repository contains the company website and **Sewa**, an AI assistant
 that answers visitor questions on the website and in Telegram.
 
 ## Features
@@ -14,7 +14,7 @@ that answers visitor questions on the website and in Telegram.
 - Consultation request form. The server saves each request in Supabase and
   sends an email with Resend at the same time. If one fails, the other keeps
   the request.
-- **Sali, the AI chat assistant** (Anthropic Claude API):
+- **Sewa, the AI chat assistant** (Anthropic Claude API):
   - knows only the approved website texts,
   - has cost guards: messages per conversation, per IP per day, and a monthly budget,
   - stores no conversation text on the server (only counters and hashed IPs).
@@ -78,7 +78,7 @@ More details (deploy steps, decisions, chat and Telegram setup):
 
 ## About this project
 
-Saliway is my own company. I designed and built this site and the Sali
+Saliway is my own company. I designed and built this site and the Sewa
 assistant. I used AI coding assistants (Claude, ChatGPT) to write much of
 the code. I wrote the specifications, tested each change and deployed the site.
 

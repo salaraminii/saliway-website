@@ -1,6 +1,6 @@
 ---
 title: Vad är en webhook? Enkelt förklarat med exempel
-description: En webhook låter ett system säga till ett annat när något händer. Så fungerar det, med exempel från små företag och verktyg som n8n och Make.
+description: En webhook låter ett system säga till ett annat när något händer. Så fungerar det, med exempel och verktyg som n8n och Make.
 ---
 
 > En webhook är ett automatiskt meddelande från ett system till ett annat. Det skickas direkt när något händer, till exempel när en kund betalar. Så slipper systemen fråga varandra hela tiden.
@@ -48,7 +48,7 @@ De flesta moderna webbtjänster kan skicka webhooks. Några vanliga exempel:
 - **Formulär och bokningar:** någon har fyllt i ett formulär eller bokat en tid.
 - **Chattbotar:** ett nytt meddelande har kommit in.
 
-Vi använder själva en webhook i Telegram. När någon skriver till Sali, vår AI-assistent, skickar Telegram meddelandet direkt till vår server.
+Vi använder själva en webhook i Telegram. När någon skriver till Sewa, vår AI-assistent, skickar Telegram meddelandet direkt till vår server.
 
 ## Webhook eller API: vad är skillnaden?
 

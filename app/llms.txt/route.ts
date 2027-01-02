@@ -43,7 +43,7 @@ function section(locale: AppLocale, m: Messages, h: string): string[] {
     CONTACT_PHONE ? `- ${CONTACT_PHONE}` : null,
     BOOKING_URL ? `- ${m.contact.booking.title}: ${BOOKING_URL}` : null,
     `- ${m.nav.contact}: ${absoluteUrl(locale, '/contact')}`,
-    `- ${m.common.linkedin}: ${LINKEDIN_URL}`,
+    LINKEDIN_URL ? `- ${m.common.linkedin}: ${LINKEDIN_URL}` : null,
     `- Telegram: ${TELEGRAM_URL}`,
   ].filter((line): line is string => line !== null);
 

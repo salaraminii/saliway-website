@@ -8,11 +8,19 @@ Sources of truth: `assets/client-brief.md` and `assets/saliway-brand-guide.md`.
 ## Photos, hero and position (2026-12-23)
 
 - The client asked for real photos instead of drawings, a hero that shows AI at first sight, and motion when the pointer is on a photo. He approved the preview on 2026-12-23.
-- The website and Sali do not name a type or size of customer any more (no "small and medium businesses"). Saliway works with AI for everyone.
+- The website and Sewa do not name a type or size of customer any more (no "small and medium businesses"). Saliway works with AI for everyone.
 - Hero: `HeroTitle` (the lines are in `home.hero.titleLines`), `MindPhoto` and `PointerDrift` in `components/home/`. The light on the head plays once when the page opens and again while the pointer is on the hero.
 - Photos: `lib/photos.ts` (file and crop), `components/photos/` (bands, steps, call to action), `messages/*.json` under `photos` (alt texts), `docs/PHOTOS.md` (sources).
 - Large titles use the optical size of Inter (`axes: ['opsz']` in `app/[locale]/layout.tsx`).
 - `prefers-reduced-motion` turns all of this motion off. Phones have no pointer: there the band of light runs over a photo while it scrolls past the middle of the screen (only browsers with scroll-driven animations).
+
+## One brand, and Sewa (2027-01-02)
+
+- Saliway is one brand. No founder name, photo or personal link on the site. Only the privacy policy names Salar, as the data controller (GDPR).
+- The chat assistant is called Sewa (Sali until 2027-01-02). Internal names stay: `lib/sali/`, database tables, environment variables, API routes and file names of photos.
+- `LINKEDIN_URL` in `lib/site.ts` is `null` until Saliway has its own page; then every link comes back by itself.
+- Client cases: `home.examples.items` 1 and 2. `quote` stays empty until the client has approved the words in writing.
+- After publishing: send the new `telegram.description` to BotFather (`setMyDescription`, sv and en), because it holds the assistant's name.
 
 ## Stack
 
@@ -43,8 +51,8 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 ## Decisions taken on 2026-11-15
 
 - Retention: requests are deleted 12 months after they were sent (the proposal in brief section 12). Done by a nightly job in `supabase/migrations/20261115000000_retention.sql`.
-- Privacy policy contact: the contact form and LinkedIn, because no email address is decided yet.
-- Business email (client decision 2026-12-14): Salar's Gmail, shown on the contact page, in the footer, in JSON-LD and llms.txt (`CONTACT_EMAIL` in `lib/site.ts`). No phone, no prices yet; the first call is free and 30 minutes.
+- Privacy policy contact: the contact form and the business email (LinkedIn was removed on 2027-01-02).
+- Business email (client decision 2027-01-02): `hello.saliway@gmail.com`, shown on the contact page, in the footer, in JSON-LD and llms.txt (`CONTACT_EMAIL` in `lib/site.ts`). No phone, no prices yet; the first call is free and 30 minutes.
 - Booking calendar (client wants calendar + form, 2026-12-14): set `BOOKING_URL` in `lib/site.ts`; until then the contact page shows the form only. When it is set, the privacy text needs a paragraph about the booking service.
 - Lint: `npm run lint` (ESLint 9 + eslint-config-next, added 2026-12-14).
 - Organisation number / F-skatt: not shown until the company is registered (brief section 14, question 4).
@@ -59,7 +67,7 @@ Validate → save in Supabase and email with Resend (both at the same time). If 
 3. **GitHub** – push this repository to a private repository.
 4. **Vercel** – import the repository. Set these environment variables **before the first build** (pages are static, so the site URL is read at build time):
    `NEXT_PUBLIC_SITE_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `NOTIFY_EMAIL`,
-   `ANTHROPIC_API_KEY` (Sali chat) and `CHAT_IP_SALT` (any long random text, used to hash IP addresses),
+   `ANTHROPIC_API_KEY` (Sewa chat) and `CHAT_IP_SALT` (any long random text, used to hash IP addresses),
    `TELEGRAM_BOT_TOKEN`, `TELEGRAM_WEBHOOK_SECRET`, `TELEGRAM_ADMIN_CHAT_ID` and `CRON_SECRET` (see below).
    Add the custom domain.
 5. **Site address and search engines** – `NEXT_PUBLIC_SITE_URL` is the one place for the site address (canonical, hreflang, sitemap, robots.txt, Open Graph, JSON-LD, llms.txt). Without it the code uses https://saliway-website.vercel.app (`lib/site.ts`).
@@ -96,7 +104,7 @@ Review 2026-12-23 (client request: the highest level). Rules for new code:
 - **Only our own scripts run.** `npm run build` builds twice (`scripts/build.mjs`): the first build makes the pages, then a hash of every script in the HTML goes to `proxy.ts`, which sends a Content Security Policy with each page. A new script, style, font, picture or connection from another website is blocked until `lib/security-headers.ts` allows it. Prefer to host it here.
 - Other headers for the whole site: `lib/security-headers.ts`. Report address: `/.well-known/security.txt`.
 - **Database:** only the server (service role) reads and writes. Row level security is on for every table, without policies. New tables are closed for the public keys from the first moment (`supabase/migrations/20261225000000_safe_defaults.sql`). A new table needs `grant ... to service_role` only.
-- **Limits** count the network of the visitor (`lib/client-ip.ts`), as a hash. Sali has a limit per visitor, per day for all visitors, and per month in money (`lib/sali/guards.ts`).
+- **Limits** count the network of the visitor (`lib/client-ip.ts`), as a hash. Sewa has a limit per visitor, per day for all visitors, and per month in money (`lib/sali/guards.ts`).
 - A link in an email that signs a person in works for 30 days (`lib/jobs/links.ts`).
 - Secrets are only in Vercel, marked "sensitive". The whole Git history was searched on 2026-12-23: no secrets.
 - Packages: `npm audit` had no findings on 2026-12-23. Wait some days before you take a brand new version of a package.
@@ -107,10 +115,10 @@ Review 2026-12-23 (client request: the highest level). Rules for new code:
 - Privacy policy checked by someone who knows GDPR.
 - Still open with the client: domain.
 
-## Sali, the chat assistant
+## Sewa, the chat assistant
 
 - Words: see `GLOSSARY.md`. Code: `app/api/chat/route.ts`, `lib/sali/`, `components/ChatWidget.tsx`.
-- Model: Claude Haiku 5.5, effort low. Knowledge = the approved texts in `messages/*.json` (built into the system prompt in `lib/sali/prompt.ts`). New approved texts reach Sali automatically.
+- Model: Claude Haiku 5.5, effort low. Knowledge = the approved texts in `messages/*.json` (built into the system prompt in `lib/sali/prompt.ts`). New approved texts reach Sewa automatically.
 - The conversation lives only in the visitor's browser tab. The server stores numbers only: messages per hashed IP per day and the AI cost per month (`supabase/migrations/20261210000000_sali_guards.sql`).
 - Guards: 20 messages per conversation, 60 per IP per day, 10 USD per month. Also set a 10 USD monthly spend limit in the Anthropic Console.
 - "Book a call" in the chat puts the Summary for Saliway into the contact form's message field. The visitor sends it with the normal form.
@@ -119,7 +127,7 @@ Review 2026-12-23 (client request: the highest level). Rules for new code:
 ## Telegram and the Morning report
 
 - Words: see `GLOSSARY.md`. Code: `app/api/telegram/route.ts`, `lib/sali/telegram-store.ts`, `lib/telegram.ts`, `lib/report.ts`, `app/api/report/route.ts`.
-- Sali in Telegram is the bot @Saliway_bot. It uses the same model, prompt and guards as the website chat (`lib/sali/engine.ts`). Limits: 20 messages per conversation, 60 per Telegram account per day, the same 10 USD per month.
+- Sewa in Telegram is the bot @Saliway_bot. It uses the same model, prompt and guards as the website chat (`lib/sali/engine.ts`). Limits: 20 messages per conversation, 60 per Telegram account per day, the same 10 USD per month.
 - Telegram gives a bot no history, so the conversation is kept in `telegram_conversations` and deleted one day after the last message (`supabase/migrations/20261211000000_telegram_and_report.sql`). `/start` begins a new conversation.
 - "Book a call" in Telegram opens the contact page with the Summary for Saliway in the link (`?s=`); the form prefills it and removes it from the address bar.
 - Request alert: after each Consultation request, Salar gets a Telegram message **without personal data** (language and company size only). Names, emails and messages stay in the email (client decision 2026-12-11, GDPR).
@@ -142,7 +150,7 @@ Free test service (client request 2026-12-23): a person uploads a CV and gets at
 - Languages: only Swedish and English. The explanations have the language of the page where the person signed up.
 - Ads: the open JobSearch API of Arbetsförmedlingen (no key). One search per job title. Hard rules (deadline, driving licence, experience, hours, town) run before the AI. At most 40 ads per person and run go to the AI.
 - AI: Claude Haiku 5.5. Score 1-10; only 7 or higher is shown, at most five. The code accepts only ads that were sent to the AI.
-- Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sali's 10 USD), 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
+- Cost guards: 5 USD per month in `chat_spend` under the key `jobs:YYYY-MM` (apart from Sewa's 10 USD), 5 sign-ups per IP and day, 20 people (`JOBS_MAX_USERS`), and no search for people who have not opened their page for 45 days.
 - The personal link is signed (`lib/jobs/links.ts`). The code is after `#`, so it is never in a server log. It signs the person in.
 - Privacy: the CV is never stored. The AI does not get the email address. Everything is deleted with one button, after 6 months without a visit, or after 2 days if the link is never used.
 - Daily emails: only when there is a new match. They hold the jobs, why they fit, and the personal link (client request 2026-12-23). The person chooses how often: every day, once a week, or never. See "Emails".

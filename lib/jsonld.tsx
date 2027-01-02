@@ -5,17 +5,16 @@ import { absoluteUrl } from './metadata';
 import { pageInfo, type PageInfo } from './pages';
 import { LICENSES, PHOTO_CREDITS } from './photo-credits';
 import { PHOTOS, type PhotoName } from './photos';
-import { CONTACT_EMAIL, CONTACT_PHONE, GITHUB_URL, LINKEDIN_URL, siteHref } from './site';
+import { CONTACT_EMAIL, CONTACT_PHONE, LINKEDIN_URL, siteHref } from './site';
 
 // Structured data for search engines and AI answer engines (schema.org JSON-LD).
 // Real facts only, and every text comes from the same messages as the visible page, so they never differ.
 // Each page sends one graph (pageGraph): the page, its photo, the path to it, and what it is about. The parts point to
-// each other with ids, so a search engine sees one company, one founder and one website, not a new one on every page.
+// each other with ids, so a search engine sees one company and one website, not a new one on every page.
 
 type Json = Record<string, unknown>;
 
 const ORGANIZATION_ID = siteHref('/#organization');
-const FOUNDER_ID = siteHref('/#salar-amini');
 const WEBSITE_ID = siteHref('/#website');
 
 /** Renders a JSON-LD script tag. "<" is escaped so no text can close the tag. */
@@ -140,8 +139,7 @@ export function organizationJsonLd({ locale, description, services }: { locale: 
       ...(CONTACT_EMAIL ? { email: CONTACT_EMAIL } : {}),
       ...(CONTACT_PHONE ? { telephone: CONTACT_PHONE } : {}),
     },
-    sameAs: [LINKEDIN_URL, GITHUB_URL],
-    founder: { '@id': FOUNDER_ID },
+    ...(LINKEDIN_URL ? { sameAs: [LINKEDIN_URL] } : {}),
     address: { '@type': 'PostalAddress', addressLocality: 'Örebro', addressRegion: 'Örebro län', addressCountry: 'SE' },
     areaServed: [
       { '@type': 'City', name: 'Örebro' },
@@ -166,20 +164,6 @@ const offer = (locale: AppLocale, href: AppPathname, price?: number): Json => ({
   url: absoluteUrl(locale, href),
   ...(price ? { priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'SEK', valueAddedTaxIncluded: false } } : {}),
 });
-
-/** Salar Amini, the founder: home and About page. jobTitle as given by the client (2026-12-14). */
-export function founderJsonLd(locale: AppLocale, name: string): Json {
-  return {
-    '@type': 'Person',
-    '@id': FOUNDER_ID,
-    name,
-    jobTitle: 'AI Automation Specialist & AI Consultant',
-    image: siteHref('/images/salar-amini.jpg'),
-    url: absoluteUrl(locale, '/about'),
-    worksFor: saliway(locale),
-    sameAs: [LINKEDIN_URL, GITHUB_URL],
-  };
-}
 
 /** One service page. */
 export function serviceJsonLd(locale: AppLocale, { name, description, href, price }: ServiceFact): Json {
@@ -210,7 +194,7 @@ export function faqJsonLd(locale: AppLocale, href: AppPathname, items: { q: stri
   };
 }
 
-/** One article (client decision 2026-12-29), as a part of pageGraph. Salar is the author, Saliway the publisher. */
+/** One article (client decision 2026-12-29), as a part of pageGraph. Saliway is the author and the publisher (2027-01-02). */
 export function articleJsonLd(input: {
   locale: AppLocale;
   href: AppPathname;
@@ -232,7 +216,7 @@ export function articleJsonLd(input: {
     datePublished: input.published,
     dateModified: input.updated ?? input.published,
     image: siteHref(input.image),
-    author: { '@type': 'Person', '@id': FOUNDER_ID, name: 'Salar Amini', url: absoluteUrl(input.locale, '/about'), sameAs: [LINKEDIN_URL] },
+    author: saliway(input.locale),
     publisher: { ...saliway(input.locale), logo: { '@type': 'ImageObject', url: siteHref('/brand/saliway-icon-512.png'), width: 512, height: 512 } },
   };
 }

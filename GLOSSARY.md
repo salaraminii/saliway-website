@@ -9,37 +9,37 @@ A person on the website, mostly in Sweden. Every type of client is welcome (clie
 _Avoid_: User, lead, customer
 
 **Salar**:
-The founder of Saliway. Named in the third person on the website; Saliway itself speaks as "we" / "vi".
+The founder of Saliway. Not named on the website, only in the privacy policy as the data controller (client decision 2027-01-02). Saliway is one brand and speaks as "we" / "vi".
 _Avoid_: Admin, owner
 
-## Sali, the chat assistant
+## Sewa, the chat assistant
 
-**Sali**:
-The AI assistant on the website. It speaks for Saliway as its AI assistant ("we" about Saliway, "I" only about itself), never as Salar or a human, and always says it is an AI.
+**Sewa (the assistant was called Sali until 2027-01-02)**:
+The AI assistant on the website. It speaks for Saliway as its AI assistant ("we" about Saliway, "I" only about itself), never as a human, and always says it is an AI.
 _Avoid_: Chatbot, bot, agent (in visitor-facing text)
 
 **Conversation**:
-One Visitor's exchange with Sali in one browser tab. It survives page changes and ends when the tab closes; nothing of it is kept after that.
+One Visitor's exchange with Sewa in one browser tab. It survives page changes and ends when the tab closes; nothing of it is kept after that.
 _Avoid_: Session, chat, thread
 
 **AI check**:
-Sali's three short questions (what the business does, which task takes the most time, how often it repeats each week) that end in one suggested Starter task.
+Sewa's three short questions (what the business does, which task takes the most time, how often it repeats each week) that end in one suggested Starter task.
 _Avoid_: Assessment, audit, AI-kartläggning (that is the paid service)
 
 **Starter task**:
-The one repetitive task Sali suggests as a first automation after an AI check. A suggestion for the First call, not a promise.
+The one repetitive task Sewa suggests as a first automation after an AI check. A suggestion for the First call, not a promise.
 _Avoid_: Recommendation, solution
 
 **Summary for Saliway**:
-Three lines (business, problem, Starter task) that Sali writes into the booking form's message field. The Visitor sees it, may change it, and decides whether to send it.
+Three lines (business, problem, Starter task) that Sewa writes into the booking form's message field. The Visitor sees it, may change it, and decides whether to send it.
 _Avoid_: Lead summary, transcript
 
 **Telegram channel**:
-Sali in Telegram (the bot @Saliway_bot): the same Sali, guards and Summary for Saliway as on the website. "Book a call" opens the website's booking form.
+Sewa in Telegram (the bot @Saliway_bot): the same Sewa, guards and Summary for Saliway as on the website. "Book a call" opens the website's booking form.
 _Avoid_: Telegram bot (in visitor-facing text), second assistant
 
 **Approved site texts**:
-The published, client-approved texts of the website. The only source Sali answers from.
+The published, client-approved texts of the website. The only source Sewa answers from.
 _Avoid_: Knowledge base, training data
 
 ## Booking

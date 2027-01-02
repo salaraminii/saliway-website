@@ -1,17 +1,24 @@
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
+import Image from 'next/image';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import ChatExcerpt, { type ChatTexts } from '@/components/ChatExcerpt';
+import ChatExcerpt, { ChatNote, type ChatTexts } from '@/components/ChatExcerpt';
+import { CaseQuote } from '@/components/CaseParts';
 import { TELEGRAM_URL } from '@/lib/site';
 
 export type ExampleItem = {
   title: string;
-  lead: string;
-  task: string;
-  tools: string;
   before: string;
   after: string;
-  approve: string;
-  /** Only for Sali: how to try it. Contains <link>…</link> around the word Telegram. */
+  /** Client cases: what we did, between before and after. */
+  builtLabel?: string;
+  built?: string;
+  /** Client cases: the client's own words, after written approval. Empty = not shown. */
+  quote?: string;
+  lead?: string;
+  task?: string;
+  tools?: string;
+  approve?: string;
+  /** Only for Sewa: how to try it. Contains <link>…</link> around the word Telegram. */
   tryText?: string;
 };
 
@@ -27,10 +34,10 @@ export type ExampleTexts = {
   items: ExampleItem[];
 };
 
-/** Index in demo.chats per example, in the order of home.examples.items: Sali, then the Culture Connect Academy assistant. */
-const CHATS = [1, 0];
+/** What shows above each example, in the order of home.examples.items: Sewa, Culture Connect Academy, HAMED. */
+const MEDIA: ({ chat: number } | { image: string })[] = [{ chat: 1 }, { chat: 0 }, { image: '/images/work/hamed.jpg' }];
 
-/** "text <link>Telegram</link> text" -> text with a link to Sali in Telegram. */
+/** "text <link>Telegram</link> text" -> text with a link to Sewa in Telegram. */
 function withTelegramLink(text: string): ReactNode {
   const match = text.match(/^(.*)<link>(.*)<\/link>(.*)$/);
   if (!match) return text;
@@ -54,12 +61,31 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+function Panel({ label, tint, children }: { label?: string; tint: string; children: ReactNode }) {
+  return (
+    <div className={`rounded-control p-5 ${tint}`}>
+      <h4 className="font-semibold text-primary">{label}</h4>
+      <p className="mt-2">{children}</p>
+    </div>
+  );
+}
+
 /**
- * Real examples, clearly labelled as such (client requests 2026-12-14): Sali and the Culture Connect Academy assistant.
- * Per example: the task, the tools, before and after, and where a person takes over. Only facts the client gave;
+ * Real examples, clearly labelled as such (client requests 2026-12-14 and 2027-01-02): Sewa, and two client cases in
+ * three short parts (before, what we did, after). Only facts the client gave;
  * no invented numbers.
  */
-export default function ExampleCase({ t, chats, className = '' }: { t: ExampleTexts; chats: ChatTexts; className?: string }) {
+export default function ExampleCase({
+  t,
+  chats,
+  chatsNote,
+  className = '',
+}: {
+  t: ExampleTexts;
+  chats: ChatTexts;
+  chatsNote: string;
+  className?: string;
+}) {
   return (
     <section id="examples" aria-labelledby="examples-title" className={className}>
       <div className="mx-auto max-w-site px-5 py-16 lg:px-8 lg:py-24">
@@ -75,37 +101,59 @@ export default function ExampleCase({ t, chats, className = '' }: { t: ExampleTe
         </div>
 
         <ul className="mt-10 grid gap-6 lg:grid-cols-2">
-          {t.items.map((item, i) => (
-            <li key={item.title} className="card-soft flex flex-col gap-6 p-3 pb-6 lg:pb-8">
-              <ChatExcerpt chat={chats[CHATS[i]]} className="min-h-[260px]" />
-              <div className="flex flex-1 flex-col gap-6 px-3 lg:px-5">
-                <div>
-                  <h3 className="type-h3 text-primary">{item.title}</h3>
-                  <p className="mt-2">{item.lead}</p>
-                </div>
-
-                <Row label={t.taskLabel}>{item.task}</Row>
-                <Row label={t.toolsLabel}>{item.tools}</Row>
-
-                {/* Before and after: side by side on tablets, one under the other in the half-width desktop card */}
-                <div className="grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-center lg:grid-cols-1">
-                  <div className="rounded-control bg-bg p-5">
-                    <h4 className="font-semibold text-primary">{t.beforeLabel}</h4>
-                    <p className="mt-2">{item.before}</p>
+          {t.items.map((item, i) => {
+            const media = MEDIA[i];
+            // A last card without a neighbour takes the whole row: the picture on the left, the text on the right.
+            const wide = i === t.items.length - 1 && i % 2 === 0;
+            const steps = [
+              { label: t.beforeLabel, text: item.before, tint: 'bg-bg' },
+              ...(item.built ? [{ label: item.builtLabel, text: item.built, tint: 'bg-bg' }] : []),
+              { label: t.afterLabel, text: item.after, tint: 'tint-sky' },
+            ];
+            return (
+              <li key={item.title} className={`card-soft flex flex-col gap-6 p-3 pb-6 lg:pb-8 ${wide ? 'lg:col-span-2 lg:flex-row lg:items-start lg:*:basis-1/2' : ''}`}>
+                {'chat' in media ? (
+                  <div>
+                    <ChatExcerpt chat={chats[media.chat]} className="min-h-[260px]" />
+                    <ChatNote text={chatsNote} className="mt-2 px-3 lg:px-5" />
                   </div>
-                  <ArrowRight size={24} strokeWidth={2} className="mx-auto rotate-90 text-secondary sm:rotate-0 lg:rotate-90" aria-hidden />
-                  <div className="tint-sky rounded-control p-5">
-                    <h4 className="font-semibold text-primary">{t.afterLabel}</h4>
-                    <p className="mt-2">{item.after}</p>
+                ) : (
+                  <div className="tint-sky rounded-card px-4 pt-4 lg:px-8 lg:pt-8">
+                    <Image src={media.image} alt="" width={1280} height={800} sizes="(min-width: 1024px) 520px, 90vw" className="aspect-[16/10] w-full rounded-t-control object-cover object-top" />
                   </div>
+                )}
+                <div className="flex flex-1 flex-col gap-6 px-3 lg:px-5">
+                  <div>
+                    <h3 className="type-h3 text-primary">{item.title}</h3>
+                    {item.lead && <p className="mt-2">{item.lead}</p>}
+                  </div>
+
+                  {item.task && <Row label={t.taskLabel}>{item.task}</Row>}
+                  {item.tools && <Row label={t.toolsLabel}>{item.tools}</Row>}
+
+                  {/* Before and after: side by side on tablets, one under the other in the half-width desktop card.
+                      Client cases have three parts, always one under the other. */}
+                  <div className={`grid gap-3 ${item.built ? '' : 'sm:grid-cols-[1fr_auto_1fr] sm:items-center lg:grid-cols-1'}`}>
+                    {steps.map((step, n) => (
+                      <Fragment key={step.label}>
+                        {n > 0 && (
+                          <ArrowRight size={24} strokeWidth={2} className={`mx-auto rotate-90 text-secondary ${item.built ? '' : 'sm:rotate-0 lg:rotate-90'}`} aria-hidden />
+                        )}
+                        <Panel label={step.label} tint={step.tint}>
+                          {step.text}
+                        </Panel>
+                      </Fragment>
+                    ))}
+                  </div>
+
+                  {item.approve && <Row label={t.approveLabel}>{item.approve}</Row>}
+                  <CaseQuote quote={item.quote} />
+
+                  {item.tryText && <p className="mt-auto border-t border-line pt-5">{withTelegramLink(item.tryText)}</p>}
                 </div>
-
-                <Row label={t.approveLabel}>{item.approve}</Row>
-
-                {item.tryText && <p className="mt-auto border-t border-line pt-5">{withTelegramLink(item.tryText)}</p>}
-              </div>
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

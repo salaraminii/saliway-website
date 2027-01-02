@@ -7,7 +7,7 @@ import sv from '@/messages/sv.json';
 import { findVisibleArticle, loadArticle } from '@/lib/articles/content';
 
 // Share image of one article, 1200 x 630 (client decision 2026-12-29), for LinkedIn and other links:
-// the small color logo, the article title and "Articles · Salar Amini". Same look as app/[locale]/opengraph-image.tsx.
+// the small color logo, the article title and "Articles · Saliway". Same look as app/[locale]/opengraph-image.tsx.
 
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
@@ -80,7 +80,7 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
         <div style={{ display: 'flex', alignItems: 'center', fontSize: 30, fontWeight: 500, color: COLORS.ink }}>
           <span style={{ color: COLORS.secondary, marginRight: 16 }}>{m.articles.title}</span>
           <span style={{ marginRight: 16 }}>·</span>
-          <span>{m.common.founderName}</span>
+          <span>{m.common.brand}</span>
         </div>
       </div>
     ),

@@ -10,7 +10,7 @@
 //  3. Max 20 words per sentence, max 3 sentences per text (brief 13, brand guide 8.5).
 //  4. No hype words (brand guide 8.6).
 //  5. No "I" / "jag" in Saliway's voice: Saliway speaks as "we" / "vi" (brand guide 8.3, decision 2026-12-11).
-//     Exceptions: the Visitor's own voice, Sali about itself, and Salar's own words in the founder card (2026-12-12).
+//     Exceptions: the Visitor's own voice, and Sewa, the assistant, about itself.
 //  6. No color outside the brand tokens (brand guide 4.1 + 4.2).
 //  7. Open drafts and [[TBD]] markers.
 //  8. Articles (content/articles, lib/articles/registry.ts): the same text rules, valid links, approval status.
@@ -86,8 +86,8 @@ for (const lang of LOCALES) {
 
     // 5. Saliway speaks as a team: "vi" / "we", never "jag" / "I".
     //    Allowed exceptions: the Visitor's own voice (consent box, FAQ questions, also on the service pages)
-    //    and Sali about itself (chat.*).
-    const visitorOrSali = /^(contact\.form\.consent|jobs\.form\.consent|account\.consent|contact\.faq\.items\.\d+\.q|services\.items\.\d+\.faq\.\d+\.q|chat\.|telegram\.|about\.founder\.text\.)/;
+    //    and Sewa about itself (chat.*).
+    const visitorOrSali = /^(contact\.form\.consent|jobs\.form\.consent|account\.consent|contact\.faq\.items\.\d+\.q|services\.items\.\d+\.faq\.\d+\.q|chat\.|telegram\.)/;
     if (!visitorOrSali.test(key) && usesI(lang, value)) {
       errors.push(`"I"/"jag" found (Saliway speaks as "we"/"vi"): ${id}`);
     }

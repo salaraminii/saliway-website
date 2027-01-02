@@ -16,7 +16,8 @@ type Props = { params: Promise<{ locale: AppLocale }> };
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'articles' });
-  return pageMetadata({ locale, href: '/articles', title: t('title'), description: t('metaDescription') });
+  const meta = await getTranslations({ locale, namespace: 'meta' });
+  return pageMetadata({ locale, href: '/articles', title: meta('articlesTitle'), description: t('metaDescription') });
 }
 
 export default async function ArticlesPage({ params }: Props) {
@@ -26,6 +27,7 @@ export default async function ArticlesPage({ params }: Props) {
   if (!list.length) notFound();
 
   const t = await getTranslations('articles');
+  const meta = await getTranslations('meta');
   const articles = list.map((meta) => loadArticle(meta, locale));
 
   return (
@@ -54,7 +56,7 @@ export default async function ArticlesPage({ params }: Props) {
         data={pageGraph({
           locale,
           href: '/articles',
-          name: t('title'),
+          name: meta('articlesTitle'),
           description: t('metaDescription'),
           crumbs: [{ name: t('title'), href: '/articles' }],
           // The page changes when a new article comes: the newest article's date.

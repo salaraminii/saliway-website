@@ -74,7 +74,7 @@ Saliway is for businesses that are tired of the noise and complexity of AI. I ex
 ## 2. Audience
 
 ### 2.1 Target audience
-> Client decision 2026-12-23: the website and Sali do not name a type or size of customer any more. Saliway works with AI for everyone.
+> Client decision 2026-12-23: the website and Sewa (the assistant) do not name a type or size of customer any more. Saliway works with AI for everyone.
 
 Owners, managers and specialists in small and medium businesses, about 30–40 years old. They want to use AI in their work. They do not know where to start.
 
@@ -315,8 +315,8 @@ The labels on the cube are texts and follow the drafts flow (`home.hero.cubeHub`
 - Swedish: always **"du"**. Never "ni" for one reader. (Swedish business language uses "du"; the PDF rule about "شما" in first emails is for Persian only.)
 - English: **"you"**.
 - Saliway speaks as a team: **"we" / "vi"**. Never "I" / "jag" in Saliway's voice (client decision 2026-12-11).
-- Salar, the founder, is named in the third person ("Salar", "han" / "he"). Never invent team members, names, roles or a team size.
-- One exception: in the founder card on the About page, Salar speaks in his own words ("jag" / "I" about himself, "vi" / "we" about Saliway). Client decision 2026-12-12.
+- Saliway is one brand, not one person. Salar, the founder, is named only in the privacy policy, as the data controller. No founder photo and no links to personal profiles (client decision 2027-01-02, replaces the founder card of 2026-12-12).
+- Never invent team members, names, roles or a team size.
 - Older "I" / "jag" example texts in this guide are kept as history. The website uses the approved "we" / "vi" versions in content/drafts.json.
 
 ### 8.4 Key messages

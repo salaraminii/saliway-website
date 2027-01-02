@@ -5,9 +5,7 @@
     "eyebrow": "AI-automatisering och AI-assistenter",
     "ctaPrimary": "Boka ett samtal",
     "ctaSecondary": "Se hur det fungerar",
-    "founderName": "Salar Amini",
     "linkedin": "LinkedIn",
-    "linkedinProfile": "Salars profil på LinkedIn",
     "skipToContent": "Hoppa till innehållet",
     "backToTop": "Till toppen av sidan"
   },
@@ -46,8 +44,9 @@
     "contactDescription": "Boka ett gratis samtal på 30 minuter om var AI kan spara tid i ditt företag. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
     "privacyDescription": "Så hanterar Saliway dina personuppgifter från formulär, chatt och kalender. Vad vi sparar, varför, hur länge, vem som behandlar dem och dina rättigheter.",
     "servicesTitle": "AI-tjänster med tydliga startpriser",
-    "aboutTitle": "Om Saliway i Örebro och grundaren Salar Amini",
-    "contactTitle": "Boka ett gratis samtal om AI i ditt företag"
+    "aboutTitle": "Om Saliway i Örebro: AI-automatisering och assistenter",
+    "contactTitle": "Boka ett gratis samtal om AI i ditt företag",
+    "articlesTitle": "Artiklar om AI och automatisering"
   },
   "home": {
     "hero": {
@@ -89,7 +88,6 @@
       "eyebrow": "Om oss",
       "title": "Vi börjar alltid med ditt företag",
       "text": "Vi arbetar med AI från första idé till färdig lösning, i tydliga och säkra steg. Du får raka svar på ett enkelt språk.",
-      "founderCaption": "Salar Amini, grundare av Saliway",
       "principlesTitle": "Så arbetar vi",
       "principles": [
         "Tydliga steg: prata, hitta rätt uppgift, bygg och lämna över.",
@@ -131,8 +129,8 @@
     },
     "examples": {
       "label": "Exempel",
-      "title": "Två AI-assistenter som vi har byggt",
-      "lead": "Båda är riktiga och används i dag.",
+      "title": "Tre exempel på vårt arbete",
+      "lead": "Alla är riktiga och används i dag.",
       "taskLabel": "Uppgiften",
       "toolsLabel": "Verktyg",
       "beforeLabel": "Före",
@@ -140,23 +138,30 @@
       "approveLabel": "En människa godkänner",
       "items": [
         {
-          "title": "Sali, vår egen AI-assistent",
-          "lead": "Det här är ett riktigt exempel. Vi byggde Sali för Saliway, och du kan testa Sali på den här webbplatsen.",
+          "title": "Sewa, vår egen AI-assistent",
+          "lead": "Det här är ett riktigt exempel. Vi byggde Sewa för Saliway, och du kan testa Sewa på den här webbplatsen.",
           "task": "Besökare har frågor om våra tjänster och vill veta var de ska börja.",
           "tools": "Claude (AI), Telegram, Supabase och Vercel.",
           "before": "Besökaren skickade formuläret och väntade på vårt svar.",
-          "after": "Sali svarar direkt, på svenska eller engelska, på webbplatsen och i Telegram.",
-          "approve": "Sali bokar eller skickar aldrig något själv. Besökaren läser sammanfattningen och skickar formuläret. Sedan svarar vi.",
-          "tryText": "Testa Sali: använd chattknappen längst ned på sidan, eller öppna Sali i <link>Telegram</link>."
+          "after": "Sewa svarar direkt, på svenska eller engelska, på webbplatsen och i Telegram.",
+          "approve": "Sewa bokar eller skickar aldrig något själv. Besökaren läser sammanfattningen och skickar formuläret. Sedan svarar vi.",
+          "tryText": "Testa Sewa: använd chattknappen längst ned på sidan, eller öppna Sewa i <link>Telegram</link>."
         },
         {
-          "title": "AI-assistenten för Culture Connect Academy",
-          "lead": "Det här är ett riktigt kundexempel. Lärare, elever och chefen för Culture Connect Academy använder assistenten i Telegram.",
-          "task": "Elever och lärare har frågor om kurser, tider och priser.",
-          "tools": "Claude (AI), n8n, Telegram och Google Sheets.",
-          "before": "Frågorna kom till akademin en i taget, och en person svarade på varje fråga för hand.",
-          "after": "Assistenten svarar direkt i Telegram, utifrån akademins egna kurser, schema och priser.",
-          "approve": "När assistenten inte vet svaret gissar den inte. Då svarar en person på akademin i stället."
+          "title": "Culture Connect Academy: frågor besvaras direkt",
+          "before": "Studenter och lärare ställde samma frågor om kurser, tider och priser. En person svarade på varje fråga för hand.",
+          "builtLabel": "Det vi byggde",
+          "built": "En AI-assistent i Telegram, byggd med n8n, Claude och Google Sheets. Den läser akademins egna kurser, schema och priser.",
+          "after": "Frågorna får svar direkt. När assistenten inte vet svaret gissar den inte, utan en person på akademin svarar.",
+          "quote": ""
+        },
+        {
+          "title": "HAMED: en webbplats som Google hittar",
+          "before": "HAMED:s webbplats var svår att hitta på Google. Den syntes dåligt i sökresultaten.",
+          "builtLabel": "Det vi gjorde",
+          "built": "Vi förbättrade webbplatsen för sökmotorer, så att Google kan läsa och visa den.",
+          "after": "Nu syns webbplatsen bättre när man söker på Google.",
+          "quote": ""
         }
       ]
     },
@@ -177,8 +182,8 @@
           "text": "Webbplats för en tillverkare av fruktkoncentrat och fruktpuréer för livsmedelsindustrin."
         },
         {
-          "title": "Sali",
-          "text": "Vår egen AI-assistent. Sali svarar på frågor om våra tjänster här på webbplatsen och i Telegram."
+          "title": "Sewa",
+          "text": "Vår egen AI-assistent. Sewa svarar på frågor om våra tjänster här på webbplatsen och i Telegram."
         },
         {
           "title": "Culture Connect Academy",
@@ -320,7 +325,7 @@
         "faq": [
           {
             "q": "Kan min webbplats ha en AI-assistent?",
-            "a": "Ja. Till exempel en assistent som Sali, som svarar på besökarnas frågor. Du bestämmer vad den får svara på."
+            "a": "Ja. Till exempel en assistent som Sewa, som svarar på besökarnas frågor. Du bestämmer vad den får svara på."
           },
           {
             "q": "Kan jag se webbplatsen innan den publiceras?",
@@ -332,7 +337,7 @@
           },
           {
             "q": "Har ni byggt den här webbplatsen?",
-            "a": "Ja. Vi har designat och byggt den här webbplatsen själva, tillsammans med Sali."
+            "a": "Ja. Vi har designat och byggt den här webbplatsen själva, tillsammans med Sewa."
           }
         ]
       },
@@ -357,7 +362,7 @@
           },
           {
             "q": "Har ni byggt chattbotar förut?",
-            "a": "Ja. Vi byggde Sali, vår egen AI-assistent på den här webbplatsen och i Telegram. Vi byggde också en AI-assistent i Telegram för Culture Connect Academy."
+            "a": "Ja. Vi byggde Sewa, vår egen AI-assistent på den här webbplatsen och i Telegram. Vi byggde också en AI-assistent i Telegram för Culture Connect Academy."
           },
           {
             "q": "Vem äger chattboten?",
@@ -392,8 +397,8 @@
   },
   "articles": {
     "title": "Artiklar",
-    "lead": "Vi förklarar AI och automatisering med enkla ord och exempel från små och medelstora företag.",
-    "metaDescription": "Artiklar om AI, automatisering och AI-chattbotar för små och medelstora företag, förklarade med enkla ord.",
+    "lead": "Vi förklarar AI och automatisering med enkla ord och riktiga exempel.",
+    "metaDescription": "Artiklar om AI, automatisering och AI-chattbotar, förklarade med enkla ord och riktiga exempel.",
     "readMore": "Läs artikeln",
     "minutes": "{minutes} minuters läsning",
     "published": "Publicerad {date}",
@@ -434,12 +439,12 @@
         "text": "AI är en möjlighet, inte ett hot."
       }
     ],
-    "founder": {
-      "title": "Grundaren",
-      "role": "Grundare av Saliway",
+    "who": {
+      "title": "Vilka vi är",
       "text": [
-        "Jag är IT-ingenjör, med AI-automatisering och AI-rådgivning som specialitet.",
-        "I Saliway hjälper vi dig att se var AI gör verklig nytta i ditt företag. Sedan automatiserar vi det återkommande arbetet, enkelt och säkert."
+        "Saliway finns i Örebro. Vi arbetar med AI-automatisering, AI-assistenter och webbplatser.",
+        "Vi har bakgrund inom IT, webbdesign och praktiskt mätarbete i byggbranschen. Därför vet vi hur riktigt arbete ser ut och var tiden försvinner.",
+        "Vi börjar med en uppgift. Vi bygger den, testar den med riktiga data och lämnar över den. Du äger alla konton och all data."
       ]
     },
     "quote": "AI ersätter inte dig eller din personal. Den frigör tid för det viktiga arbetet."
@@ -450,9 +455,9 @@
   },
   "contact": {
     "title": "Boka ett samtal",
-    "lead": "Berätta kort om ditt företag och vilken uppgift som tar mest tid. Vi hör av oss för att boka ett samtal.",
+    "lead": "Berätta kort om ditt arbete och vilken uppgift som tar mest tid. Vi hör av oss för att boka ett samtal.",
     "firstCall": "Det första samtalet tar 30 minuter och är gratis. Det binder dig inte till något. Efter samtalet får du ett tydligt förslag.",
-    "telegram": "Du kan också chatta med Sali, vår AI-assistent, på <link>Telegram</link>.",
+    "telegram": "Du kan också chatta med Sewa, vår AI-assistent, på <link>Telegram</link>.",
     "info": {
       "title": "Kontaktuppgifter",
       "location": "Örebro, Sverige",
@@ -489,7 +494,7 @@
       "successTitle": "Tack! Din förfrågan är skickad.",
       "successText": "Vi hör av oss till dig via e-post.",
       "failedText": "Något gick fel och förfrågan skickades inte. Försök igen om en stund.",
-      "failedLinkedin": "Du kan också kontakta oss på <link>LinkedIn</link>."
+      "failedEmail": "Du kan också skicka ett <link>mejl</link> till oss."
     },
     "faq": {
       "title": "Vanliga frågor",
@@ -523,8 +528,8 @@
       {
         "title": "Vem ansvarar för dina uppgifter?",
         "body": [
-          "Saliway ansvarar för de personuppgifter som du lämnar på webbplatsen. Saliway drivs av Salar Amini i Örebro.",
-          "Du når oss via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>."
+          "Saliway ansvarar för de personuppgifter som du lämnar på webbplatsen. Personuppgiftsansvarig är Salar Amini (Saliway), Örebro.",
+          "Du når oss via <contact>kontaktformuläret</contact> eller via <email>e-post</email>."
         ]
       },
       {
@@ -566,7 +571,7 @@
           "Du har rätt att få veta vilka uppgifter vi har om dig. Du kan be oss att rätta eller radera dem.",
           "Du kan också be oss att begränsa behandlingen, eller att få ut dina uppgifter i ett maskinläsbart format.",
           "Du kan invända mot att Vercel behandlar dina tekniska uppgifter.",
-          "Du kan när som helst återkalla ditt samtycke. Kontakta oss då via <contact>kontaktformuläret</contact> eller på <linkedin>LinkedIn</linkedin>.",
+          "Du kan när som helst återkalla ditt samtycke. Kontakta oss då via <contact>kontaktformuläret</contact> eller via <email>e-post</email>.",
           "Om du tycker att vi behandlar dina uppgifter fel kan du klaga hos Integritetsskyddsmyndigheten (IMY)."
         ]
       },
@@ -577,17 +582,17 @@
         ]
       },
       {
-        "title": "Chatten med Sali",
+        "title": "Chatten med Sewa",
         "body": [
-          "Sali är en AI-assistent, inte en människa. Svaren skrivs av AI och kan vara fel.",
+          "Sewa är en AI-assistent, inte en människa. Svaren skrivs av AI och kan vara fel.",
           "När du skriver i chatten skickas dina meddelanden till Anthropic, som skapar AI-svaren. Anthropic använder inte meddelandena för att träna sina AI-modeller.",
           "Vi sparar inte chatten på webbplatsen. Den finns bara i din webbläsarflik och försvinner när du stänger fliken.",
           "Skriv inga känsliga personuppgifter i chatten. Den rättsliga grunden är vårt berättigade intresse av att svara på dina frågor.",
           "För att stoppa missbruk räknar vi meddelanden per IP-adress. Adressen sparas bara som en hashad kod och raderas efter en dag.",
           "Anthropic är ett företag i USA. Överföringen skyddas av EU:s standardavtalsklausuler i Anthropics personuppgiftsbiträdesavtal.",
           "Om du skickar sammanfattningen med formuläret sparas den som resten av din förfrågan.",
-          "Du kan också chatta med Sali i Telegram. Då går dina meddelanden via Telegram, som har egna villkor och en egen integritetspolicy.",
-          "I Telegram sparar vi konversationen och ditt Telegram-ID i vår databas i EU, så att Sali kan minnas den. Allt raderas ett dygn efter ditt senaste meddelande.",
+          "Du kan också chatta med Sewa i Telegram. Då går dina meddelanden via Telegram, som har egna villkor och en egen integritetspolicy.",
+          "I Telegram sparar vi konversationen och ditt Telegram-ID i vår databas i EU, så att Sewa kan minnas den. Allt raderas ett dygn efter ditt senaste meddelande.",
           "I Telegram räknar vi meddelanden per Telegram-ID på samma sätt som per IP-adress."
         ]
       },
@@ -619,7 +624,7 @@
   "footer": {
     "copyright": "© {year} Saliway",
     "company": "Företaget",
-    "telegram": "Sali på Telegram"
+    "telegram": "Sewa på Telegram"
   },
   "llms": {
     "area": "Vi finns i Örebro. Vi arbetar också på distans med kunder i hela Sverige.",
@@ -627,11 +632,11 @@
     "pagesTitle": "Sidor"
   },
   "chat": {
-    "open": "Chatta med Sali",
+    "open": "Chatta med Sewa",
     "close": "Stäng chatten",
-    "name": "Sali",
+    "name": "Sewa",
     "role": "Saliways AI-assistent",
-    "welcome": "Hej! Jag är Sali, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över.",
+    "welcome": "Hej! Jag är Sewa, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över.",
     "privacyHint": "Skriv inga personuppgifter här. Läs mer i <link>integritetspolicyn</link>.",
     "quick": [
       "Vad gör Saliway?",
@@ -640,7 +645,7 @@
     ],
     "inputLabel": "Skriv ditt meddelande",
     "send": "Skicka",
-    "typing": "Sali skriver …",
+    "typing": "Sewa skriver …",
     "summaryTitle": "Sammanfattning till Saliway",
     "summaryNote": "Den följer med till formuläret. Där kan du ändra den innan du skickar.",
     "unavailable": "Jag kan inte svara just nu. Boka ett samtal, så hör vi av oss.",
@@ -650,7 +655,7 @@
     "onlyText": "Jag kan bara läsa textmeddelanden. Skriv gärna din fråga här.",
     "commandStart": "Starta en ny konversation",
     "about": "Saliways AI-assistent. Svarar på frågor om AI i ditt företag.",
-    "description": "Jag är Sali, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över. Skriv inga personuppgifter här."
+    "description": "Jag är Sewa, Saliways AI-assistent. Jag svarar på frågor om Saliway och hjälper dig hitta en uppgift som AI kan ta över. Skriv inga personuppgifter här."
   },
   "jobs": {
     "title": "Jobb som passar ditt CV",
@@ -986,14 +991,15 @@
     },
     "chats": [
       {
-        "question": "What courses do you have and how much do they cost?",
-        "answer": "Culture Connect Academy (CCA) offers English (ESL, including Business English and Survival English), exam preparation (CELPIP, IELTS, TOEFL and mock tests), French, Farsi and Accounting (QuickBooks)."
+        "question": "Vilka kurser har ni och vad kostar de?",
+        "answer": "Culture Connect Academy (CCA) erbjuder engelska (ESL, bland annat Business English och Survival English), provförberedelser (CELPIP, IELTS, TOEFL och övningsprov), franska, farsi och redovisning (QuickBooks)."
       },
       {
-        "question": "Sometimes we waste a lot of time searching through folders for the right information before we can even start writing a report.",
-        "answer": "A good first task could be drafting the measurement report from the project numbers you already have. This is a suggestion for our first call, not a promise."
+        "question": "Ibland letar vi länge i mappar efter rätt information innan vi kan börja skriva en rapport.",
+        "answer": "En bra första uppgift kan vara att skriva ett utkast till mätrapporten utifrån de projektsiffror som ni redan har. Det här är ett förslag inför vårt första samtal, inte ett löfte."
       }
-    ]
+    ],
+    "chatsNote": "Översatt från engelska."
   },
   "account": {
     "nav": {
@@ -1314,7 +1320,7 @@
     "automation": "En hand på tangentbordet till en bärbar dator. Skärmen visar en lista.",
     "training": "En person pekar på en skärm. En annan person antecknar.",
     "website": "Webbplatsen för Sali Foods på en bärbar dator.",
-    "chatbot": "En hand håller en telefon med en chatt med Sali, vår AI-assistent. Bredvid lyser en pratbubbla med ett vänligt ansikte.",
+    "chatbot": "En hand håller en telefon med en chatt med Sewa, vår AI-assistent. Bredvid lyser en pratbubbla med ett vänligt ansikte.",
     "talk": "Två personer pratar vid ett fönster.",
     "find": "En person pekar på en lapp på en vägg med många lappar.",
     "build": "Två personer arbetar vid samma dator.",

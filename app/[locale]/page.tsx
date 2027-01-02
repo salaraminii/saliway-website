@@ -1,12 +1,10 @@
 import Image from 'next/image';
 import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
-import { ExternalLink } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { SERVICE_PAGES, type AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { SERVICE_PRICES_SEK } from '@/lib/pages';
-import { LINKEDIN_URL } from '@/lib/site';
-import { JsonLd, founderJsonLd, organizationJsonLd, pageGraph, websiteJsonLd } from '@/lib/jsonld';
+import { JsonLd, organizationJsonLd, pageGraph, websiteJsonLd } from '@/lib/jsonld';
 import HeroTitle from '@/components/home/HeroTitle';
 import MindPhoto from '@/components/home/MindPhoto';
 import TaskDemo, { TaskCtaTitle, TaskProvider } from '@/components/home/TaskDemo';
@@ -16,7 +14,7 @@ import ServiceList from '@/components/home/ServiceList';
 import CtaBand from '@/components/photos/CtaBand';
 import PhotoBand from '@/components/photos/PhotoBand';
 import StepPhotos, { type Step } from '@/components/photos/StepPhotos';
-import { SERVICE_PHOTOS } from '@/lib/photos';
+import { PHOTOS, SERVICE_PHOTOS } from '@/lib/photos';
 
 type Props = { params: Promise<{ locale: AppLocale }> };
 
@@ -41,13 +39,13 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
 
   const t = await getTranslations('home');
-  const common = await getTranslations('common');
   const nav = await getTranslations('nav');
   const meta = await getTranslations('meta');
   const newTab = (await getTranslations('contact'))('form.newTab');
   const services = await getTranslations('services');
   const steps = (await getTranslations('steps')).raw('items') as Step[];
   const serviceItems = services.raw('items') as { title: string; summary: string }[];
+  const photoAlts = await getTranslations('photos');
   const servicePrices = services.raw('prices') as { short: string }[];
   const { demo, home } = await getMessages();
 
@@ -67,33 +65,27 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* The honesty promise and the founder. The photo runs to the right edge of the screen. */}
-      <section aria-labelledby="founder-title" className="lively on-dark grid bg-primary text-white md:grid-cols-[minmax(0,1fr)_38%]">
+      {/* The honesty promise. Saliway is one brand: no founder here (client decision 2027-01-02). The photo runs to the right edge of the screen. */}
+      <section aria-labelledby="promise-title" className="lively on-dark grid bg-primary text-white md:grid-cols-[minmax(0,1fr)_38%]">
         <div className="self-center px-5 pt-16 pb-12 md:py-14 md:pr-10 lg:py-18 lg:pr-16 lg:pl-[max(2rem,calc((100%/0.62-1200px)/2+2rem))]">
           <span aria-hidden className="block h-1.5 w-12 rounded-[3px] bg-accent" />
-          <h2 id="founder-title" className="type-section mt-6 max-w-[17em]">
+          <h2 id="promise-title" className="type-section mt-6 max-w-[17em]">
             {t('quote')}
           </h2>
-          <p className="type-body-lg mt-7 font-semibold">{t('about.founderCaption')}</p>
-          <p className="mt-3 flex gap-7 font-medium">
+          <p className="mt-7 font-medium">
             <Link href="/about" className="link-on-dark inline-flex min-h-11 items-center">
               {nav('about')}
             </Link>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link-on-dark inline-flex min-h-11 items-center gap-1">
-              {common('linkedin')}
-              <span className="sr-only"> {newTab}</span>
-              <ExternalLink size={14} strokeWidth={2} aria-hidden />
-            </a>
           </p>
         </div>
-        {/* The photo has extra wall on the left and right, so a wide box never cuts the head or the tie. */}
         <div className="shot relative aspect-square md:aspect-auto md:min-h-[440px] lg:min-h-[max(500px,20vw)]">
           <Image
-            src="/images/salar-amini-founder-of-saliway.jpg"
-            alt={common('founderName')}
+            src={PHOTOS.vision.src}
+            alt={photoAlts('vision')}
             fill
             sizes="(min-width: 2560px) 42vw, (min-width: 768px) 1050px, 210vw"
             className="object-cover"
+            style={{ objectPosition: PHOTOS.vision.position }}
           />
         </div>
       </section>
@@ -104,7 +96,7 @@ export default async function HomePage({ params }: Props) {
             {home.work.title}
           </h2>
           <p className="type-body-lg mt-4 max-w-[60ch]">{home.work.lead}</p>
-          <WorkShowcase t={home.work} chats={demo.chats} newTab={newTab} className="mt-8 lg:mt-12" />
+          <WorkShowcase t={home.work} examples={home.examples} chats={demo.chats} chatsNote={demo.chatsNote} newTab={newTab} className="mt-8 lg:mt-12" />
         </div>
       </section>
 
@@ -160,7 +152,6 @@ export default async function HomePage({ params }: Props) {
               description: t('hero.lead'),
               services: SERVICE_ORDER.map((i) => ({ name: serviceItems[i].title, description: serviceItems[i].summary, href: SERVICE_PAGES[i], price: SERVICE_PRICES_SEK[i] })),
             }),
-            founderJsonLd(locale, common('founderName')),
           ],
         })}
       />

@@ -2,7 +2,7 @@ import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server
 import type { AppLocale } from '@/i18n/routing';
 import { pageMetadata } from '@/lib/metadata';
 import { CalendarDays, Clock, ExternalLink, Mail, MapPin } from 'lucide-react';
-import { BOOKING_URL, CONTACT_EMAIL, LINKEDIN_URL, TELEGRAM_URL } from '@/lib/site';
+import { BOOKING_URL, CONTACT_EMAIL, TELEGRAM_URL } from '@/lib/site';
 import ContactForm, { type ContactFormLabels } from '@/components/ContactForm';
 import FaqList, { type FaqItem } from '@/components/FaqList';
 import Photo from '@/components/photos/Photo';
@@ -73,7 +73,7 @@ export default async function ContactPage({ params }: Props) {
             <h2 className="type-h3 mb-6 text-primary">{t('formTitle')}</h2>
             </>
           )}
-          <ContactForm labels={labels} locale={locale} linkedinUrl={LINKEDIN_URL} replyNote={t('info.reply')} />
+          <ContactForm labels={labels} locale={locale} contactEmail={CONTACT_EMAIL} replyNote={t('info.reply')} />
         </div>
 
         {/* Contact details (client request 2026-12-14): email, town and reply time. */}
