@@ -30,6 +30,14 @@ export const ARTICLES = [
     approved: true,
     basis: 'First article (client decision 2026-12-29: topic "webhook"). Client approved both texts on 2026-12-29 (answer: "yes i do").',
   },
+  {
+    id: 'crm',
+    slug: { sv: 'crm-och-automatisering', en: 'crm-automation' },
+    published: '2027-01-02',
+    service: '/services/automation',
+    approved: true,
+    basis: 'Second article (client decision 2026-12-29: topic "CRM and automation"). Client approved both texts on 2027-01-02 (answer: "yes").',
+  },
 ] as const satisfies readonly ArticleEntry[];
 
 export type ArticleId = (typeof ARTICLES)[number]['id'];
